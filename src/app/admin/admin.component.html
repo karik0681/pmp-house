@@ -24,10 +24,28 @@
     <button type="button" class="btn btn-o" [attr.aria-pressed]="view() === 'prices'" (click)="view.set(view() === 'prices' ? 'board' : 'prices')">{{ t(view() === 'prices' ? 'adm_toBoard' : 'pl_title') }}</button>
     @if (!leads.demo) { <button type="button" class="btn btn-o" [attr.aria-pressed]="view() === 'chats'" (click)="view.set(view() === 'chats' ? 'board' : 'chats')">{{ t(view() === 'chats' ? 'adm_toBoard' : 'ch_h') }}</button> }
     <button type="button" class="btn btn-o" [attr.aria-pressed]="view() === 'assistant'" (click)="view.set(view() === 'assistant' ? 'board' : 'assistant')">{{ t(view() === 'assistant' ? 'adm_toBoard' : 'as_title') }}</button>
+    <button type="button" class="btn btn-o" [attr.aria-pressed]="view() === 'stats'" (click)="view.set(view() === 'stats' ? 'board' : 'stats')">{{ t(view() === 'stats' ? 'adm_toBoard' : 'sx_h') }}</button>
     @if (auth.me()?.role === 'owner') { <button type="button" class="btn btn-o" [attr.aria-pressed]="view() === 'staff'" (click)="view.set(view() === 'staff' ? 'board' : 'staff')">{{ t(view() === 'staff' ? 'adm_toBoard' : 'st_h') }}</button> }
   </div>
 
-  @if (view() === 'chats') { <div class="adm-body"><app-chats (openLead)="showLead($event)" /></div> } @else if (view() === 'staff') { <div class="adm-body"><app-staff /></div> } @else if (view() === 'prices') { <div class="adm-body"><app-price-list /></div> } @else if (view() === 'assistant') { <div class="adm-body"><app-assistant-demo /></div> } @else {
+  @if (view() === 'stats') {
+    <div class="adm-body"><section class="adm-stats">
+      <h2>{{ t('sx_h') }}</h2>
+      <p>{{ t('sx_days').replace('{d}', '' + daysSince()) }}</p>
+      <div class="adm-status">
+        <button type="button" [attr.aria-pressed]="!days30()" (click)="days30.set(false)">{{ t('sx_all') }}</button>
+        <button type="button" [attr.aria-pressed]="days30()" (click)="days30.set(true)">{{ t('sx_30') }}</button>
+      </div>
+      <table>
+        <thead><tr><th>{{ t('sx_src') }}</th><th>{{ t('sx_n') }}</th><th>{{ t('sx_pct') }}</th><th>{{ t('sx_sold') }}</th></tr></thead>
+        <tbody>
+          @for (r of stats().rows; track r.src) { <tr><td>{{ r.src }}</td><td>{{ r.n }}</td><td>{{ r.pct }} %</td><td>{{ r.sold }}</td></tr> }
+          <tr class="adm-stats-sum"><td>{{ t('sx_total') }}</td><td>{{ stats().total }}</td><td></td><td>{{ stats().sold }}</td></tr>
+        </tbody>
+      </table>
+      <p class="adm-stats-hint">{{ t('sx_hint') }}</p>
+    </section></div>
+  } @else if (view() === 'chats') { <div class="adm-body"><app-chats (openLead)="showLead($event)" /></div> } @else if (view() === 'staff') { <div class="adm-body"><app-staff /></div> } @else if (view() === 'prices') { <div class="adm-body"><app-price-list /></div> } @else if (view() === 'assistant') { <div class="adm-body"><app-assistant-demo /></div> } @else {
 
   @if (adding()) {
     <form class="adm-newc" (submit)="$event.preventDefault(); addContact(n.value, c.value, s.value, m.value, v.value)">

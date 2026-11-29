@@ -663,3 +663,5 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 .adm-newc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px;align-items:end;margin:0 clamp(16px,2.4vw,28px) 14px;padding:14px;background:#fff;border:1px solid var(--line,#dde3dd);border-radius:10px}
 .adm-newc h3{grid-column:1/-1;margin:0}.adm-newc-w,.adm-newc .note{grid-column:1/-1}.adm-newc-b{grid-column:1/-1;display:flex;gap:10px}
 .adm-src{font:inherit;padding:6px 8px;border:1px solid var(--line,#ccd);border-radius:8px;background:#fff;max-width:100%}
+
+.adm-stats{padding:6px clamp(16px,2.4vw,28px) 24px;max-width:640px}.adm-stats table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.adm-stats th,.adm-stats td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,#dde3dd)}.adm-stats-sum td{font-weight:700;border-bottom:0}.adm-stats-hint{color:var(--mute);font-size:14px}

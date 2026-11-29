@@ -27,12 +27,30 @@ export class AdminComponent {
   /** ready answers to "where did you hear about us"; the staff picks one, the client types nothing */
   readonly sources = ['Google', 'Seznam', 'Firmy.cz', 'Bazoš', 'Bazar.cz', 'Facebook', 'Instagram', 'Doporučení', 'Starý web', 'Jiné'];
   readonly adding = signal(false);
+  readonly days30 = signal(false);
+  /** enquiries per source (the part before " · ", so "Google Ads · campaign" counts as "Google Ads") */
+  readonly stats = computed(() => {
+    const since = this.days30() ? Date.now() - 30 * 864e5 : 0;
+    const list = this.leads.leads().filter(l => Date.parse(l.createdAt) >= since);
+    const m = new Map<string, { n: number; sold: number }>();
+    for (const l of list) {
+      const k = (l.source || 'Web').split(' · ')[0];
+      const r = m.get(k) ?? { n: 0, sold: 0 };
+      r.n++; if (l.status === 4) r.sold++; m.set(k, r);
+    }
+    const rows = [...m].map(([src, r]) => ({ src, ...r, pct: list.length ? Math.round(100 * r.n / list.length) : 0 })).sort((a, b) => b.n - a.n);
+    return { rows, total: list.length, sold: list.filter(l => l.status === 4).length };
+  });
+  readonly daysSince = computed(() => {
+    const t = Math.min(...this.leads.leads().map(l => Date.parse(l.createdAt)).filter(Number.isFinite));
+    return Number.isFinite(t) ? Math.floor((Date.now() - t) / 864e5) : 0;
+  });
   readonly newFail = signal(false);
   readonly query = signal('');
   readonly picked = signal<string | null>(null);
   readonly draft = signal('');
   /** the board of enquiries, the price list or the demo of the e-mail assistant */
-  readonly view = signal<'board' | 'prices' | 'assistant' | 'staff' | 'chats'>('board');
+  readonly view = signal<'board' | 'prices' | 'assistant' | 'staff' | 'chats' | 'stats'>('board');
 
   readonly filtered = computed(() => {
     const q = this.query().trim().toLowerCase();
