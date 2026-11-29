@@ -659,3 +659,7 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 }
 .clients-txt{font-size:19px;font-weight:700;letter-spacing:.01em;color:#6f7773;white-space:nowrap}
 @media(max-width:860px){.clients-txt{font-size:14px}}
+
+.adm-newc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px;align-items:end;margin:0 clamp(16px,2.4vw,28px) 14px;padding:14px;background:#fff;border:1px solid var(--line,#dde3dd);border-radius:10px}
+.adm-newc h3{grid-column:1/-1;margin:0}.adm-newc-w,.adm-newc .note{grid-column:1/-1}.adm-newc-b{grid-column:1/-1;display:flex;gap:10px}
+.adm-src{font:inherit;padding:6px 8px;border:1px solid var(--line,#ccd);border-radius:8px;background:#fff;max-width:100%}

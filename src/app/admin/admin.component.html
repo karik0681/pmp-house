@@ -20,6 +20,7 @@
     <label class="adm-search"><span class="sr">{{ t('adm_search') }}</span>
       <input type="search" [placeholder]="t('adm_search')" [value]="query()" (input)="query.set($any($event.target).value)"></label>
     @if (leads.demo) { <button type="button" class="btn btn-o" (click)="leads.reset(); picked.set(null)">{{ t('adm_reset') }}</button> }
+    <button type="button" class="btn btn-g" (click)="view.set('board'); adding.set(!adding())">{{ t('src_new') }}</button>
     <button type="button" class="btn btn-o" [attr.aria-pressed]="view() === 'prices'" (click)="view.set(view() === 'prices' ? 'board' : 'prices')">{{ t(view() === 'prices' ? 'adm_toBoard' : 'pl_title') }}</button>
     @if (!leads.demo) { <button type="button" class="btn btn-o" [attr.aria-pressed]="view() === 'chats'" (click)="view.set(view() === 'chats' ? 'board' : 'chats')">{{ t(view() === 'chats' ? 'adm_toBoard' : 'ch_h') }}</button> }
     <button type="button" class="btn btn-o" [attr.aria-pressed]="view() === 'assistant'" (click)="view.set(view() === 'assistant' ? 'board' : 'assistant')">{{ t(view() === 'assistant' ? 'adm_toBoard' : 'as_title') }}</button>
@@ -27,6 +28,19 @@
   </div>
 
   @if (view() === 'chats') { <div class="adm-body"><app-chats (openLead)="showLead($event)" /></div> } @else if (view() === 'staff') { <div class="adm-body"><app-staff /></div> } @else if (view() === 'prices') { <div class="adm-body"><app-price-list /></div> } @else if (view() === 'assistant') { <div class="adm-body"><app-assistant-demo /></div> } @else {
+
+  @if (adding()) {
+    <form class="adm-newc" (submit)="$event.preventDefault(); addContact(n.value, c.value, s.value, m.value, v.value)">
+      <h3>{{ t('src_newH') }}</h3>
+      <label class="fld"><span>{{ t('src_name') }}</span><input #n autocomplete="off"></label>
+      <label class="fld"><span>{{ t('src_phone') }}</span><input #c autocomplete="off"></label>
+      <label class="fld"><span>{{ t('src_h') }}</span><select #s>@for (o of sources; track o) { <option>{{ o }}</option> }</select></label>
+      <label class="fld"><span>&nbsp;</span><select #v><option>{{ t('src_call') }}</option><option>{{ t('src_mail') }}</option></select></label>
+      <label class="fld adm-newc-w"><span>{{ t('src_note') }}</span><input #m autocomplete="off"></label>
+      @if (newFail()) { <p class="note warn" role="alert">{{ t('src_err') }}</p> }
+      <div class="adm-newc-b"><button type="submit" class="btn btn-g">{{ t('src_save') }}</button><button type="button" class="btn btn-o" (click)="adding.set(false)">{{ t('src_cancel') }}</button></div>
+    </form>
+  }
 
   <div class="adm-body">
     <div class="adm-board">
@@ -75,7 +89,7 @@
 
         <dl class="adm-facts">
           <dt>{{ t('adm_price') }}</dt><dd>{{ l.price ? money(l.price) + ' ' + t('noVat') : t('onReq') }}</dd>
-          <dt>{{ t('adm_source') }}</dt><dd>{{ l.source }}</dd>
+          <dt>{{ t('src_h') }}</dt><dd><select class="adm-src" [attr.aria-label]="t('src_h')" (change)="setSource(l, $any($event.target).value)">@for (o of optionsFor(l); track o) { <option [selected]="o === l.source">{{ o }}</option> }</select></dd>
           @if (l.clientNote) { <dt>{{ t('adm_clientNote') }}</dt><dd>{{ l.clientNote }}</dd> }
         </dl>
 

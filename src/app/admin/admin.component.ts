@@ -24,6 +24,10 @@ export class AdminComponent {
   private router = inject(Router);
 
   readonly statuses = STATUSES;
+  /** ready answers to "where did you hear about us"; the staff picks one, the client types nothing */
+  readonly sources = ['Google', 'Seznam', 'Firmy.cz', 'Bazoš', 'Bazar.cz', 'Facebook', 'Instagram', 'Doporučení', 'Starý web', 'Jiné'];
+  readonly adding = signal(false);
+  readonly newFail = signal(false);
   readonly query = signal('');
   readonly picked = signal<string | null>(null);
   readonly draft = signal('');
@@ -59,6 +63,20 @@ export class AdminComponent {
   digits(p: string) { return p.replace(/[^\d+]/g, ''); }
   wa(p: string) { return 'https://wa.me/' + p.replace(/\D/g, ''); }
 
+  /** the list for one card: the ready answers, plus the detected source when it is not among them */
+  optionsFor(l: Lead) { return this.sources.includes(l.source) ? this.sources : [l.source, ...this.sources]; }
+  setSource(l: Lead, v: string) { if (v && v !== l.source) this.leads.update(l.id, { source: v }); }
+  /** a phone call or an e-mail that did not come through the website */
+  async addContact(name: string, contact: string, source: string, note: string, via: string) {
+    const c = contact.trim(), isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
+    if (!name.trim() || (!isMail && c.replace(/\D/g, '').length < 6)) { this.newFail.set(true); return; }
+    const src = `${source} · ${via}`;
+    const id = await this.leads.add({ name: name.trim(), phone: isMail ? '' : c, email: isMail ? c : '', place: '', clientNote: note.trim(), cfg: null, price: null, source: src },
+      this.t('src_noteFirst').replace('{s}', src), this.t('adm_firstStep'));
+    if (!id) { this.leads.failed.set(true); return; }
+    this.newFail.set(false); this.adding.set(false);
+    await this.leads.load(); this.picked.set(id);
+  }
   setStatus(l: Lead, s: number) {
     if (l.status === s) return;
     this.leads.update(l.id, { status: s }, this.t('adm_statusNote').replace('{s}', this.t('st' + s)));

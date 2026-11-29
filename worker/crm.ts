@@ -80,6 +80,7 @@ async function change(id: string, request: Request, env: CrmEnv, who: string) {
   if (!row) return json({ error: 'id' }, 404);
   const lead: Json = JSON.parse(row.data), p: Json = b['patch'] && typeof b['patch'] === 'object' ? b['patch'] : {};
   if (Number.isInteger(p['status']) && p['status'] >= 0 && p['status'] <= 4) lead['status'] = p['status'];
+  if ('source' in p && str(p['source'], 80)) lead['source'] = str(p['source'], 80);
   if ('next' in p) lead['next'] = str(p['next'], 200);
   if ('due' in p) lead['due'] = /^\d{4}-\d{2}-\d{2}$/.test(String(p['due'])) ? p['due'] : '';
   if ('price' in p) lead['price'] = typeof p['price'] === 'number' && isFinite(p['price']) ? Math.round(p['price']) : null;
