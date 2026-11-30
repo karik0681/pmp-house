@@ -5,6 +5,7 @@ import { ReferencesComponent } from './references/references.component';
 import { ReferenceDetailComponent } from './references/reference-detail.component';
 import { MontageComponent } from './montage/montage.component';
 import { ModelsPageComponent } from './site/models-page.component';
+import { CapsulesPageComponent } from './site/capsules-page.component';
 import { ContactPageComponent } from './site/contact-page.component';
 import { PrivacyComponent } from './site/privacy.component';
 import { LoginComponent } from './admin/login.component';
@@ -21,6 +22,7 @@ export const routes: Routes = [
     path: '', component: LayoutComponent, children: [
       { path: '', component: SiteComponent },
       { path: 'modely', component: ModelsPageComponent },
+      { path: 'kapsle', component: CapsulesPageComponent },
       { path: 'reference', component: ReferencesComponent },
       { path: 'reference/:slug', component: ReferenceDetailComponent },
       { path: 'montaz', component: MontageComponent },

@@ -5,6 +5,7 @@ import { SETTINGS } from '../core/settings';
 import { NavService } from './nav.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { LOGO_COMPACT } from './logo';
+import { CAPSULES, CAPSULES_LIVE } from './capsules.data';
 
 interface Item { label: string; id?: string; route?: string }
 
@@ -51,7 +52,10 @@ export class HeaderComponent {
   /* our own constant SVG, safe to insert */
   readonly logo = inject(DomSanitizer).bypassSecurityTrustHtml(LOGO_COMPACT);
   readonly items: Item[] = [
-    { route: '/modely', label: 'navModels' }, { id: 'konfigurator', label: 'navCfg' }, { id: 'konstrukce', label: 'navTypes' },
+    { route: '/modely', label: 'navModels' },
+    /* temporary: the two space capsules, shown while the page is switched on and at least one is not sold */
+    ...(CAPSULES_LIVE && CAPSULES.some(c => c.status !== 'sold') ? [{ route: '/kapsle', label: 'navCaps' }] : []),
+    { id: 'konfigurator', label: 'navCfg' }, { id: 'konstrukce', label: 'navTypes' },
     { route: '/reference', label: 'navRefs' }, { route: '/montaz', label: 'navMontage' },
     { id: 'otazky', label: 'navFaq' }, { route: '/kontakt', label: 'navContact' },
   ];
