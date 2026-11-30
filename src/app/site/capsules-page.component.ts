@@ -27,16 +27,23 @@ const ICONS: Record<string, string> = {
   template: `
     <main class="kp">
       <section class="kp-hero">
-        <img class="kp-hero-img" src="/kapsle/jupiter-1-1280.webp" width="1280" height="400" alt="Obytný modul Jupiter s terasou a okny 270°" fetchpriority="high">
-        <div class="kp-hero-t wrap">
+        <div class="kp-hero-t">
           <p class="crumbs"><a routerLink="/">Domů</a> <span aria-hidden="true">/</span> Vesmírné kapsle</p>
           <p class="kp-badge"><i></i>{{ left() }} skladem · k vidění v Praze</p>
-          <h1>Bydlení,<br>které vypadá jako z&nbsp;budoucnosti.</h1>
+          <h1>Bydlení, které vypadá jako <span class="kp-grad">z budoucnosti</span></h1>
           <p class="kp-lead">Vesmírné kapsle Venus a Jupiter: panoramatická okna 270°, terasa, chytrá domácnost. Prodáváme poslední dva kusy.</p>
+          <ul class="kp-chips"><li>Okna 270°</li><li>28 a 38 m²</li><li>Prohlídka v Praze</li></ul>
           <div class="cta">
-            <a class="btn kp-btn" href="#kapsle" (click)="go('kapsle', $event)">Vybrat kapsli</a>
+            <a class="btn kp-btn" href="#kapsle" (click)="go('kapsle', $event)">Vybrat kapsli <span aria-hidden="true">→</span></a>
             <a class="btn kp-btn-o" href="#prohlidka" (click)="go('prohlidka', $event)">Domluvit prohlídku</a>
           </div>
+        </div>
+        <div class="kp-media" [class.is-on]="playing()">
+          <video #vid src="/kapsle/video.mp4" poster="/kapsle/video-poster.webp" muted loop playsinline preload="metadata"
+            [attr.autoplay]="motion ? '' : null" [controls]="playing()" aria-label="Video: prohlídka kapsle Jupiter zvenku i zevnitř"></video>
+          @if (!playing()) {
+            <button type="button" class="kp-play" (click)="play(vid)"><i aria-hidden="true"></i>Přehrát video se zvukem · 0:48</button>
+          }
         </div>
       </section>
 
@@ -182,6 +189,9 @@ export class CapsulesPageComponent {
     { id: 'both', label: 'Ještě nevím' },
   ];
 
+  readonly playing = signal(false);
+  /** false when the visitor asked the system for less motion: the video then waits for a click */
+  readonly motion = typeof matchMedia === 'undefined' || !matchMedia('(prefers-reduced-motion: reduce)').matches;
   readonly shown = signal<Record<string, number>>({ venus: 0, jupiter: 0 });
   readonly box = signal<{ c: Capsule; i: number } | null>(null);
   readonly model = signal('both');
@@ -216,6 +226,12 @@ export class CapsulesPageComponent {
   open(c: Capsule, i: number) { this.box.set({ c, i }); }
   step(d: number) { const b = this.box(); if (b) this.box.set({ c: b.c, i: (b.i + d + b.c.photos.length) % b.c.photos.length }); }
 
+  /** from the silent preview to the full video: from the start, with sound and controls */
+  play(v: HTMLVideoElement) {
+    this.playing.set(true);
+    v.loop = false; v.muted = false; v.currentTime = 0;
+    v.play().catch(() => undefined);
+  }
   go(id: string, e: Event) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
   want(id: string, e: Event) { this.model.set(id); this.go('prohlidka', e); }
 
