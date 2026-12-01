@@ -39,7 +39,7 @@ const ICONS: Record<string, string> = {
           </div>
         </div>
         <div class="kp-media" [class.is-on]="playing()">
-          <video #vid src="/domky/video.mp4" poster="/domky/video-poster.webp" muted loop playsinline preload="metadata"
+          <video #vid src="/domky/video.mp4" poster="/domky/video-poster.webp" [muted]="true" [loop]="!playing()" playsinline preload="metadata"
             [attr.autoplay]="motion ? '' : null" [controls]="playing()" aria-label="Video: prohlídka domku Jupiter zvenku i zevnitř"></video>
           @if (!playing()) {
             <button type="button" class="kp-play" (click)="play(vid)"><i aria-hidden="true"></i>Přehrát video se zvukem · 0:48</button>
