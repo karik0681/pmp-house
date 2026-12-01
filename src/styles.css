@@ -709,3 +709,14 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 @media(max-width:900px){.kp-duo,.kp-plans,.kp-cut-g{grid-template-columns:1fr}.kp-feat{grid-template-columns:1fr 1fr}.kp-hero{grid-template-columns:1fr;min-height:0}.kp-media{aspect-ratio:16/10}.kp-media::before{display:none}}
 @media(max-width:560px){.kp-feat{grid-template-columns:1fr}.kp-tr{grid-template-columns:1fr 1fr 1fr;font-size:15px}.kp-th span{font-size:19px}.kp-facts dd{font-size:19px}}
 @media(max-width:560px){.kp-play{font-size:15px;padding-right:16px}.kp .cta{flex-direction:column}.kp .cta .btn{flex:none;width:100%}.kp-facts dd{font-size:17px}.kp-facts div{padding:9px}}
+
+/* the capsules sale: a highlighted menu item while it lasts */
+.top nav a.hot{display:inline-flex;align-items:center;gap:7px;padding:6px 6px 6px 12px;border-radius:30px;background:#0d1512;color:#fff;animation:hot-glow 2.4s ease-in-out infinite}
+.top nav a.hot:hover,.top nav a.hot.on{background:#c8742a;color:#fff}
+.hot i{width:7px;height:7px;border-radius:50%;background:#f09b4c;animation:kp-pulse 1.6s infinite}
+.hot b{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px;border-radius:20px;background:linear-gradient(90deg,#f0a45a,#c8742a,#f0a45a);background-size:200% 100%;color:#14100b;animation:hot-shine 2.4s linear infinite}
+.mmenu a.hot{display:flex;align-items:center;gap:10px;color:#c8742a}
+.burger.has-hot{position:relative}.burger.has-hot::after{content:"";position:absolute;top:6px;right:5px;width:9px;height:9px;border-radius:50%;background:#e0893a;border:2px solid #fff;animation:kp-pulse 1.6s infinite}
+@keyframes hot-glow{0%,100%{box-shadow:0 0 0 0 rgba(224,137,58,0)}50%{box-shadow:0 0 0 4px rgba(224,137,58,.28)}}
+@keyframes hot-shine{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.top nav a.hot,.hot i,.hot b,.burger.has-hot::after{animation:none}}

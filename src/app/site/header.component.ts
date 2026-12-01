@@ -7,7 +7,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { LOGO_COMPACT } from './logo';
 import { CAPSULES, CAPSULES_LIVE } from './capsules.data';
 
-interface Item { label: string; id?: string; route?: string }
+interface Item { label: string; id?: string; route?: string; hot?: boolean }
 
 @Component({
   selector: 'app-header',
@@ -17,13 +17,14 @@ interface Item { label: string; id?: string; route?: string }
       <a class="brand" href="/" aria-label="PMP house" [innerHTML]="logo" (click)="nav.section('top', $event)"></a>
       <nav aria-label="Menu">
         @for (n of items; track n.label) {
-          @if (n.route) { <a [routerLink]="n.route" routerLinkActive="on" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a> }
+          @if (n.hot) { <a class="hot" [routerLink]="n.route" routerLinkActive="on" (click)="nav.menuOpen.set(false)"><i aria-hidden="true"></i>{{ t(n.label) }}<b>{{ hotNote }}</b></a> }
+          @else if (n.route) { <a [routerLink]="n.route" routerLinkActive="on" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a> }
           @else { <a [href]="'#' + n.id" (click)="nav.section(n.id!, $event)">{{ t(n.label) }}</a> }
         }
       </nav>
       <div class="top-end">
         <a class="tel" [href]="'tel:+' + s.whatsapp">{{ s.phone }}</a>
-        <button type="button" class="burger" [attr.aria-expanded]="nav.menuOpen()" aria-controls="mmenu"
+        <button type="button" class="burger" [class.has-hot]="hot" [attr.aria-expanded]="nav.menuOpen()" aria-controls="mmenu"
                 [attr.aria-label]="t('menu')" (click)="nav.menuOpen.set(!nav.menuOpen())">
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
             @if (nav.menuOpen()) { <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/> }
@@ -35,7 +36,8 @@ interface Item { label: string; id?: string; route?: string }
     @if (nav.menuOpen()) {
       <div class="mmenu" id="mmenu">
         @for (n of items; track n.label) {
-          @if (n.route) { <a [routerLink]="n.route" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a> }
+          @if (n.hot) { <a class="hot" [routerLink]="n.route" (click)="nav.menuOpen.set(false)"><i aria-hidden="true"></i>{{ t(n.label) }}<b>{{ hotNote }}</b></a> }
+          @else if (n.route) { <a [routerLink]="n.route" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a> }
           @else { <a [href]="'#' + n.id" (click)="nav.section(n.id!, $event)">{{ t(n.label) }}</a> }
         }
         <div class="mm-end">
@@ -51,10 +53,13 @@ export class HeaderComponent {
   readonly s = SETTINGS;
   /* our own constant SVG, safe to insert */
   readonly logo = inject(DomSanitizer).bypassSecurityTrustHtml(LOGO_COMPACT);
+  /** the capsules sale is on: the menu item is highlighted like a promotion */
+  readonly hot = CAPSULES_LIVE && CAPSULES.some(c => c.status !== 'sold');
+  readonly hotNote = (n => n === 1 ? 'poslední kus' : `poslední ${n} ks`)(CAPSULES.filter(c => c.status !== 'sold').length);
   readonly items: Item[] = [
     { route: '/modely', label: 'navModels' },
     /* temporary: the two space capsules, shown while the page is switched on and at least one is not sold */
-    ...(CAPSULES_LIVE && CAPSULES.some(c => c.status !== 'sold') ? [{ route: '/kapsle', label: 'navCaps' }] : []),
+    ...(this.hot ? [{ route: '/kapsle', label: 'navCaps', hot: true }] : []),
     { id: 'konfigurator', label: 'navCfg' }, { id: 'konstrukce', label: 'navTypes' },
     { route: '/reference', label: 'navRefs' }, { route: '/montaz', label: 'navMontage' },
     { id: 'otazky', label: 'navFaq' }, { route: '/kontakt', label: 'navContact' },
