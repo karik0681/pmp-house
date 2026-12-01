@@ -20,7 +20,7 @@ const ICONS: Record<string, string> = {
   film: '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/>',
 };
 
-/** /kapsle: the two last space capsules, Venus and Jupiter. A temporary sales page (see CAPSULES_LIVE). */
+/** /mobilni-domky: the two last space-style mobile homes, Venus and Jupiter. A temporary sales page (see CAPSULES_LIVE). */
 @Component({
   selector: 'app-capsules-page',
   imports: [RouterLink],
@@ -28,26 +28,26 @@ const ICONS: Record<string, string> = {
     <main class="kp">
       <section class="kp-hero">
         <div class="kp-hero-t">
-          <p class="crumbs"><a routerLink="/">Domů</a> <span aria-hidden="true">/</span> Vesmírné kapsle</p>
+          <p class="crumbs"><a routerLink="/">Domů</a> <span aria-hidden="true">/</span> Mobilní domky Venus a Jupiter</p>
           <p class="kp-badge"><i></i>{{ left() }} skladem · k vidění v Praze</p>
           <h1>Bydlení, které vypadá jako <span class="kp-grad">z budoucnosti</span></h1>
-          <p class="kp-lead">Vesmírné kapsle Venus a Jupiter: panoramatická okna 270°, terasa, chytrá domácnost. Prodáváme poslední dva kusy.</p>
+          <p class="kp-lead">Mobilní domky Venus a Jupiter: panoramatická okna 270°, terasa, chytrá domácnost. Prodáváme poslední dva kusy.</p>
           <ul class="kp-chips"><li>Okna 270°</li><li>28 a 38 m²</li><li>Prohlídka v Praze</li></ul>
           <div class="cta">
-            <a class="btn kp-btn" href="#kapsle" (click)="go('kapsle', $event)">Vybrat kapsli <span aria-hidden="true">→</span></a>
+            <a class="btn kp-btn" href="#domky" (click)="go('domky', $event)">Vybrat domek <span aria-hidden="true">→</span></a>
             <a class="btn kp-btn-o" href="#prohlidka" (click)="go('prohlidka', $event)">Domluvit prohlídku</a>
           </div>
         </div>
         <div class="kp-media" [class.is-on]="playing()">
-          <video #vid src="/kapsle/video.mp4" poster="/kapsle/video-poster.webp" muted loop playsinline preload="metadata"
-            [attr.autoplay]="motion ? '' : null" [controls]="playing()" aria-label="Video: prohlídka kapsle Jupiter zvenku i zevnitř"></video>
+          <video #vid src="/domky/video.mp4" poster="/domky/video-poster.webp" muted loop playsinline preload="metadata"
+            [attr.autoplay]="motion ? '' : null" [controls]="playing()" aria-label="Video: prohlídka domku Jupiter zvenku i zevnitř"></video>
           @if (!playing()) {
             <button type="button" class="kp-play" (click)="play(vid)"><i aria-hidden="true"></i>Přehrát video se zvukem · 0:48</button>
           }
         </div>
       </section>
 
-      <section class="kp-sec" id="kapsle"><div class="wrap">
+      <section class="kp-sec" id="domky"><div class="wrap">
         <h2 class="rv">Dva modely. Dva poslední kusy.</h2>
         <div class="kp-duo">
           @for (c of capsules; track c.id) {
@@ -55,14 +55,14 @@ const ICONS: Record<string, string> = {
               <div class="kp-gal">
                 <button type="button" class="kp-main" [attr.aria-label]="'Zvětšit fotku ' + c.name" (click)="open(c, shown()[c.id])">
                   @for (p of c.photos; track p; let i = $index) {
-                    <img [class.on]="shown()[c.id] === i" [src]="'/kapsle/' + p + '-1280.webp'" [attr.srcset]="'/kapsle/' + p + '-640.webp 640w, /kapsle/' + p + '-1280.webp 1280w'"
+                    <img [class.on]="shown()[c.id] === i" [src]="'/domky/' + p + '-1280.webp'" [attr.srcset]="'/domky/' + p + '-640.webp 640w, /domky/' + p + '-1280.webp 1280w'"
                       sizes="(max-width: 900px) 100vw, 620px" width="1280" height="400" [attr.loading]="i ? 'lazy' : null" [alt]="c.name + ', fotka ' + (i + 1)">
                   }
                 </button>
                 <div class="kp-thumbs">
                   @for (p of c.photos; track p; let i = $index) {
                     <button type="button" [attr.aria-pressed]="shown()[c.id] === i" [attr.aria-label]="'Fotka ' + (i + 1)" (click)="pick(c, i)">
-                      <img [src]="'/kapsle/' + p + '-640.webp'" width="640" height="200" loading="lazy" alt=""></button>
+                      <img [src]="'/domky/' + p + '-640.webp'" width="640" height="200" loading="lazy" alt=""></button>
                   }
                 </div>
               </div>
@@ -84,7 +84,7 @@ const ICONS: Record<string, string> = {
 
       <section class="kp-sec kp-cmp"><div class="wrap">
         <h2 class="rv">Venus, nebo Jupiter?</h2>
-        <div class="kp-tbl rv" role="table" aria-label="Srovnání kapslí">
+        <div class="kp-tbl rv" role="table" aria-label="Srovnání domků">
           <div class="kp-tr kp-th" role="row"><span role="columnheader"></span>@for (c of capsules; track c.id) { <span role="columnheader">{{ c.name }}</span> }</div>
           @for (r of compare; track r[0]) {
             <div class="kp-tr" role="row"><span role="rowheader">{{ r[0] }}</span><span role="cell">{{ r[1] }}</span><span role="cell">{{ r[2] }}</span></div>
@@ -92,14 +92,14 @@ const ICONS: Record<string, string> = {
         </div>
         <div class="kp-plans">
           @for (c of capsules; track c.id) {
-            <figure class="rv"><img [src]="'/kapsle/' + c.plan + '-1280.webp'" width="1280" height="400" loading="lazy" [alt]="'Půdorys ' + c.name">
+            <figure class="rv"><img [src]="'/domky/' + c.plan + '-1280.webp'" width="1280" height="400" loading="lazy" [alt]="'Půdorys ' + c.name">
               <figcaption>Půdorys {{ c.name }}</figcaption></figure>
           }
         </div>
       </div></section>
 
       <section class="kp-sec"><div class="wrap">
-        <h2 class="rv">Co mají obě kapsle</h2>
+        <h2 class="rv">Co mají oba domky</h2>
         <div class="kp-feat">
           @for (f of features; track f.h; let i = $index) {
             <div class="rv" [style.transition-delay]="(i % 3) * 90 + 'ms'">
@@ -122,7 +122,7 @@ const ICONS: Record<string, string> = {
             <li>Elektroinstalace Schneider, Chint, Panasonic, Midea</li>
           </ul>
         </div>
-        <img class="rv" src="/kapsle/cutaway-1280.webp" width="1280" height="400" loading="lazy" alt="Řez kapslí: vrstvy konstrukce, izolace a skel">
+        <img class="rv" src="/domky/cutaway-1280.webp" width="1280" height="400" loading="lazy" alt="Řez domkem: vrstvy konstrukce, izolace a skel">
       </div></section>
 
       <section class="kp-sec kp-faq"><div class="wrap duo">
@@ -133,7 +133,7 @@ const ICONS: Record<string, string> = {
       <section class="kp-sec kp-form" id="prohlidka"><div class="wrap duo">
         <div class="rv">
           <h2>Přijeďte se podívat</h2>
-          <p class="kp-lead">Obě kapsle stojí v Praze. Napište nám a domluvíme prohlídku, cenu i dopravu na vaše místo.</p>
+          <p class="kp-lead">Oba domky stojí v Praze. Napište nám a domluvíme prohlídku, cenu i dopravu na vaše místo.</p>
           <p class="kp-tel"><a [href]="'tel:+' + s.whatsapp">{{ s.phone }}</a></p>
           <p><a class="btn btn-wa" [href]="'https://wa.me/' + s.whatsapp + '?text=' + waText" target="_blank" rel="noopener">WhatsApp</a></p>
         </div>
@@ -141,7 +141,7 @@ const ICONS: Record<string, string> = {
           <p class="kp-ok rv in" role="status">Děkujeme. Ozveme se vám do 1 pracovního dne a domluvíme prohlídku.</p>
         } @else {
           <form class="kp-f rv" novalidate (submit)="send($event)">
-            <div class="kp-pick" role="radiogroup" aria-label="Která kapsle vás zajímá">
+            <div class="kp-pick" role="radiogroup" aria-label="Který domek vás zajímá">
               @for (o of options; track o.id) {
                 <button type="button" role="radio" [attr.aria-checked]="model() === o.id" (click)="model.set(o.id)">{{ o.label }}</button>
               }
@@ -151,7 +151,7 @@ const ICONS: Record<string, string> = {
               <label class="fld"><span>Telefon</span><input type="tel" autocomplete="tel" [value]="phone()" (input)="phone.set($any($event.target).value)"></label>
               <label class="fld"><span>E-mail</span><input type="email" autocomplete="email" [value]="email()" (input)="email.set($any($event.target).value)"></label>
             </div>
-            <label class="fld"><span>Kam byste kapsli postavili? (nepovinné)</span><input [value]="place()" (input)="place.set($any($event.target).value)"></label>
+            <label class="fld"><span>Kam byste domek postavili? (nepovinné)</span><input [value]="place()" (input)="place.set($any($event.target).value)"></label>
             <label class="ct-chk"><input type="checkbox" [checked]="gdpr()" (change)="gdpr.set($any($event.target).checked)"><span>{{ t('gdpr') }}</span></label>
             @if (err()) { <p class="note warn" role="alert">{{ err() }}</p> }
             <button type="submit" class="btn kp-btn" [disabled]="saving()">{{ saving() ? 'Odesíláme…' : 'Domluvit prohlídku' }}</button>
@@ -161,7 +161,7 @@ const ICONS: Record<string, string> = {
 
       @if (box(); as b) {
         <div class="kp-box" role="dialog" aria-modal="true" [attr.aria-label]="b.c.name" (click)="box.set(null)">
-          <img [src]="'/kapsle/' + b.c.photos[b.i] + '-1280.webp'" [alt]="b.c.name + ', fotka ' + (b.i + 1)" (click)="$event.stopPropagation(); step(1)">
+          <img [src]="'/domky/' + b.c.photos[b.i] + '-1280.webp'" [alt]="b.c.name + ', fotka ' + (b.i + 1)" (click)="$event.stopPropagation(); step(1)">
           <button type="button" class="bb kp-x" aria-label="Zavřít" (click)="box.set(null)">×</button>
           <button type="button" class="bb kp-prev" aria-label="Předchozí" (click)="$event.stopPropagation(); step(-1)">‹</button>
           <button type="button" class="bb kp-next" aria-label="Další" (click)="$event.stopPropagation(); step(1)">›</button>
@@ -183,7 +183,7 @@ export class CapsulesPageComponent {
   readonly features = FEATURES;
   readonly faq = FAQ;
   readonly money = money;
-  readonly waText = encodeURIComponent('Dobrý den, mám zájem o vesmírnou kapsli.');
+  readonly waText = encodeURIComponent('Dobrý den, mám zájem o mobilní domek Venus nebo Jupiter.');
   readonly options = [
     ...CAPSULES.filter(c => c.status !== 'sold').map(c => ({ id: c.id as string, label: c.name })),
     { id: 'both', label: 'Ještě nevím' },
@@ -201,9 +201,9 @@ export class CapsulesPageComponent {
   t = (k: string) => this.i18n.t(k);
 
   constructor() {
-    inject(SeoService).page('Vesmírné kapsle Venus a Jupiter',
-      'Poslední dva kusy obytných kapslí Venus (28 m²) a Jupiter (38 m²): okna 270°, terasa, chytrá domácnost. K vidění v Praze.',
-      { path: '/kapsle', noindex: !CAPSULES_LIVE });
+    inject(SeoService).page('Mobilní domky Venus a Jupiter',
+      'Poslední dva kusy mobilních domků Venus (28 m²) a Jupiter (38 m²): okna 270°, terasa, chytrá domácnost. K vidění v Praze.',
+      { path: '/mobilni-domky', noindex: !CAPSULES_LIVE });
     /* photos and blocks slide in as they scroll into view; without a browser (prebuilt page) everything stays visible */
     afterNextRender(() => {
       const root = this.host.nativeElement as HTMLElement;
@@ -246,8 +246,8 @@ export class CapsulesPageComponent {
     const which = this.options.find(o => o.id === this.model())?.label ?? '';
     const want = this.model() === 'both' ? 'Venus nebo Jupiter (ještě neví)' : which;
     const id = await this.leads.add(
-      { name, phone, email, place: this.place().trim(), clientNote: `Zájem o vesmírnou kapsli: ${want}. Prohlídka v Praze.`, cfg: null, price: null, source: this.source.label },
-      `Poptávka ze stránky Vesmírné kapsle (${want}).`, 'Domluvit prohlídku v Praze');
+      { name, phone, email, place: this.place().trim(), clientNote: `Zájem o mobilní domek: ${want}. Prohlídka v Praze.`, cfg: null, price: null, source: this.source.label },
+      `Poptávka ze stránky Mobilní domky Venus a Jupiter (${want}).`, 'Domluvit prohlídku v Praze');
     this.saving.set(false);
     if (!id) { this.err.set(this.t('chat_saveFail')); return; }
     this.tr.goal('lead');

@@ -22,7 +22,7 @@ export const routes: Routes = [
     path: '', component: LayoutComponent, children: [
       { path: '', component: SiteComponent },
       { path: 'modely', component: ModelsPageComponent },
-      { path: 'kapsle', component: CapsulesPageComponent },
+      { path: 'mobilni-domky', component: CapsulesPageComponent },
       { path: 'reference', component: ReferencesComponent },
       { path: 'reference/:slug', component: ReferenceDetailComponent },
       { path: 'montaz', component: MontageComponent },

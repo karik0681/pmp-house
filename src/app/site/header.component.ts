@@ -59,7 +59,7 @@ export class HeaderComponent {
   readonly items: Item[] = [
     { route: '/modely', label: 'navModels' },
     /* temporary: the two space capsules, shown while the page is switched on and at least one is not sold */
-    ...(this.hot ? [{ route: '/kapsle', label: 'navCaps', hot: true }] : []),
+    ...(this.hot ? [{ route: '/mobilni-domky', label: 'navCaps', hot: true }] : []),
     { id: 'konfigurator', label: 'navCfg' }, { id: 'konstrukce', label: 'navTypes' },
     { route: '/reference', label: 'navRefs' }, { route: '/montaz', label: 'navMontage' },
     { id: 'otazky', label: 'navFaq' }, { route: '/kontakt', label: 'navContact' },

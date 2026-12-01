@@ -1,5 +1,5 @@
 /** The two space capsules on sale (a temporary offer: once both are sold, the page is switched off).
-    status: 'available' | 'reserved' | 'sold'. Photos: public/kapsle/<file>-640|1280.webp (wide 3.2 : 1). */
+    status: 'available' | 'reserved' | 'sold'. Photos: public/domky/<file>-640|1280.webp (wide 3.2 : 1). */
 export type CapsuleStatus = 'available' | 'reserved' | 'sold';
 
 export interface Capsule {
@@ -20,7 +20,7 @@ export const CAPSULES_LIVE = true;
 
 export const CAPSULES: Capsule[] = [
   {
-    id: 'venus', name: 'Venus', code: 'PMT30', line: 'Kompaktní kapsle pro dva s panoramatickým výhledem',
+    id: 'venus', name: 'Venus', code: 'PMT30', line: 'Kompaktní domek pro dva s panoramatickým výhledem',
     status: 'available', price: null,
     photos: ['venus-1', 'venus-2', 'venus-3', 'venus-4', 'venus-5'], plan: 'venus-plan',
     facts: [{ k: 'Plocha', v: '28 m²' }, { k: 'Rozměr', v: '8,5 × 3,3 m' }, { k: 'Osob', v: '2' }],
@@ -57,9 +57,9 @@ export const FEATURES: { icon: string; h: string; p: string }[] = [
 ];
 
 export const FAQ: { q: string; a: string }[] = [
-  { q: 'Kde si kapsle můžu prohlédnout?', a: 'Obě kapsle stojí v Praze. Prohlídku si prosím domluvte předem telefonem nebo přes formulář níže.' },
+  { q: 'Kde si domky můžu prohlédnout?', a: 'Oba domky stojí v Praze. Prohlídku si prosím domluvte předem telefonem nebo přes formulář níže.' },
   { q: 'Kolik kusů je k dispozici?', a: 'Skladem jsou poslední dva kusy: jedna Venus a jeden Jupiter. Kdo dřív přijde, ten dřív bydlí.' },
   { q: 'Co je potřeba pro připojení?', a: 'Rovný a únosný podklad, přípojka elektřiny, vody a odpadu. Potřebný příkon je 7,8 kW (Venus) nebo 11 kW (Jupiter).' },
-  { q: 'Dovezete kapsli na místo?', a: 'Ano, po celé České republice. Cenu dopravy a jeřábu spočítáme podle místa, kam kapsli chcete postavit.' },
-  { q: 'Potřebuji stavební povolení?', a: 'Záleží na místě a na tom, jak kapsli budete používat. Před koupí vám poradíme, co si ověřit na stavebním úřadě.' },
+  { q: 'Dovezete domek na místo?', a: 'Ano, po celé České republice. Cenu dopravy a jeřábu spočítáme podle místa, kam domek chcete postavit.' },
+  { q: 'Potřebuji stavební povolení?', a: 'Záleží na místě a na tom, jak domek budete používat. Před koupí vám poradíme, co si ověřit na stavebním úřadě.' },
 ];

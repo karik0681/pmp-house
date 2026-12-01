@@ -666,7 +666,7 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 
 .adm-stats{padding:6px clamp(16px,2.4vw,28px) 24px;max-width:640px}.adm-stats table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.adm-stats th,.adm-stats td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,#dde3dd)}.adm-stats-sum td{font-weight:700;border-bottom:0}.adm-stats-hint{color:var(--mute);font-size:14px}
 
-/* /kapsle: the space capsules page, dark */
+/* /mobilni-domky: the Venus and Jupiter page, dark */
 .kp{padding-top:62px;background:#0d1512;color:#e9efeb}.kp .crumbs{color:#9fb3a8}.kp .crumbs a{color:#e9efeb}
 .kp-hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(calc(100vh - 62px),820px)}
 .kp-hero-t{align-self:center;padding:clamp(32px,5vw,72px) clamp(20px,4vw,64px)}.kp h1{font-size:clamp(36px,4.3vw,64px);line-height:1.04;max-width:13ch;margin-top:16px}
