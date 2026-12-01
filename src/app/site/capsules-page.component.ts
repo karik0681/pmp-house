@@ -55,14 +55,14 @@ const ICONS: Record<string, string> = {
               <div class="kp-gal">
                 <button type="button" class="kp-main" [attr.aria-label]="'Zvětšit fotku ' + c.name" (click)="open(c, shown()[c.id])">
                   @for (p of c.photos; track p; let i = $index) {
-                    <img [class.on]="shown()[c.id] === i" [src]="'/domky/' + p + '-1280.webp'" [attr.srcset]="'/domky/' + p + '-640.webp 640w, /domky/' + p + '-1280.webp 1280w'"
-                      sizes="(max-width: 900px) 100vw, 620px" width="1280" height="400" [attr.loading]="i ? 'lazy' : null" [alt]="c.name + ', fotka ' + (i + 1)">
+                    <img [class.on]="shown()[c.id] === i" [src]="'/domky/' + p + '-1200.webp'" [attr.srcset]="'/domky/' + p + '-600.webp 600w, /domky/' + p + '-1200.webp 1200w'"
+                      sizes="(max-width: 900px) 100vw, 620px" width="1200" height="1600" [attr.loading]="i ? 'lazy' : null" [alt]="alt(c, p)">
                   }
                 </button>
                 <div class="kp-thumbs">
                   @for (p of c.photos; track p; let i = $index) {
                     <button type="button" [attr.aria-pressed]="shown()[c.id] === i" [attr.aria-label]="'Fotka ' + (i + 1)" (click)="pick(c, i)">
-                      <img [src]="'/domky/' + p + '-640.webp'" width="640" height="200" loading="lazy" alt=""></button>
+                      <img [src]="'/domky/' + p + '-600.webp'" width="600" height="800" loading="lazy" alt=""></button>
                   }
                 </div>
               </div>
@@ -92,8 +92,10 @@ const ICONS: Record<string, string> = {
         </div>
         <div class="kp-plans">
           @for (c of capsules; track c.id) {
-            <figure class="rv"><img [src]="'/domky/' + c.plan + '-1280.webp'" width="1280" height="400" loading="lazy" [alt]="'Půdorys ' + c.name">
-              <figcaption>Půdorys {{ c.name }}</figcaption></figure>
+            @if (c.plan; as pl) {
+              <figure class="rv"><img [src]="pl.src" [attr.width]="pl.w" [attr.height]="pl.h" loading="lazy" [alt]="'Půdorys ' + c.name + ' s popisem materiálů'">
+                <figcaption>Půdorys {{ c.name }}: z čeho je domek postavený</figcaption></figure>
+            }
           }
         </div>
       </div></section>
@@ -161,7 +163,7 @@ const ICONS: Record<string, string> = {
 
       @if (box(); as b) {
         <div class="kp-box" role="dialog" aria-modal="true" [attr.aria-label]="b.c.name" (click)="box.set(null)">
-          <img [src]="'/domky/' + b.c.photos[b.i] + '-1280.webp'" [alt]="b.c.name + ', fotka ' + (b.i + 1)" (click)="$event.stopPropagation(); step(1)">
+          <img [src]="'/domky/' + b.c.photos[b.i] + '-1200.webp'" [alt]="alt(b.c, b.c.photos[b.i])" (click)="$event.stopPropagation(); step(1)">
           <button type="button" class="bb kp-x" aria-label="Zavřít" (click)="box.set(null)">×</button>
           <button type="button" class="bb kp-prev" aria-label="Předchozí" (click)="$event.stopPropagation(); step(-1)">‹</button>
           <button type="button" class="bb kp-next" aria-label="Další" (click)="$event.stopPropagation(); step(1)">›</button>
@@ -222,6 +224,11 @@ export class CapsulesPageComponent {
   statusText(c: Capsule) { return { available: 'Skladem 1 ks', reserved: 'Rezervováno', sold: 'Prodáno' }[c.status]; }
   icon(k: string): SafeHtml { return this.svg.bypassSecurityTrustHtml(`<svg viewBox="0 0 24 24">${ICONS[k] ?? ''}</svg>`); }
 
+  /** "venus-loznice-2" → "Mobilní domek Venus: ložnice" */
+  alt(c: Capsule, p: string) {
+    const room: Record<string, string> = { exterier: 'pohled zvenku', loznice: 'ložnice', koupelna: 'koupelna', obyvak: 'obývací pokoj', interier: 'interiér' };
+    return `Mobilní domek ${c.name}: ${room[p.split('-')[1]] ?? 'fotka'}`;
+  }
   pick(c: Capsule, i: number) { this.shown.update(s => ({ ...s, [c.id]: i })); }
   open(c: Capsule, i: number) { this.box.set({ c, i }); }
   step(d: number) { const b = this.box(); if (b) this.box.set({ c: b.c, i: (b.i + d + b.c.photos.length) % b.c.photos.length }); }
