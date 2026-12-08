@@ -85,7 +85,7 @@ export class SiteComponent implements OnDestroy {
     const step = Number(this.route.snapshot.queryParamMap.get('step')) || 0;
     if (loaded) { this.cfg.load(loaded); this.cfg.go(step); }
     /* coming from another page via a menu item: scroll to that section */
-    const target: string | undefined = inject(Router).currentNavigation()?.extras.state?.['scroll'] ?? (typeof history !== 'undefined' ? history.state?.scroll : undefined);
+    const target: string | undefined = this.route.snapshot.data['scroll'] ?? inject(Router).currentNavigation()?.extras.state?.['scroll'] ?? (typeof history !== 'undefined' ? history.state?.scroll : undefined);
     afterNextRender(() => {
       if (loaded) setTimeout(() => scrollToId('konfigurator'), 300);
       else if (target) setTimeout(() => scrollToId(target), 60);

@@ -21,6 +21,8 @@ export const routes: Routes = [
   {
     path: '', component: LayoutComponent, children: [
       { path: '', component: SiteComponent },
+      /* a landing address for ads: the home page, scrolled to the 3D configurator (its canonical link stays the home page) */
+      { path: 'konfigurator', component: SiteComponent, data: { scroll: 'konfigurator' } },
       { path: 'modely', component: ModelsPageComponent },
       { path: 'mobilni-domky', component: CapsulesPageComponent },
       { path: 'reference', component: ReferencesComponent },
