@@ -18,10 +18,14 @@ import { NavService } from './nav.service';
   imports: [RouterLink],
   template: `
     @if (m(); as m) {
-    <main class="kp kp-model">
+    <main class="kp kp-model" [class.kp-sand]="sand()">
       <section class="kp-hero">
         <div class="kp-hero-t">
           <p class="crumbs"><a routerLink="/">Domů</a> <span aria-hidden="true">/</span> <a routerLink="/modely">Modely</a> <span aria-hidden="true">/</span> {{ name(m) }}</p>
+          <div class="kp-th-sw" role="group" aria-label="Vzhled stránky">
+            <button type="button" [attr.aria-pressed]="sand()" (click)="theme(true)">Světlý</button>
+            <button type="button" [attr.aria-pressed]="!sand()" (click)="theme(false)">Tmavý</button>
+          </div>
           <p class="kp-badge"><i></i>Hotový model · {{ m.dim }}</p>
           <h1>{{ name(m) }}</h1>
           <p class="kp-lead">{{ t('md_' + m.id + '_t') }}</p>
@@ -152,6 +156,8 @@ export class ModelPageComponent {
   readonly m = computed(() => modelBySlug(this.slug()));
   readonly others = computed(() => MODELS.filter(o => o.id !== this.m()?.id).slice(0, 3));
 
+  /** sand (light) look by default; the visitor can switch to the dark one, the choice is remembered in the browser */
+  readonly sand = signal(true);
   readonly shown = signal(0);
   readonly box = signal<number | null>(null);
   readonly fname = signal(''); readonly phone = signal(''); readonly email = signal(''); readonly place = signal('');
@@ -187,6 +193,7 @@ export class ModelPageComponent {
       });
     });
     afterNextRender(() => {
+      try { if (localStorage.getItem('pmp-theme') === 'dark') this.sand.set(false); } catch { /* no storage */ }
       const root = this.host.nativeElement as HTMLElement;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
       root.classList.add('kp-anim');
@@ -196,6 +203,10 @@ export class ModelPageComponent {
     });
   }
 
+  theme(sand: boolean) {
+    this.sand.set(sand);
+    try { localStorage.setItem('pmp-theme', sand ? 'sand' : 'dark'); } catch { /* private mode: the choice just isn't kept */ }
+  }
   step(d: number, m: Model) { const b = this.box(); if (b !== null) this.box.set((b + d + m.photos.length) % m.photos.length); }
   go(id: string, e: Event) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
 

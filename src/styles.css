@@ -731,3 +731,22 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 @media(max-width:900px){.kp-gal-hero .kp-main{aspect-ratio:4/3;flex:none}.kp-oth{grid-template-columns:1fr}}
 /* model pages: the ribbed look of container wall panels, kept faint */
 .kp-model,.kp-model .kp-cmp,.kp-model .kp-form{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0,rgba(255,255,255,.028) 2px,rgba(0,0,0,.16) 2px,rgba(0,0,0,.16) 4px,rgba(255,255,255,.012) 4px,rgba(255,255,255,.012) 14px,rgba(0,0,0,.07) 14px,rgba(0,0,0,.07) 18px)}
+
+/* model pages: sand theme (default) and dark theme, switched by the visitor (.kp-sand on the page) */
+.kp-model.kp-sand,.kp-sand .kp-cmp,.kp-sand .kp-form{background-color:#e8dfcf;color:#2a2418;background-image:repeating-linear-gradient(90deg,rgba(120,95,50,.07) 0,rgba(120,95,50,.07) 2px,rgba(120,95,50,.03) 2px,rgba(120,95,50,.03) 4px,transparent 4px,transparent 14px,rgba(120,95,50,.035) 14px,rgba(120,95,50,.035) 18px)}
+.kp-sand .kp-cmp{background-color:#efe8da}
+.kp-sand .crumbs,.kp-sand .crumbs a,.kp-sand h1,.kp-sand h2,.kp-sand h3,.kp-sand .kp-price,.kp-sand dd,.kp-sand .kp-faq summary,.kp-sand .kp-tel a,.kp-sand .kp-o,.kp-sand .kp-more{color:#2a2418}
+.kp-sand .kp-lead,.kp-sand .kp-hero-t p,.kp-sand dt,.kp-sand .kp-price small,.kp-sand .kp-feat p,.kp-sand .kp-faq details p,.kp-sand .kp-o span,.kp-sand .kp-spec p,.kp-sand .kp-form .kp-lead{color:#5a5140}
+.kp-sand .crumbs{color:#5a5140}
+.kp-sand .kp-badge,.kp-sand .kp-chips li{border-color:#c9bb9c;color:#2a2418}
+.kp-sand .kp-facts{background:#d6cab2}.kp-sand .kp-facts div{background:#f5efe3}
+.kp-sand .kp-feat>div,.kp-sand .kp-o,.kp-sand .kp-more{background:#f5efe3;border-color:#d6cab2}
+.kp-sand .kp-btn-o{color:#2a2418;border-color:#2a2418}
+.kp-sand .kp-gal-hero,.kp-sand .kp-thumbs{background:#efe8da}
+.kp-sand .kp-faq details{border-color:#d6cab2!important}
+.kp-sand .kp-o:hover{border-color:#c4711f}
+.kp-sand .kp-ok{color:#2a2418}
+.kp-sand .kp-f{background:#f8f4ea;border:1px solid #d6cab2}
+.kp-th-sw{display:flex;width:fit-content;gap:4px;margin:0 0 14px;padding:3px;border:1px solid #33463e;border-radius:30px}.kp-th-sw button{min-height:38px;padding:0 16px;border:0;border-radius:30px;background:none;color:inherit;font:600 14px var(--body);cursor:pointer}.kp-th-sw button[aria-pressed=true]{background:#e0893a;color:#14100b}
+.kp-sand .kp-th-sw{border-color:#c9bb9c}
+.kp-sand .kp-badge{background:#f5efe3}
