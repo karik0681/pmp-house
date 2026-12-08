@@ -56,6 +56,12 @@ import { NavService } from './nav.service';
         <div class="rv">
           <h2>Parametry modelu</h2>
           <p class="kp-lead">{{ m.text }}</p>
+          <svg class="kp-dim rv" [attr.viewBox]="'0 0 ' + plan(m).vw + ' ' + plan(m).vh" role="img" [attr.aria-label]="'Půdorys: ' + m.dim">
+            <rect class="ln-r" [attr.x]="plan(m).x" [attr.y]="plan(m).y" [attr.width]="plan(m).w" [attr.height]="plan(m).h" rx="2"/>
+            <path class="ln" pathLength="1" [attr.d]="plan(m).top"/><path class="ln" pathLength="1" [attr.d]="plan(m).side"/>
+            <text [attr.x]="plan(m).x + plan(m).w / 2" [attr.y]="plan(m).y - 24" text-anchor="middle">{{ plan(m).lenT }} m</text>
+            <text [attr.x]="plan(m).x + plan(m).w + 26" [attr.y]="plan(m).y + plan(m).h / 2 + 5">{{ plan(m).widT }} m</text>
+          </svg>
         </div>
         <dl class="kp-facts kp-facts-2 rv">
           <div><dt>Rozměr</dt><dd>{{ m.dim }}</dd></div>
@@ -206,6 +212,15 @@ export class ModelPageComponent {
   theme(sand: boolean) {
     this.sand.set(sand);
     try { localStorage.setItem('pmp-theme', sand ? 'sand' : 'dark'); } catch { /* private mode: the choice just isn't kept */ }
+  }
+  /** the plan sketch: a rectangle in scale with its two dimension lines */
+  plan(m: Model) {
+    const k = 42, x = 20, y = 44, w = m.len * k, h = m.wid * k, f = (n: number) => String(n).replace('.', ',');
+    return {
+      vw: x + w + 80, vh: y + h + 16, x, y, w, h, lenT: f(m.len), widT: f(m.wid),
+      top: `M${x} ${y - 14}H${x + w}M${x} ${y - 20}V${y - 8}M${x + w} ${y - 20}V${y - 8}`,
+      side: `M${x + w + 14} ${y}V${y + h}M${x + w + 8} ${y}H${x + w + 20}M${x + w + 8} ${y + h}H${x + w + 20}`,
+    };
   }
   step(d: number, m: Model) { const b = this.box(); if (b !== null) this.box.set((b + d + m.photos.length) % m.photos.length); }
   go(id: string, e: Event) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }

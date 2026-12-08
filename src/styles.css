@@ -750,3 +750,15 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 .kp-th-sw{display:flex;width:fit-content;gap:4px;margin:0 0 14px;padding:3px;border:1px solid #33463e;border-radius:30px}.kp-th-sw button{min-height:38px;padding:0 16px;border:0;border-radius:30px;background:none;color:inherit;font:600 14px var(--body);cursor:pointer}.kp-th-sw button[aria-pressed=true]{background:#e0893a;color:#14100b}
 .kp-sand .kp-th-sw{border-color:#c9bb9c}
 .kp-sand .kp-badge{background:#f5efe3}
+
+/* model pages: a soft light slowly crossing the ribbed wall, and the plan sketch drawing its dimension lines */
+.kp-model{position:relative;overflow:hidden}
+.kp-model::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%) 0 0/260% 100%;-webkit-mask:repeating-linear-gradient(90deg,#000 0,#000 2px,transparent 2px,transparent 18px);mask:repeating-linear-gradient(90deg,#000 0,#000 2px,transparent 2px,transparent 18px);animation:kp-sweep 16s ease-in-out infinite alternate}
+.kp-sand::after{background:linear-gradient(100deg,transparent 30%,rgba(255,250,235,.55) 50%,transparent 70%) 0 0/260% 100%}
+@keyframes kp-sweep{from{background-position:100% 0}to{background-position:0 0}}
+.kp-dim{display:block;width:100%;max-width:420px;height:auto;margin-top:28px;color:inherit;font:600 15px var(--body)}
+.kp-dim text{fill:currentColor}.kp-dim .ln-r{fill:none;stroke:currentColor;stroke-width:2;opacity:.55}
+.kp-dim .ln{fill:none;stroke:#e0893a;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s ease .2s}
+.kp-anim .kp-dim:not(.in) .ln{stroke-dashoffset:1}
+@media(prefers-reduced-motion:reduce){.kp-model::after{animation:none;display:none}}
+.kp-model .wrap,.kp-model .kp-hero-t,.kp-model .kp-gal-hero{position:relative;z-index:2}
