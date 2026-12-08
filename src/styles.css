@@ -571,7 +571,7 @@ h2,.chk h2,.sec-head h2,.legal h2,.xpl-text h2,.duo h2{font-weight:600;letter-sp
 .xmk.left{flex-direction:row-reverse}
 /* best sellers: gallery tiles + bottom sheet on phones */
 .std-c{position:relative}
-.std-open,.std-sheet{display:none}
+.std-open{display:block;position:absolute;inset:0;z-index:1;border-radius:inherit}.std-sheet{display:none}
 @media(max-width:560px){
   .std-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;margin-right:0;padding-right:0}
   .std-c{flex:none;border-radius:8px}
@@ -720,3 +720,12 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 @keyframes hot-glow{0%,100%{box-shadow:0 0 0 0 rgba(224,137,58,0)}50%{box-shadow:0 0 0 4px rgba(224,137,58,.28)}}
 @keyframes hot-shine{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.top nav a.hot,.hot i,.hot b,.burger.has-hot::after{animation:none}}
+
+/* model pages (/modely/<slug>): the capsule page look with a photo gallery in the hero */
+.kp-gal-hero{display:flex;flex-direction:column;background:#0d1512}.kp-gal-hero .kp-main{flex:1;aspect-ratio:auto;min-height:320px}.kp-gal-hero::before{display:none}
+.kp-hero-price{margin:22px 0 0!important}.kp-hero-price small{font:400 15px var(--body);color:#8ea397}
+.kp-spec{align-items:start}.kp-facts-2{grid-template-columns:repeat(2,1fr)}.kp-facts-2 dd{font-size:19px}
+.kp-more{background:#15211c;border:1px solid #243530;color:#e9efeb}.kp-more p{margin:0;font-weight:600}
+.kp-oth{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);margin-top:32px}
+.kp-o{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#e9efeb;background:#15211c;border:1px solid #243530;border-radius:12px;overflow:hidden;padding-bottom:14px}.kp-o img{width:100%;height:auto;aspect-ratio:600/413;object-fit:cover;display:block;margin-bottom:8px}.kp-o b,.kp-o span{padding:0 14px}.kp-o span{color:#9fb3a8;font-size:15px}.kp-o:hover{border-color:#e0893a}
+@media(max-width:900px){.kp-gal-hero .kp-main{aspect-ratio:4/3;flex:none}.kp-oth{grid-template-columns:1fr}}
