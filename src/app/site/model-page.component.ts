@@ -37,12 +37,17 @@ import { NavService } from './nav.service';
           </div>
         </div>
         <div class="kp-media kp-gal-hero">
-          <button type="button" class="kp-main" [attr.aria-label]="'Zvětšit fotku ' + name(m)" (click)="box.set(shown())">
-            @for (p of m.photos; track p; let i = $index) {
-              <img [class.on]="shown() === i" [src]="'/modely/' + m.id + '-' + p + '-1200.webp'" [attr.srcset]="'/modely/' + m.id + '-' + p + '-600.webp 600w, /modely/' + m.id + '-' + p + '-1200.webp 1200w'"
-                sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900" [attr.loading]="i ? 'lazy' : null" [alt]="alt(m, p)">
-            }
-          </button>
+          <div class="kp-stage" (touchstart)="tx = $any($event).touches[0].clientX" (touchend)="swipe($event, m)">
+            <button type="button" class="kp-main" [attr.aria-label]="'Zvětšit fotku ' + name(m)" (click)="box.set(shown())">
+              @for (p of m.photos; track p; let i = $index) {
+                <img [class.on]="shown() === i" [src]="'/modely/' + m.id + '-' + p + '-1200.webp'" [attr.srcset]="'/modely/' + m.id + '-' + p + '-600.webp 600w, /modely/' + m.id + '-' + p + '-1200.webp 1200w'"
+                  sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900" [attr.loading]="i ? 'lazy' : null" [alt]="alt(m, p)">
+              }
+            </button>
+            <button type="button" class="kp-gp kp-gprev" aria-label="Předchozí fotka" (click)="shift(-1, m)">‹</button>
+            <button type="button" class="kp-gp kp-gnext" aria-label="Další fotka" (click)="shift(1, m)">›</button>
+            <span class="kp-cnt" aria-hidden="true">{{ shown() + 1 }} / {{ m.photos.length }}</span>
+          </div>
           <div class="kp-thumbs">
             @for (p of m.photos; track p; let i = $index) {
               <button type="button" [attr.aria-pressed]="shown() === i" [attr.aria-label]="'Fotka ' + (i + 1)" (click)="shown.set(i)">
@@ -221,6 +226,12 @@ export class ModelPageComponent {
       top: `M${x} ${y - 14}H${x + w}M${x} ${y - 20}V${y - 8}M${x + w} ${y - 20}V${y - 8}`,
       side: `M${x + w + 14} ${y}V${y + h}M${x + w + 8} ${y}H${x + w + 20}M${x + w + 8} ${y + h}H${x + w + 20}`,
     };
+  }
+  tx = 0;
+  shift(d: number, m: Model) { this.shown.set((this.shown() + d + m.photos.length) % m.photos.length); }
+  swipe(e: Event, m: Model) {
+    const dx = (e as TouchEvent).changedTouches[0].clientX - this.tx;
+    if (Math.abs(dx) > 40) this.shift(dx < 0 ? 1 : -1, m);
   }
   step(d: number, m: Model) { const b = this.box(); if (b !== null) this.box.set((b + d + m.photos.length) % m.photos.length); }
   go(id: string, e: Event) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }

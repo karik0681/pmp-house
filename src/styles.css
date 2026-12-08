@@ -762,3 +762,11 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 .kp-anim .kp-dim:not(.in) .ln{stroke-dashoffset:1}
 @media(prefers-reduced-motion:reduce){.kp-model::after{animation:none;display:none}}
 .kp-model .wrap,.kp-model .kp-hero-t,.kp-model .kp-gal-hero{position:relative;z-index:2}
+
+/* model gallery: not clipped by the 16:10 media box, arrows + counter + swipe, photos first on phones */
+.kp-gal-hero{aspect-ratio:auto!important;overflow:visible!important}
+.kp-gal-hero .kp-stage{position:relative;flex:1;display:flex;min-height:320px;overflow:hidden}.kp-gal-hero .kp-stage .kp-main{flex:1;min-height:0}
+.kp-gp{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(13,21,18,.62);color:#fff;font:400 30px/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.kp-gp:hover{background:#e0893a;color:#14100b}.kp-gprev{left:12px}.kp-gnext{right:12px}
+.kp-cnt{position:absolute;right:12px;bottom:12px;z-index:3;padding:4px 11px;border-radius:20px;background:rgba(13,21,18,.7);color:#fff;font:600 13px var(--body);pointer-events:none}
+.kp-gal-hero .kp-thumbs{gap:8px;padding:10px}.kp-gal-hero .kp-thumbs button{flex:0 0 76px;height:58px;opacity:.7}
+@media(max-width:900px){.kp-model .kp-hero{display:flex;flex-direction:column}.kp-model .kp-gal-hero{order:-1;width:100%}.kp-gal-hero .kp-stage{flex:none;min-height:0;aspect-ratio:4/3}.kp-gal-hero .kp-stage .kp-main{aspect-ratio:auto}.kp-gal-hero .kp-thumbs{overflow-x:auto;padding:10px 12px}.kp-gal-hero .kp-thumbs button{flex:0 0 84px;height:64px}.kp-gp{width:40px;height:40px}}
