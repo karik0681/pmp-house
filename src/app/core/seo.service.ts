@@ -64,6 +64,8 @@ export class SeoService {
         name: `${SETTINGS.company} ${o.city}`,
         telephone: o.phone.replace(/\s/g, ''),
         address: { '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.locality, postalCode: o.postal, addressCountry: 'CZ' },
+        ...(o.google ? { hasMap: o.google } : {}),
+        sameAs: [o.google, o.firmy].filter(Boolean),
       })),
     };
     let s = this.doc.head.querySelector<HTMLScriptElement>('script#ld-company');
