@@ -88,4 +88,12 @@ export const REFERENCES: Reference[] = [
     solution: { cs: 'Kontejner Premium s panoramatickým oknem v přední stěně a tmavým rámem.' },
     result: { cs: 'Tvar kontejneru zaujme už z ulice a uvnitř je místo na pult i vitríny.' },
   },
+  {
+    slug: 'patrove-zazemi-zelezarstvi', title: { cs: 'Patrové zázemí železářství' }, place: '',
+    year: 2026, use: 'business', type: 'P', L: 6, W: 3, count: 1, days: 1, cover: cover(523), photos: extra(525, 524, 528), demo: false,
+    lead: { cs: 'Dvoupodlažní zázemí pro firmu, postavené z kontejnerů Premium.' },
+    task: { cs: 'Firma potřebuje více místa pro zaměstnance a provoz, ale na pozemku je málo prostoru.' },
+    solution: { cs: 'Kontejnery Premium lze stohovat do dvou pater, takže stavba roste do výšky a nezabírá další plochu.' },
+    result: { cs: 'Vzniklo patrové zázemí ze sériových modulů se sedlovou střechou, které působí jako běžná budova.' },
+  },
 ];
