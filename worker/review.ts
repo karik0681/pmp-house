@@ -35,28 +35,37 @@ export function review(path: string): Response {
   }
   if (target === 'google' || target === 'firmy') return Response.redirect(b[target], 302);
   return page(b.city, b.addr, b.photo,
-    `<a class="b g" href="${b.google}"><span>★★★★★</span>Hodnotit na Googlu</a>` +
-    `<a class="b f" href="${b.firmy}"><span>★★★★★</span>Hodnotit na Firmy.cz</a>` +
+    `<a class="b g" href="${b.google}">★ Hodnotit na Googlu</a>` +
+    `<a class="b f" href="${b.firmy}">★ Hodnotit na Firmy.cz</a>` +
     `<p class="n">Na Firmy.cz klikněte na tlačítko „Ohodnotit“ u naší pobočky.</p>`);
 }
 
-function page(city: string, addr: string, photo: string, body: string): Response {
-  const head = city
-    ? `<header style="background-image:linear-gradient(180deg,#141a2299 0%,#141a22cc 60%,#141a22 100%),url('${photo}')">
-<img class="lg" src="/watermark-light.png" alt="PMP House"><span class="pill">POBOČKA</span><h1>${city}</h1><p class="ad">${addr}</p></header>`
-    : `<header class="plain"><img class="lg" src="/watermark-light.png" alt="PMP House"><h1>Vyberte pobočku</h1></header>`;
+function page(city: string, addr: string, _photo: string, body: string): Response {
   const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#141a22"><title>Hodnocení – PMP House${city ? ' ' + city : ''}</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f2f3f5;color:#141a22}
-header{background:#141a22 center/cover;color:#fff;padding:26px max(24px,calc(50% - 214px)) 90px}header.plain{padding-bottom:80px}
-.lg{height:30px;display:block;margin-bottom:56px}.pill{display:inline-block;background:#f6cc40;color:#141a22;font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px 12px;border-radius:20px}
-h1{font-size:40px;line-height:1.05;margin:12px 0 6px;font-weight:800}.ad{margin:0;color:#f6cc40;font-weight:600;font-size:15px}
-main{max-width:460px;margin:-60px auto 30px;padding:0 16px}.card{background:#fff;border-radius:22px;padding:26px 20px 18px;box-shadow:0 12px 34px #141a2222;text-align:center}
-.card h2{margin:0 0 4px;font-size:22px}.card .s{margin:0 0 18px;color:#5f6876;font-size:15px}
-.b{display:flex;flex-direction:column;align-items:center;padding:16px;margin:12px 0;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none;color:#fff;background:#141a22}
-.b span{font-size:14px;letter-spacing:3px;color:#f6cc40;margin-bottom:2px}.g{background:#1a73e8}.f{background:#cc0000}.d{background:#141a22}
-.n{font-size:13px;color:#5f6876;margin:14px 0 4px}footer{text-align:center;font-size:13px;color:#5f6876;margin:18px 0 30px}footer a{color:#141a22;font-weight:700;text-decoration:none}
-</style></head><body>${head}<main><div class="card"><h2>Děkujeme, že nás hodnotíte</h2><p class="s">Zabere to jen minutu a moc nám pomůže.</p>${body}</div>
-<footer><a href="/">pmphouse.cz</a> · obytné kontejnery a mobilní domy</footer></main></body></html>`;
+<meta name="robots" content="noindex"><meta name="theme-color" content="#eef3f1"><title>Hodnocení – PMP House${city ? ' ' + city : ''}</title><style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+font-family:Outfit,Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2a24;
+background:radial-gradient(120% 80% at 10% 0%,#ffffff 0%,#eef4f1 45%,#e4ece8 100%)}
+main{width:100%;max-width:420px;text-align:center;padding:34px 24px 26px;border-radius:32px;
+background:linear-gradient(160deg,#ffffffd9,#ffffff99);border:1px solid #ffffffcc;
+box-shadow:0 1px 0 #fff inset,0 20px 50px #2e4a3a1f;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.lg{height:46px;margin-bottom:6px}.line{width:150px;height:3px;border-radius:3px;background:#e3ae2c;margin:0 auto 22px}
+.k{font-size:12px;letter-spacing:.12em;color:#6b7470;font-weight:700}
+h1{font-size:30px;line-height:1.1;color:#163d22;margin:8px 0 10px;font-weight:800}
+.st{color:#e8ac24;font-size:22px;letter-spacing:5px}.s{color:#59625d;margin:8px 0 20px;font-size:15px}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;margin:12px 0;border-radius:18px;font-weight:700;font-size:17px;
+text-decoration:none;background:#ffffffcc;border:1.5px solid;box-shadow:0 6px 18px #2e4a3a14}
+.g{color:#1a73e8;border-color:#1a73e855}.f{color:#cc0000;border-color:#cc000055}
+.n{font-size:12.5px;color:#7a837e;margin:14px 0 0}
+.br{margin-top:22px;padding-top:16px;border-top:1px solid #dfe6e2;font-size:14px;color:#59625d}.br b{display:block;color:#163d22;font-size:16px;margin-bottom:2px}
+.list a{display:block;padding:15px;margin:10px 0;border-radius:18px;background:#ffffffcc;border:1.5px solid #163d2233;color:#163d22;font-weight:700;text-decoration:none}
+</style></head><body><main>
+<img class="lg" src="/gbp/pmphouse-logo-v2.png" alt="PMP House"><div class="line"></div>
+<div class="k">VAŠE ZPĚTNÁ VAZBA</div><h1>${city ? 'Byli jste s námi spokojeni?' : 'Vyberte pobočku'}</h1>
+${city ? '<div class="st">★★★★★</div><p class="s">Ohodnoťte nás na Googlu nebo Firmy.cz.<br>Zabere to jen chvilku a moc nám tím pomůžete.</p>' : ''}
+<div class="${city ? '' : 'list'}">${body}</div>
+${city ? `<div class="br"><b>PMP House · ${city}</b>${addr}</div>` : ''}
+</main></body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 }
