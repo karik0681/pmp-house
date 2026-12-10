@@ -51,8 +51,8 @@ type Office = (typeof SETTINGS.offices)[number];
               } @else {
                 <p class="ofc-a mute">{{ t('ofByPhone') }}</p>
               }
-              <p class="ofc-h">{{ hours() }}</p>
-              <p class="ofc-t"><a [href]="'tel:' + o.phone.replace(/\s/g, '')">{{ o.phone }}</a></p>
+              <p class="ofc-h">{{ o.hours || hours() }}</p>
+              <p class="ofc-t"><a [href]="'tel:' + o.phone.replace(/\s/g, '')">{{ o.phone }}</a>@if (o.phone2) { · <a [href]="'tel:' + o.phone2.replace(/\s/g, '')">{{ o.phone2 }}</a> }</p>
               <div class="ofc-b">
                 @if (o.street) {
                   <a class="btn btn-g" [href]="o.google || gmaps(o)" target="_blank" rel="noopener">{{ t('ofNav') }}</a>

@@ -56,7 +56,7 @@ export class SeoService {
       openingHoursSpecification: [{
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '07:30', closes: '16:00',
+        opens: '08:00', closes: '16:00',
       }],
       sameAs: [...Object.values(SETTINGS.social), ...SETTINGS.offices.flatMap(o => [o.google, o.firmy])].filter(Boolean),
       department: SETTINGS.offices.filter(o => o.street && !o.main).map(o => ({
