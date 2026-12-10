@@ -1,7 +1,6 @@
 /* Photos with the company logo burnt into the pixels, so a saved or copied photo still carries the brand.
    Our own photos (/domky, /modely, /montaz, /hero) are read from the static files.
-   The older galleries on the company's other sites refuse requests from Cloudflare, so for now they keep the CSS logo (styles.css, .wm);
-   /foto/pp/... and /foto/wp/... start working as soon as those photos are allowed or copied here.
+   Reference photos (public/reference) already carry the logo and are served as they are.
    The logo (public/watermark-light.png) goes to the bottom right corner, 22 % of the photo width, like the old CSS overlay.
    Each result is kept in the Cloudflare cache, so a photo is processed once. If processing fails, the original photo is served. */
 
@@ -15,14 +14,10 @@ export interface PhotoEnv {
 }
 
 const OWN = /^\/(domky|modely|montaz|hero)\/[\w.-]+\.(webp|jpe?g|png)$/i;
-const REMOTE: Record<string, string> = {
-  pp: 'https://pmp-house.cz/images/projekty/',
-  wp: 'https://pmp-mobilnidomy.cz/wp-content/uploads/',
-};
 /* drawings and pictures without a photo: no logo */
 const SKIP = /pudorys|cutaway|sestavy/i;
 
-export const isPhoto = (path: string) => OWN.test(path) || /^\/foto\/(pp|wp)\//.test(path);
+export const isPhoto = (path: string) => OWN.test(path);
 
 const stream = (b: ArrayBuffer) => new Response(b).body!;
 
@@ -33,15 +28,7 @@ export async function photo(request: Request, env: PhotoEnv, wait: (p: Promise<u
   const hit = cache && (await cache.match(request));
   if (hit) return hit;
 
-  let src: Response;
-  const m = path.match(/^\/foto\/(pp|wp)\/(.+)$/);
-  if (m) {
-    const rest = m[2];
-    if (rest.includes('..') || !/\.(webp|jpe?g|png)$/i.test(rest)) return new Response('not found', { status: 404 });
-    src = await fetch(REMOTE[m[1]] + rest, { cf: { cacheEverything: true, cacheTtl: 86400 } } as RequestInit);
-  } else {
-    src = await env.ASSETS.fetch(new Request(url.origin + path));
-  }
+  const src = await env.ASSETS.fetch(new Request(url.origin + path));
   if (!src.ok) return new Response('not found', { status: 404 });
 
   const type = src.headers.get('content-type') || 'image/jpeg';
