@@ -6,7 +6,8 @@ export const SIZES = {
 };
 /* published "from" prices, excl. VAT */
 export const PRICES = { Y: { '6x3': 110000 }, K: { '2.4x2.4': 65000, '4x2.4': 80000, '6x2.4': 99000, '6x3': 110000 }, P: { '6x3': 130000, '9x3': 200000 } };
-const UP = 'https://pmp-mobilnidomy.cz/wp-content/uploads/';
+/* photos from the company's other sites go through /foto/..., where the logo is drawn in (worker/photo.ts) */
+const UP = '/foto/wp/';
 export const PROJECTS = [
   ['2026/08/real-2.png', 'Květinové studio', 'Jihočeský kraj', 'P'], ['2026/08/Rectangle-60.png', 'Kontejner pro pastýře', 'Praha', 'Y'],
   ['2026/08/WhatsApp-Image-2025-01-05-at-22.45.12-2-1.png', 'Půjčovna aut', 'Brno', 'K'], ['2026/08/WhatsApp-Image-2025-08-15-at-08.38.27.jpeg', 'Zázemí golfového klubu', 'Praha', 'K'],
@@ -17,7 +18,7 @@ const IN = [11, 12, 34, 36, 53, 54, 55, 60, 61, 63, 64, 68, 70, 72, 91, 92, 93, 
 const BATH = [62, 79, 87, 88, 89, 90, 118, 127, 129, 159, 160];
 const TWO = [132, 150, 152, 153, 155, 166];
 const SMALL = [19, 20, 27, 28, 77, 78, 80, 134, 154, 170, 175, 177];
-const PL = 'https://pmp-house.cz/images/projekty/modularni-stavby-pmp-';
+const PL = '/foto/pp/modularni-stavby-pmp-';
 const ALL = Array.from({ length: 179 }, (_, i) => {
   const n = i + 1, id = String(n).padStart(3, '0');
   const album = TWO.includes(n) ? 'two' : BATH.includes(n) ? 'bath' : IN.includes(n) ? 'in' : SMALL.includes(n) ? 'small' : 'out';

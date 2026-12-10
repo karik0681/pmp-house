@@ -4,8 +4,9 @@ import { PRICES, SIZES } from '../src/app/configurator/data';
 import { cleanup, crm, CrmEnv } from './crm';
 import { SETTINGS } from '../src/app/core/settings';
 import { chatId, cleanupChats, record } from './chats';
+import { isPhoto, photo, PhotoEnv } from './photo';
 
-interface Env extends CrmEnv {
+interface Env extends CrmEnv, PhotoEnv {
   ASSETS: { fetch(r: Request): Promise<Response> };
   AI: { run(model: string, input: unknown): Promise<unknown> };
 }
@@ -190,6 +191,7 @@ export default {
     if (pathname === '/api/assistant') return assistant(request, env);
     const wait = (p: Promise<unknown>) => (ctx ? ctx.waitUntil(p) : void p);
     if (pathname === '/api/chat') return chat(request, env, wait);
+    if (request.method === 'GET' && isPhoto(pathname)) return photo(request, env, wait);
     const ip = request.headers.get('cf-connecting-ip') || '?';
     const answer = await crm(request, env, pathname, wait, () => tooMany(ip));
     if (answer) return answer;

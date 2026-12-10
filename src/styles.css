@@ -465,9 +465,8 @@ app-chat-widget[hidden]{display:none!important}
 @media (max-width:700px){.album{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}.tile-tags button:nth-child(n+4){display:none}}
 @media (max-width:380px){.album{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* watermark on full-size project photos (detail page and full-screen viewer): logo in the corner */
+/* full-size photos: the logo is drawn into the picture itself by the server (worker/photo.ts), so it stays when the photo is saved */
 .wm{position:relative}
-.wm::after{content:"";position:absolute;right:3%;bottom:3%;width:22%;max-width:180px;aspect-ratio:424/96;background:url(/watermark-light.svg) no-repeat center/contain;opacity:.8;pointer-events:none}
 .box-ph{display:inline-block;line-height:0}
 .tags button{flex:none}@media (max-width:700px){.tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:0 16px 4px}.tags::-webkit-scrollbar{display:none}}
 
