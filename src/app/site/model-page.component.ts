@@ -54,7 +54,7 @@ import { NavService } from './nav.service';
       <section class="wrap pg-body">
         <div class="mosaic">
           @for (p of m.photos.slice(0, 4); track p; let i = $index) {
-            <button type="button" class="ph wm" [class.big]="i === 0" [attr.aria-label]="'Zvětšit fotku ' + (i + 1)" (click)="box.set(i)">
+            <button type="button" class="ph" [class.big]="i === 0" [attr.aria-label]="'Zvětšit fotku ' + (i + 1)" (click)="box.set(i)">
               <img [src]="'/modely/' + m.id + '-' + p + (i === 0 ? '-1200.webp' : '-600.webp')" [alt]="alt(m, p)" [attr.loading]="i ? 'lazy' : null">
               @if (i === 3 && m.photos.length > 4) { <span class="md-more">+{{ m.photos.length - 4 }}</span> }
             </button>

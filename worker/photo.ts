@@ -1,6 +1,7 @@
 /* Photos with the company logo burnt into the pixels, so a saved or copied photo still carries the brand.
-   - our own photos (/domky, /modely, /montaz, /hero) are read from the static files;
-   - the older galleries are read from the company's other sites through /foto/pp/... and /foto/wp/...
+   Our own photos (/domky, /modely, /montaz, /hero) are read from the static files.
+   The older galleries on the company's other sites refuse requests from Cloudflare, so for now they keep the CSS logo (styles.css, .wm);
+   /foto/pp/... and /foto/wp/... start working as soon as those photos are allowed or copied here.
    The logo (public/watermark-light.png) goes to the bottom right corner, 22 % of the photo width, like the old CSS overlay.
    Each result is kept in the Cloudflare cache, so a photo is processed once. If processing fails, the original photo is served. */
 
