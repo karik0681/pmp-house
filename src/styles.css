@@ -770,3 +770,21 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 .kp-cnt{position:absolute;right:12px;bottom:12px;z-index:3;padding:4px 11px;border-radius:20px;background:rgba(13,21,18,.7);color:#fff;font:600 13px var(--body);pointer-events:none}
 .kp-gal-hero .kp-thumbs{gap:8px;padding:10px}.kp-gal-hero .kp-thumbs button{flex:0 0 76px;height:58px;opacity:.7}
 @media(max-width:900px){.kp-model .kp-hero{display:flex;flex-direction:column}.kp-model .kp-gal-hero{order:-1;width:100%}.kp-gal-hero .kp-stage{flex:none;min-height:0;aspect-ratio:4/3}.kp-gal-hero .kp-stage .kp-main{aspect-ratio:auto}.kp-gal-hero .kp-thumbs{overflow-x:auto;padding:10px 12px}.kp-gal-hero .kp-thumbs button{flex:0 0 84px;height:64px}.kp-gp{width:40px;height:40px}}
+
+/* /modely/<slug>: same look as the project pages; the plan sketch with its dimension lines stays at the top */
+.md .rd-head{align-items:center}
+.md-price{font:700 clamp(26px,3vw,38px)/1.1 var(--disp);font-stretch:100%;margin:22px 0 4px!important}.md-price small{font:500 15px var(--body);color:var(--mute);margin-left:8px}
+.md-btns{margin-top:18px}
+.md-side{display:flex;flex-direction:column;gap:12px}
+.md-dim{display:block;width:100%;height:auto;max-height:190px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.md-dim rect{fill:none;stroke:var(--g);stroke-width:2}.md-dim path{fill:none;stroke:var(--post-d);stroke-width:1.6}
+.md-dim text{fill:var(--g);font:600 15px var(--body)}
+.md-more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(23,57,44,.55);color:#fff;font:700 clamp(24px,3vw,40px) var(--disp)}
+.md-text{font-size:clamp(17px,1.4vw,20px);max-width:70ch;margin:clamp(28px,4vw,48px) 0 0}
+.md .more-h.md-h{margin-top:clamp(36px,5vw,64px)!important}.md .md-h+.story{margin-top:22px}
+.md .story{margin-bottom:clamp(28px,4vw,48px)}
+.md-faq,.md-form{margin-top:clamp(48px,6vw,80px)}
+.md-tel{font:700 clamp(28px,3.4vw,42px) var(--disp);margin:20px 0 12px!important}.md-tel a{text-decoration:none;color:var(--g)}
+.md-f{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(20px,2.6vw,30px)}
+.md-ok{font:700 24px/1.3 var(--disp);align-self:center}
+@media(max-width:860px){.md-dim{max-height:150px}}
