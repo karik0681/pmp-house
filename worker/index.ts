@@ -5,6 +5,7 @@ import { cleanup, crm, CrmEnv } from './crm';
 import { SETTINGS } from '../src/app/core/settings';
 import { chatId, cleanupChats, record } from './chats';
 import { isPhoto, photo, PhotoEnv } from './photo';
+import { isReview, review } from './review';
 
 interface Env extends CrmEnv, PhotoEnv {
   ASSETS: { fetch(r: Request): Promise<Response> };
@@ -191,6 +192,7 @@ export default {
     if (pathname === '/api/assistant') return assistant(request, env);
     const wait = (p: Promise<unknown>) => (ctx ? ctx.waitUntil(p) : void p);
     if (pathname === '/api/chat') return chat(request, env, wait);
+    if (request.method === 'GET' && isReview(pathname)) return review(pathname);
     if (request.method === 'GET' && isPhoto(pathname)) return photo(request, env, wait);
     const ip = request.headers.get('cf-connecting-ip') || '?';
     const answer = await crm(request, env, pathname, wait, () => tooMany(ip));

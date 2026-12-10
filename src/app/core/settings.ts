@@ -18,11 +18,11 @@ export const SETTINGS = {
    *  google / firmy = the branch's profile on Google Maps and firmy.cz ('' = no profile yet, no button). */
   offices: [
     { id: 'usti', city: 'Ústí nad Labem', main: true, street: 'Roztoky 9', postal: '403 32', locality: 'Povrly', phone: '+420 777 600 199', phone2: '+420 771 112 113', hours: 'Po–Pá 7:30–16:00',
-      google: 'https://g.page/r/CawoSdneDLlqECE', firmy: 'https://www.firmy.cz/detail/13420079-pmp-house-power-machinery-parts-s-r-o-povrly-roztoky.html', x: 308, y: 82 },
+      google: 'https://g.page/r/CawoSdneDLlqECE', firmy: 'https://www.firmy.cz/detail/13420079', x: 308, y: 82 },
     { id: 'praha', city: 'Praha', main: false, street: 'Náchodská 116/208', postal: '193 00', locality: 'Praha 9 – Horní Počernice', phone: '+420 771 112 113',
-      google: 'https://g.page/r/Cdhh3kgRcgdbECE', firmy: '', x: 375, y: 211 },
+      google: 'https://g.page/r/Cdhh3kgRcgdbECE', firmy: 'https://www.firmy.cz/detail/14112322', x: 375, y: 211 },
     { id: 'brno', city: 'Brno', main: false, street: 'Hodějice 397', postal: '684 01', locality: 'Hodějice', phone: '+420 771 112 113',
-      google: 'https://maps.app.goo.gl/mhnTEz7M9jxyez2XA', firmy: 'https://www.firmy.cz/detail/13419644-pmp-house-power-machinery-parts-s-r-o-hodejice.html', x: 714, y: 434 },
+      google: 'https://maps.app.goo.gl/mhnTEz7M9jxyez2XA', firmy: 'https://www.firmy.cz/detail/13419644', x: 714, y: 434 },
   ],
   /** Opening hours, confirmed by the company. */
   hours: { cs: 'Po–Pá 8:00–16:00' },
