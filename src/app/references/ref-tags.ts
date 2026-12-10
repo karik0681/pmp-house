@@ -6,8 +6,5 @@ export function refTags(r: Reference, t: (k: string) => string): string[] {
   return [
     tag(t('tag_' + r.use)),
     tag(t(r.type)),
-    tag(`${r.L}x${r.W}m`),
-    ...(r.count > 1 ? [tag(t('tag_multi'))] : []),
-    tag(r.place),
   ];
 }

@@ -2,10 +2,9 @@ import { PROJECTS, galleryPhoto } from '../configurator/data';
 import { Kind } from '../configurator/model';
 
 /*
- * DEMO REFERENCES
- * Titles, places and cover photos come from the current website.
- * Descriptions, years, sizes and the extra photos are SAMPLE content:
- * replace them with the real story of each project, then set demo: false.
+ * REFERENCES
+ * Photos and titles are real. Texts are general descriptions of the construction type;
+ * place, year, size and assembly time are intentionally not shown.
  */
 
 export type Use = 'business' | 'education' | 'leisure' | 'agri' | 'storage';
@@ -26,66 +25,66 @@ export const USES: Use[] = ['business', 'education', 'leisure', 'agri', 'storage
 export const REFERENCES: Reference[] = [
   {
     slug: 'kvetinove-studio', title: { cs: 'Květinové studio' }, place: 'Jihočeský kraj',
-    year: 2025, use: 'business', type: 'P', L: 6, W: 3, count: 1, days: 1, cover: cover(0), photos: extra(3, 11, 36), demo: true,
-    lead: { cs: 'Prodejna květin s velkým prosklením do ulice, aby kytice byly vidět už z chodníku.' },
-    task: { cs: 'Majitelka hledala malou prodejnu, která bude hotová před sezónou a nebude potřebovat stavební práce na místě.' },
-    solution: { cs: 'Zvolili jsme Premium bez prostředních sloupů. Přední stěnu tvoří francouzské dveře, uvnitř je pult, umyvadlo a police na vědra s vodou.' },
-    result: { cs: 'Kontejner stál na připravených patkách za jedno dopoledne. Prodejna otevřela týden po dodání.' },
+    year: 2025, use: 'business', type: 'P', L: 6, W: 3, count: 1, days: 1, cover: cover(0), photos: extra(3, 11, 36), demo: false,
+    lead: { cs: 'Květinové studio v kontejneru Premium: prodejna, která přijede hotová.' },
+    task: { cs: 'Prodejna květin potřebuje světlý prostor a rychlý start bez stavebních prací na místě.' },
+    solution: { cs: 'Zvolen kontejner Premium. Přiváží se celý hotový a stačí ho usadit na připravený podklad.' },
+    result: { cs: 'Po usazení a připojení energií je prodejna připravená k vybavení a otevření.' },
   },
   {
     slug: 'kontejner-pro-pastyre', title: { cs: 'Kontejner pro pastýře' }, place: 'Praha',
-    year: 2025, use: 'agri', type: 'Y', L: 6, W: 3, count: 1, days: 1, cover: cover(1), photos: extra(5, 7, 12), demo: true,
-    lead: { cs: 'Jednoduché zázemí u pastvin: místo na přespání, uskladnění vybavení a suché oblečení.' },
-    task: { cs: 'Pastvina je daleko od obce a bez přípojek. Kontejner musel zvládnout horší příjezd a fungovat bez stálé elektřiny.' },
-    solution: { cs: 'Ekonom s jednou místností, policemi a přípravou na solární panel. Stojí na betonových patkách, aby pod podlahou proudil vzduch.' },
-    result: { cs: 'Hydraulická ruka kontejner usadila přímo z návěsu, autojeřáb nebyl potřeba.' },
+    year: 2025, use: 'agri', type: 'Y', L: 6, W: 3, count: 1, days: 1, cover: cover(1), photos: extra(5, 7, 12), demo: false,
+    lead: { cs: 'Jednoduché zázemí v kontejneru Ekonom, určené pro práci v terénu.' },
+    task: { cs: 'V terénu je potřeba suché, uzamykatelné místo na odpočinek a uložení vybavení.' },
+    solution: { cs: 'Kontejner Ekonom je pevná ocelová konstrukce s izolovanými stěnami. Stačí ho položit na rovný podklad.' },
+    result: { cs: 'Zázemí je připravené k použití hned po dodání a v případě potřeby ho lze přesunout jinam.' },
   },
   {
     slug: 'pujcovna-aut', title: { cs: 'Půjčovna aut' }, place: 'Brno',
-    year: 2025, use: 'business', type: 'K', L: 6, W: 3, count: 1, days: 1, cover: cover(2), photos: extra(8, 34, 62), demo: true,
-    lead: { cs: 'Kancelář pro výdej a vracení aut přímo na parkovišti.' },
-    task: { cs: 'Firma potřebovala kancelář, kterou může později přesunout na jiné parkoviště.' },
-    solution: { cs: 'Standard 3 × 6 m s pracovním pultem pro dva lidi, klimatizací a WC. Elektřina vede z přípojky parkoviště.' },
-    result: { cs: 'Kontejner jde kdykoli odpojit a převézt jinam celý, i s vybavením.' },
+    year: 2025, use: 'business', type: 'K', L: 6, W: 3, count: 1, days: 1, cover: cover(2), photos: extra(8, 34, 62), demo: false,
+    lead: { cs: 'Kancelář půjčovny aut v kontejneru Standard.' },
+    task: { cs: 'Půjčovna potřebuje malou kancelář přímo na parkovišti, kterou lze případně přemístit.' },
+    solution: { cs: 'Kontejner Standard s dveřmi a okny, připravený na elektroinstalaci a vybavení kanceláře.' },
+    result: { cs: 'Kontejner jde kdykoli odpojit a převézt celý, i s vybavením.' },
   },
   {
     slug: 'zazemi-golfoveho-klubu', title: { cs: 'Zázemí golfového klubu' }, place: 'Praha',
-    year: 2025, use: 'leisure', type: 'K', L: 6, W: 3, count: 2, days: 2, cover: cover(3), photos: extra(132, 150, 79), demo: true,
-    lead: { cs: 'Dva spojené moduly: recepce, šatna a sociální zařízení u odpaliště.' },
-    task: { cs: 'Klub chtěl zázemí na sezónu bez dlouhé stavby a s rozpočtem známým předem.' },
-    solution: { cs: 'Dva moduly Standard vedle sebe se společnou podlahou. V jednom je recepce, ve druhém šatna, WC a sprcha.' },
-    result: { cs: 'Moduly jsme na místě spojili a utěsnili za dva dny. Přípojky dokončil elektrikář klubu.' },
+    year: 2025, use: 'leisure', type: 'K', L: 6, W: 3, count: 2, days: 2, cover: cover(3), photos: extra(132, 150, 79), demo: false,
+    lead: { cs: 'Zázemí golfového klubu z kontejnerů Standard.' },
+    task: { cs: 'Klub potřebuje zázemí na sezónu bez dlouhé stavby a s rozpočtem známým předem.' },
+    solution: { cs: 'Kontejnery Standard se dají řadit vedle sebe a spojit do větších prostor.' },
+    result: { cs: 'Zázemí vzniká z hotových modulů, takže se místo nemusí dlouho stavět.' },
   },
   {
     slug: 'prodejna-pardubice', title: { cs: 'Prodejna u hlavní silnice' }, place: 'Pardubice',
-    year: 2024, use: 'business', type: 'K', L: 6, W: 3, count: 1, days: 1, cover: cover(4), photos: extra(9, 53, 54), demo: true,
-    lead: { cs: 'Malá prodejna s výlohou a skladem v jednom.' },
-    task: { cs: 'Klient chtěl začít prodávat rychle a bez nájmu v obchodním centru.' },
-    solution: { cs: 'Standard s výlohou v přední stěně a příčkou, která odděluje malý sklad.' },
-    result: { cs: 'Od objednávky po otevření uběhly necelé čtyři týdny.' },
+    year: 2024, use: 'business', type: 'K', L: 6, W: 3, count: 1, days: 1, cover: cover(4), photos: extra(9, 53, 54), demo: false,
+    lead: { cs: 'Prodejna v kontejneru Standard, kterou lze zřídit rychle a bez nájmu.' },
+    task: { cs: 'Malý obchod, který se rychle otevře a nepotřebuje klasickou stavbu.' },
+    solution: { cs: 'Kontejner Standard s výlohou v přední stěně a prostorem pro pult i sklad.' },
+    result: { cs: 'Prodejna přijede hotová, takže vzniká rychleji než klasická stavba.' },
   },
   {
     slug: 'lesni-skolka', title: { cs: 'Lesní školka' }, place: 'Brno',
-    year: 2026, use: 'education', type: 'P', L: 9, W: 3, count: 1, days: 1, cover: cover(5), photos: extra(55, 60, 91), demo: true,
-    lead: { cs: 'Teplé a suché zázemí pro děti, které tráví většinu dne venku.' },
-    task: { cs: 'Školka potřebovala místo na převlékání, jídlo a odpolední spánek, a to na pozemku bez pevných základů.' },
-    solution: { cs: 'Premium 3 × 9 m s velkými okny na jih, zateplenou podlahou a dřevěným obkladem. Stojí na zemních vrutech, které jdou později vyjmout.' },
-    result: { cs: 'Děti mají světlou místnost s výhledem do lesa a pozemek zůstal bez betonu.' },
+    year: 2026, use: 'education', type: 'P', L: 9, W: 3, count: 1, days: 1, cover: cover(5), photos: extra(55, 60, 91), demo: false,
+    lead: { cs: 'Lesní školka v kontejneru Premium: teplé a suché zázemí.' },
+    task: { cs: 'Školka potřebuje teplé a suché místo pro děti, které tráví většinu dne venku.' },
+    solution: { cs: 'Kontejner Premium s velkými okny a dřevěným obkladem se dá usadit na zemní vruty, takže pozemek zůstane bez betonu.' },
+    result: { cs: 'Zázemí lze později odstranit nebo přesunout, aniž by po něm na pozemku zůstala stavba.' },
   },
   {
     slug: 'sklad-chvojno', title: { cs: 'Sklad u dílny' }, place: 'Chvojno',
-    year: 2024, use: 'storage', type: 'Y', L: 6, W: 3, count: 1, days: 1, cover: cover(6), photos: extra(19, 20, 13), demo: true,
-    lead: { cs: 'Uzamykatelný sklad nářadí a materiálu vedle dílny.' },
-    task: { cs: 'Firma potřebovala rychle suchý a uzamykatelný sklad, bez zdění.' },
-    solution: { cs: 'Ekonom s dveřmi v čele a regály po obou stěnách, usazený na zhutněný štěrk a betonové patky.' },
-    result: { cs: 'Sklad slouží i jako výdejna materiálu pro partu na stavbách.' },
+    year: 2024, use: 'storage', type: 'Y', L: 6, W: 3, count: 1, days: 1, cover: cover(6), photos: extra(19, 20, 13), demo: false,
+    lead: { cs: 'Uzamykatelný sklad v kontejneru Ekonom vedle dílny.' },
+    task: { cs: 'Dílna potřebuje suchý a uzamykatelný prostor na nářadí a materiál.' },
+    solution: { cs: 'Kontejner Ekonom s dveřmi v čele, usazený na zhutněný štěrk nebo betonové patky.' },
+    result: { cs: 'Sklad je hotový po dodání a usazení, bez zdění.' },
   },
   {
     slug: 'prodejna-mineralu', title: { cs: 'Prodejna minerálů a drahých kamenů' }, place: 'Praha',
-    year: 2026, use: 'business', type: 'P', L: 6, W: 3, count: 1, days: 1, cover: cover(7), photos: extra(14, 63, 64), demo: true,
-    lead: { cs: 'Butik s vitrínami, kde vynikne světlo a barvy kamenů.' },
-    task: { cs: 'Majitel chtěl prodejnu, která sama působí jako výloha, a dost světla na vitríny.' },
-    solution: { cs: 'Premium s panoramatickým oknem v přední stěně, tmavým rámem a LED osvětlením pod stropem.' },
-    result: { cs: 'Tvar kontejneru zaujme už z ulice a uvnitř zůstává dost místa na pult i vitríny.' },
+    year: 2026, use: 'business', type: 'P', L: 6, W: 3, count: 1, days: 1, cover: cover(7), photos: extra(14, 63, 64), demo: false,
+    lead: { cs: 'Butik s minerály a drahými kameny v kontejneru Premium.' },
+    task: { cs: 'Prodejna s vitrínami potřebuje dost světla a výlohu, která zaujme z ulice.' },
+    solution: { cs: 'Kontejner Premium s panoramatickým oknem v přední stěně a tmavým rámem.' },
+    result: { cs: 'Tvar kontejneru zaujme už z ulice a uvnitř je místo na pult i vitríny.' },
   },
 ];

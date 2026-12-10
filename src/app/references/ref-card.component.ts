@@ -11,13 +11,12 @@ import { Reference } from './refs.data';
   template: `
     @let r = ref();
     <a class="rc" [routerLink]="['/reference', r.slug]">
-      <div class="ph"><img [src]="r.cover.thumb" [alt]="r.title[i18n.lang()] + ', ' + r.place" loading="lazy" referrerpolicy="no-referrer" (error)="$any($event.target).hidden = true"></div>
+      <div class="ph"><img [src]="r.cover.thumb" [alt]="r.title[i18n.lang()]" loading="lazy" referrerpolicy="no-referrer" (error)="$any($event.target).hidden = true"></div>
       <span class="rc-use">{{ t('use_' + r.use) }}</span>
       <div class="rc-body">
-        <p class="rc-meta">{{ r.place }} · {{ r.year }}</p>
         <h3>{{ r.title[i18n.lang()] }}</h3>
         <p class="rc-lead">{{ r.lead[i18n.lang()] }}</p>
-        <p class="rc-spec">{{ t(r.type) }} · {{ size(r) }} · {{ area(r) }} m²</p>
+        <p class="rc-spec">{{ t(r.type) }}</p>
         <span class="rc-more">{{ t('refOpen') }} <span aria-hidden="true">→</span></span>
       </div>
     </a>`,

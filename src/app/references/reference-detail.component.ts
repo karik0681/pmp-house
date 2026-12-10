@@ -29,12 +29,7 @@ import { REFERENCES } from './refs.data';
               @if (r.demo) { <p class="demo-note">{{ t('refDemo') }}</p> }
             </div>
             <dl class="facts">
-              <div><dt>{{ t('refPlace') }}</dt><dd>{{ r.place }}</dd></div>
-              <div><dt>{{ t('refYear') }}</dt><dd>{{ r.year }}</dd></div>
               <div><dt>{{ t('refModel') }}</dt><dd>{{ t(r.type) }}</dd></div>
-              <div><dt>{{ t('refSize') }}</dt><dd>{{ size() }}</dd></div>
-              <div><dt>{{ t('refArea') }}</dt><dd>{{ area() }} m²</dd></div>
-              <div><dt>{{ t('refDays') }}</dt><dd>{{ days() }}</dd></div>
             </dl>
           </div>
         </div></header>
@@ -97,7 +92,7 @@ export class ReferenceDetailComponent {
     effect(() => {
       const r = this.ref();
       /* sample stories (demo: true) stay out of Google until the real story replaces them */
-      if (r) seo.page(`${r.title[this.lang()]}, ${r.place} – ${this.t('navRefs')}`, r.lead[this.lang()], { path: `/reference/${r.slug}`, noindex: r.demo });
+      if (r) seo.page(`${r.title[this.lang()]} – ${this.t('navRefs')}`, r.lead[this.lang()], { path: `/reference/${r.slug}`, noindex: r.demo });
       else if (this.slug()) this.router.navigate(['/reference']);
     });
   }

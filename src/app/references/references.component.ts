@@ -16,8 +16,6 @@ import { refTags } from './ref-tags';
         <p class="sub">{{ t('refSub') }}</p>
         <dl class="stats">
           <div><dt>{{ t('refStatProjects') }}</dt><dd>{{ all.length }}</dd></div>
-          <div><dt>{{ t('refStatPlaces') }}</dt><dd>{{ places }}</dd></div>
-          <div><dt>{{ t('refStatArea') }}</dt><dd>{{ area }} m²</dd></div>
         </dl>
       </div></header>
 
@@ -34,7 +32,7 @@ import { refTags } from './ref-tags';
           @for (r of list(); track r.slug) {
             <li>
               <a class="tile" [routerLink]="['/reference', r.slug]">
-                <img [src]="r.cover.thumb" [alt]="r.title[lang()] + ', ' + r.place" loading="lazy" referrerpolicy="no-referrer" (error)="$any($event.target).hidden = true">
+                <img [src]="r.cover.thumb" [alt]="r.title[lang()]" loading="lazy" referrerpolicy="no-referrer" (error)="$any($event.target).hidden = true">
                 <span class="tile-n" [attr.aria-label]="t('refPhotos') + ': ' + (r.photos.length + 1)">{{ r.photos.length + 1 }}</span>
                 <span class="tile-t">{{ r.title[lang()] }}</span>
               </a>
