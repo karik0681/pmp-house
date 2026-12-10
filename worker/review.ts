@@ -48,7 +48,7 @@ function page(city: string, addr: string, photo: string, body: string): Response
   const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#141a22"><title>Hodnocení – PMP House${city ? ' ' + city : ''}</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f2f3f5;color:#141a22}
-header{background:#141a22 center/cover;color:#fff;padding:26px 24px 90px}header.plain{padding-bottom:80px}
+header{background:#141a22 center/cover;color:#fff;padding:26px max(24px,calc(50% - 214px)) 90px}header.plain{padding-bottom:80px}
 .lg{height:30px;display:block;margin-bottom:56px}.pill{display:inline-block;background:#f6cc40;color:#141a22;font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px 12px;border-radius:20px}
 h1{font-size:40px;line-height:1.05;margin:12px 0 6px;font-weight:800}.ad{margin:0;color:#f6cc40;font-weight:600;font-size:15px}
 main{max-width:460px;margin:-60px auto 30px;padding:0 16px}.card{background:#fff;border-radius:22px;padding:26px 20px 18px;box-shadow:0 12px 34px #141a2222;text-align:center}
