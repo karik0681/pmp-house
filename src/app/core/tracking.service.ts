@@ -42,6 +42,14 @@ export class TrackingService {
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + (SETTINGS.google.ads || SETTINGS.google.ga4);
     document.head.appendChild(s);
 
+    /* Seznam (Sklik) measurement code: consent is passed with every hit */
+    if (SETTINGS.seznam.conversion) {
+      const r = document.createElement('script');
+      r.async = true;
+      r.src = 'https://c.seznam.cz/js/rc.js';
+      document.head.appendChild(r);
+    }
+
     /* WhatsApp and phone links anywhere on the site count without touching each button */
     document.addEventListener('click', e => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
@@ -67,5 +75,10 @@ export class TrackingService {
     window.gtag('event', g === 'lead' || g === 'chat' ? 'generate_lead' : g + '_click', { method: g });
     const label = SETTINGS.google.labels[g];
     if (SETTINGS.google.ads && label) window.gtag('event', 'conversion', { send_to: `${SETTINGS.google.ads}/${label}` });
+    /* Sklik counts only real enquiries (form and chat contact) */
+    const rc = (window as unknown as { rc?: { conversionHit?: (c: object) => void } }).rc;
+    if (SETTINGS.seznam.conversion && (g === 'lead' || g === 'chat') && rc?.conversionHit) {
+      rc.conversionHit({ id: SETTINGS.seznam.conversion, value: null, consent: this.choice() === 'granted' ? 1 : 0 });
+    }
   }
 }
