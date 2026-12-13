@@ -18,7 +18,7 @@ interface Item { label: string; id?: string; route?: string; hot?: boolean; sub?
       <a class="brand" href="/" aria-label="PMP house" [innerHTML]="logo" (click)="nav.section('top', $event)"></a>
       <nav aria-label="Menu">
         @for (n of items; track n.label) {
-          @if (n.hot) { <a class="hot" [routerLink]="n.route" routerLinkActive="on" (click)="nav.menuOpen.set(false)"><i aria-hidden="true"></i>{{ t(n.label) }}<b>{{ hotNote }}</b></a> }
+          @if (n.hot) { <a class="hot" [routerLink]="n.route" routerLinkActive="on" (click)="nav.menuOpen.set(false)"><i aria-hidden="true"></i>{{ t(n.label) }}</a> }
           @else if (n.sub) {
             <div class="dd">
               <a [routerLink]="n.route" routerLinkActive="on" aria-haspopup="true" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
@@ -46,7 +46,7 @@ interface Item { label: string; id?: string; route?: string; hot?: boolean; sub?
     @if (nav.menuOpen()) {
       <div class="mmenu" id="mmenu">
         @for (n of items; track n.label) {
-          @if (n.hot) { <a class="hot" [routerLink]="n.route" (click)="nav.menuOpen.set(false)"><i aria-hidden="true"></i>{{ t(n.label) }}<b>{{ hotNote }}</b></a> }
+          @if (n.hot) { <a class="hot" [routerLink]="n.route" (click)="nav.menuOpen.set(false)"><i aria-hidden="true"></i>{{ t(n.label) }}</a> }
           @else if (n.route) {
             <a [routerLink]="n.route" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a>
             @if (n.sub) {

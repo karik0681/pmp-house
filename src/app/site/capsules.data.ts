@@ -16,7 +16,7 @@ export interface Capsule {
 }
 
 /** Main switch: false keeps the page off the menu and away from search engines (the address still works for a preview). */
-export const CAPSULES_LIVE = false;
+export const CAPSULES_LIVE = true;
 
 export const CAPSULES: Capsule[] = [
   {
