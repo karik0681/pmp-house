@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../core/seo.service';
 import { I18nService } from '../core/i18n.service';
 import { ModelsComponent } from './models.component';
+import { CompareComponent } from './compare.component';
 
 /** /modely: the best-selling ready models on their own page, linked from the main menu. */
 @Component({
   selector: 'app-models-page',
-  imports: [RouterLink, ModelsComponent],
+  imports: [RouterLink, ModelsComponent, CompareComponent],
   template: `
     <main class="pg">
       <header class="pg-head"><div class="wrap">
@@ -16,6 +17,7 @@ import { ModelsComponent } from './models.component';
         <p class="sub">{{ t('mdPageSub') }}</p>
       </div></header>
       <app-models [page]="true" />
+      <app-compare />
     </main>`,
 })
 export class ModelsPageComponent {
