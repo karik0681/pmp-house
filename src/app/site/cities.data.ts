@@ -20,21 +20,21 @@ export const CITIES: City[] = [
     title: 'Obytné kontejnery Praha – showroom v Horních Počernicích',
     meta: 'Obytné a stavební kontejnery v Praze. Showroom PMP House v Horních Počernicích, hotové modely od 80 000 Kč bez DPH, doprava a usazení po celé ČR.',
     lead: 'Showroom PMP House najdete v Praze 9 – Horních Počernicích. Na výstavní ploše si prohlédnete kontejnery i mobilní domky naživo a s kolegou probereme rozměr, vybavení a dopravu na váš pozemek.',
-    alts: ['Výstavní plocha PMP House v Praze s mobilními domky', 'Kontejnery na výstavní ploše v Praze', 'Kancelář PMP House v Praze 9 – Horních Počernicích'],
+    alts: ['Výstavní plocha PMP House v Praze s mobilními domky', 'Kontejnery na výstavní ploše v Praze', 'Kancelář PMP House v Praze 9 – Horních Počernicích', 'Příjezd k výstavní ploše PMP House v Praze'],
   },
   {
     slug: 'brno', office: 'brno', name: 'Brno', inCity: 'v Brně a okolí',
     title: 'Obytné kontejnery Brno – výroba a showroom v Hodějicích',
     meta: 'Obytné a stavební kontejnery pro Brno a jižní Moravu. Výroba a showroom PMP House v Hodějicích u Slavkova, hotové modely od 80 000 Kč bez DPH.',
     lead: 'Pobočka pro Brno a jižní Moravu stojí v Hodějicích u Slavkova. Kontejnery tu vyrábíme a hotové kusy si můžete prohlédnout přímo na místě.',
-    alts: ['Sestava antracitových kontejnerů na pobočce v Hodějicích', 'Kontejner v dřevodekoru na pobočce v Hodějicích', 'Kontejner s prosklenými dveřmi na pobočce v Hodějicích'],
+    alts: ['Sestava antracitových kontejnerů na pobočce v Hodějicích', 'Kontejner v dřevodekoru na pobočce v Hodějicích', 'Kontejner s prosklenými dveřmi na pobočce v Hodějicích', 'Kontejner v dřevodekoru před halou v Hodějicích'],
   },
   {
     slug: 'usti-nad-labem', office: 'usti', name: 'Ústí nad Labem', inCity: 'v Ústí nad Labem a okolí',
     title: 'Obytné kontejnery Ústí nad Labem – hlavní pobočka a výroba',
     meta: 'Obytné a stavební kontejnery z Ústí nad Labem. Hlavní pobočka a výroba PMP House v Roztokách u Povrel, hotové modely od 80 000 Kč bez DPH, doprava po celé ČR.',
     lead: 'Hlavní pobočka a výroba PMP House je v Roztokách u Povrel, kousek od Ústí nad Labem. Ve výrobní hale uvidíte, jak kontejnery vznikají, a hotové modely si prohlédnete na místě.',
-    alts: ['Hotové kontejnery na pobočce PMP House v Roztokách', 'Kontejner ve výrobní hale PMP House', 'Výroba kontejnerů PMP House u Ústí nad Labem'],
+    alts: ['Hotové kontejnery na pobočce PMP House v Roztokách', 'Kontejner ve výrobní hale PMP House', 'Výroba kontejnerů PMP House u Ústí nad Labem', 'Kontejner s prosklenou stěnou na pobočce v Roztokách'],
   },
 ];
 

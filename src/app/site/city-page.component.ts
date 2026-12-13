@@ -50,7 +50,7 @@ type Office = (typeof SETTINGS.offices)[number];
 
       <section class="wrap pg-body">
         <div class="mosaic">
-          @for (i of [1, 2, 3]; track i) {
+          @for (i of [1, 2, 3, 4]; track i) {
             <button type="button" class="ph" [class.big]="i === 1" [attr.aria-label]="'Zvětšit fotku ' + i" (click)="box.set(i)">
               <img [src]="'/pobocky/' + o.id + '-' + i + (i === 1 ? '-1200.webp' : '-600.webp')" [alt]="c.alts[i - 1]" [attr.loading]="i > 1 ? 'lazy' : null">
             </button>
@@ -212,7 +212,7 @@ export class CityPageComponent {
     s.textContent = JSON.stringify(data);
   }
 
-  step(d: number) { const b = this.box(); if (b !== null) this.box.set(((b - 1 + d + 3) % 3) + 1); }
+  step(d: number) { const b = this.box(); if (b !== null) this.box.set(((b - 1 + d + 4) % 4) + 1); }
   go(id: string, e: Event) { e.preventDefault(); this.doc.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
 
   async send(e: Event, c: City) {
