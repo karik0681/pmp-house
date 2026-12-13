@@ -6,8 +6,9 @@ import { NavService } from './nav.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { LOGO_COMPACT } from './logo';
 import { CAPSULES, CAPSULES_LIVE } from './capsules.data';
+import { CITIES } from './cities.data';
 
-interface Item { label: string; id?: string; route?: string; hot?: boolean }
+interface Item { label: string; id?: string; route?: string; hot?: boolean; sub?: boolean }
 
 @Component({
   selector: 'app-header',
@@ -18,6 +19,15 @@ interface Item { label: string; id?: string; route?: string; hot?: boolean }
       <nav aria-label="Menu">
         @for (n of items; track n.label) {
           @if (n.hot) { <a class="hot" [routerLink]="n.route" routerLinkActive="on" (click)="nav.menuOpen.set(false)"><i aria-hidden="true"></i>{{ t(n.label) }}<b>{{ hotNote }}</b></a> }
+          @else if (n.sub) {
+            <div class="dd">
+              <a [routerLink]="n.route" routerLinkActive="on" aria-haspopup="true" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+              <div class="dd-p">
+                <a [routerLink]="n.route" (click)="nav.menuOpen.set(false)">{{ t('ofAllC') }}</a>
+                @for (c of cities; track c.slug) { <a [routerLink]="'/obytne-kontejnery/' + c.slug" routerLinkActive="on">{{ c.name }}</a> }
+              </div>
+            </div>
+          }
           @else if (n.route) { <a [routerLink]="n.route" routerLinkActive="on" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a> }
           @else { <a [href]="'#' + n.id" (click)="nav.section(n.id!, $event)">{{ t(n.label) }}</a> }
         }
@@ -37,7 +47,14 @@ interface Item { label: string; id?: string; route?: string; hot?: boolean }
       <div class="mmenu" id="mmenu">
         @for (n of items; track n.label) {
           @if (n.hot) { <a class="hot" [routerLink]="n.route" (click)="nav.menuOpen.set(false)"><i aria-hidden="true"></i>{{ t(n.label) }}<b>{{ hotNote }}</b></a> }
-          @else if (n.route) { <a [routerLink]="n.route" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a> }
+          @else if (n.route) {
+            <a [routerLink]="n.route" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a>
+            @if (n.sub) {
+              <div class="mm-sub">
+                @for (c of cities; track c.slug) { <a [routerLink]="'/obytne-kontejnery/' + c.slug" (click)="nav.menuOpen.set(false)">{{ c.name }}</a> }
+              </div>
+            }
+          }
           @else { <a [href]="'#' + n.id" (click)="nav.section(n.id!, $event)">{{ t(n.label) }}</a> }
         }
         <div class="mm-end">
@@ -62,7 +79,8 @@ export class HeaderComponent {
     ...(this.hot ? [{ route: '/mobilni-domky', label: 'navCaps', hot: true }] : []),
     { id: 'konfigurator', label: 'navCfg' }, { id: 'konstrukce', label: 'navTypes' },
     { route: '/reference', label: 'navRefs' }, { route: '/montaz', label: 'navMontage' },
-    { id: 'otazky', label: 'navFaq' }, { route: '/kontakt', label: 'navContact' },
+    { id: 'otazky', label: 'navFaq' }, { route: '/kontakt', label: 'navContact', sub: true },
   ];
+  readonly cities = CITIES;
   t = (k: string) => this.i18n.t(k);
 }

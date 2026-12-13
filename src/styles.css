@@ -787,3 +787,17 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 .md-f{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(20px,2.6vw,30px)}
 .md-ok{font:700 24px/1.3 var(--disp);align-self:center}
 @media(max-width:860px){.md-dim{max-height:150px}}
+
+/* Kontakt dropdown: branch city pages */
+.dd{position:relative;display:flex;align-items:center}
+.dd>a{display:inline-flex;align-items:center;gap:5px}
+.dd>a svg{opacity:.6;transition:transform .2s}
+.dd:hover>a svg,.dd:focus-within>a svg{transform:rotate(180deg)}
+.dd-p{position:absolute;top:100%;right:-14px;padding-top:12px;display:none;z-index:30}
+.dd:hover .dd-p,.dd:focus-within .dd-p{display:block}
+.dd-p::before{content:"";position:absolute;inset:12px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(23,57,44,.14);z-index:-1}
+.top nav .dd-p a{display:block;white-space:nowrap;padding:10px 20px;font-size:15px}
+.top nav .dd-p a:first-child{padding-top:14px}.top nav .dd-p a:last-child{padding-bottom:14px}
+.mm-sub{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding:2px 0 8px 16px}
+.mm-sub a{padding:8px 0;font-size:17px;text-decoration:none;color:var(--ink-2,inherit);opacity:.85}
+.mmenu>a:has(+.mm-sub){border-bottom:0}
