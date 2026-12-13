@@ -7,6 +7,7 @@ import { NavService } from './nav.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { LOGO_WHITE } from './logo';
 import { TrackingService } from '../core/tracking.service';
+import { cityOfOffice } from './cities.data';
 
 /** Simple own-drawn outline icons, one path each. */
 const ICONS: Record<string, string> = {
@@ -81,7 +82,7 @@ const ICONS: Record<string, string> = {
           <p><a [href]="'mailto:' + s.mail">{{ s.mail }}</a></p>
           <ul class="ft-ofc">
             @for (o of s.offices; track o.id) {
-              <li><b>{{ o.city }}</b>@if (o.street) {<br>{{ o.street }}, {{ o.postal }} {{ o.locality }}}</li>
+              <li>@if (city(o.id); as c) {<a [routerLink]="['/obytne-kontejnery', c.slug]"><b>{{ o.city }}</b></a>} @else {<b>{{ o.city }}</b>}@if (o.street) {<br>{{ o.street }}, {{ o.postal }} {{ o.locality }}}</li>
             }
           </ul>
           <p class="mute">{{ hours() }}<br>{{ t('conSub') }}</p>
@@ -106,6 +107,7 @@ const ICONS: Record<string, string> = {
     </footer>`,
 })
 export class FooterComponent {
+  readonly city = cityOfOffice;
   private i18n = inject(I18nService);
   readonly nav = inject(NavService);
   readonly s = SETTINGS;

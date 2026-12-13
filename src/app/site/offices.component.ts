@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { I18nService } from '../core/i18n.service';
 import { SETTINGS } from '../core/settings';
 import { CZ } from './cz-map';
+import { cityOfOffice } from './cities.data';
 
 type Office = (typeof SETTINGS.offices)[number];
 
@@ -61,6 +62,7 @@ type Office = (typeof SETTINGS.offices)[number];
                   <a class="btn btn-g" [href]="'tel:' + o.phone.replace(/\s/g, '')">{{ t('ofCall') }}</a>
                 }
               </div>
+              @if (city(o.id); as c) { <p class="ofc-l"><a [routerLink]="['/obytne-kontejnery', c.slug]">Obytné kontejnery {{ c.name }} →</a></p> }
               @if (o.google || o.firmy) {
                 <p class="ofc-l">
                   @if (o.google) { <a [href]="o.google" target="_blank" rel="noopener">{{ t('ofGoogle') }} ↗</a> }
@@ -79,6 +81,7 @@ export class OfficesComponent {
   private i18n = inject(I18nService);
   readonly s = SETTINGS;
   readonly cz = CZ;
+  readonly city = cityOfOffice;
   readonly offices = SETTINGS.offices;
   readonly active = signal(SETTINGS.offices.find(o => o.main)?.id ?? '');
   t = (k: string) => this.i18n.t(k);

@@ -7,6 +7,7 @@ import { MontageComponent } from './montage/montage.component';
 import { ModelsPageComponent } from './site/models-page.component';
 import { ModelPageComponent } from './site/model-page.component';
 import { CapsulesPageComponent } from './site/capsules-page.component';
+import { CityPageComponent } from './site/city-page.component';
 import { ContactPageComponent } from './site/contact-page.component';
 import { PrivacyComponent } from './site/privacy.component';
 import { LoginComponent } from './admin/login.component';
@@ -31,6 +32,8 @@ export const routes: Routes = [
       { path: 'reference/:slug', component: ReferenceDetailComponent },
       { path: 'montaz', component: MontageComponent },
       { path: 'kontakt', component: ContactPageComponent },
+      /* one landing page per branch city */
+      { path: 'obytne-kontejnery/:city', component: CityPageComponent },
       { path: 'ochrana-udaju', component: PrivacyComponent },
     ],
   },
