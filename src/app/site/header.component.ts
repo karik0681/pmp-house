@@ -45,7 +45,7 @@ interface Item { label: string; id?: string; route?: string; hot?: boolean; sub?
     @if (nav.menuOpen()) {
       <div class="mmenu" id="mmenu">
         @for (n of items; track n.label) {
-          @else if (n.route) {
+          @if (n.route) {
             <a [routerLink]="n.route" (click)="nav.menuOpen.set(false)">{{ t(n.label) }}</a>
             @if (n.sub) {
               <div class="mm-sub">
