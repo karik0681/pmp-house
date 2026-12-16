@@ -25,6 +25,46 @@ export const USES: Use[] = ['business', 'education', 'leisure', 'agri', 'storage
 
 export const REFERENCES: Reference[] = [
   {
+    slug: 'chmel-zatec', title: { cs: 'Chmel Žatec' }, place: 'Žatec',
+    year: 2026, use: 'agri', type: 'K', L: 6, W: 2.4, count: 30, days: 1, cover: cover(625), photos: extra(626, 627, 628, 629, 630, 631), demo: false,
+    lead: { cs: 'Ubytování pro sezónní pracovníky u chmelnice, složené z kontejnerů ve dvou řadách.' },
+    task: { cs: 'Pěstitel chmele potřeboval na sezónu ubytovat větší skupinu pracovníků přímo u chmelnice, včetně sprch a umýváren.' },
+    solution: { cs: 'Dvě dlouhé řady kontejnerů na zpevněné ploše: pokoje s palandami, umývárny, sprchy a technická místnost s úpravou vody. Mezi řadami je osvětlený chodník.' },
+    result: { cs: 'Hotový ubytovací areál, kde má každý pokoj vlastní vchod a pracovníci mají sociální zázemí na místě.' },
+  },
+  {
+    slug: 'kancelar-hodejice', title: { cs: 'Kancelář Hodějice' }, place: 'Hodějice',
+    year: 2026, use: 'business', type: 'P', L: 6, W: 3, count: 3, days: 1, cover: cover(619), photos: extra(620, 621, 622, 623, 624), demo: false,
+    lead: { cs: 'Kancelářská budova z modulů s velkými okny, kuchyňkou a WC.' },
+    task: { cs: 'Kancelář pro několik pracovních míst, která má být světlá, teplá a připravená k používání bez dlouhé stavby.' },
+    solution: { cs: 'Moduly spojené do jednoho otevřeného prostoru s plochou střechou. Velká okna po celé délce, kuchyňská linka, umývadlo, WC a ohřívač vody.' },
+    result: { cs: 'Prostorná kancelář s denním světlem, kde se po usazení a připojení energií hned pracuje.' },
+  },
+  {
+    slug: 'hradec-kralove', title: { cs: 'Hradec Králové' }, place: 'Hradec Králové',
+    year: 2026, use: 'business', type: 'P', L: 6, W: 3, count: 4, days: 1, cover: cover(613), photos: extra(614, 615, 616, 617, 618), demo: false,
+    lead: { cs: 'Přízemní modulová budova se sedlovou střechou, několika místnostmi, kuchyňkou a koupelnou.' },
+    task: { cs: 'Zázemí s více samostatnými místnostmi, které má vypadat jako běžná budova a mít vlastní sociální zařízení.' },
+    solution: { cs: 'Několik modulů spojených do jedné stavby se sedlovou střechou. Uvnitř místnosti s okny a topením, kuchyňská linka a koupelna s WC a ohřívačem vody.' },
+    result: { cs: 'Hotová budova se světlými místnostmi, kterou lze používat ihned po připojení vody a elektřiny.' },
+  },
+  {
+    slug: 'expobau-brno', title: { cs: 'Expobau Brno' }, place: 'Brno',
+    year: 2026, use: 'business', type: 'P', L: 6, W: 3, count: 4, days: 1, cover: cover(607), photos: extra(608, 609, 610, 611, 612), demo: false,
+    lead: { cs: 'Modulová stavba s krytým vstupem, prosklenými dveřmi a koupelnou.' },
+    task: { cs: 'Světlý a teplý prostor s vlastní koupelnou, použitelný i v zimě.' },
+    solution: { cs: 'Moduly spojené pod jednou sedlovou střechou s krytým zádveřím u vstupu. Velký otevřený prostor, prosklené dveře na terasu a koupelna se sprchou a WC.' },
+    result: { cs: 'Stavba dodaná a připravená k používání i v zimních podmínkách.' },
+  },
+  {
+    slug: 'decin', title: { cs: 'Děčín' }, place: 'Děčín',
+    year: 2026, use: 'business', type: 'P', L: 6, W: 3, count: 6, days: 1, cover: cover(601), photos: extra(602, 603, 604, 605, 606), demo: false,
+    lead: { cs: 'Větší přízemní budova ve tvaru písmene L, složená z modulů.' },
+    task: { cs: 'Prostorná budova s více místnostmi na volném pozemku, bez zdlouhavé zděné stavby.' },
+    solution: { cs: 'Moduly usazené na betonových patkách a spojené do tvaru písmene L pod sedlovou střechou. Uvnitř chodba, ze které vedou dveře do jednotlivých místností.' },
+    result: { cs: 'Budova, která působí jako klasická stavba, ale vznikla z hotových modulů za zlomek času.' },
+  },
+  {
     slug: 'kvetinove-studio', title: { cs: 'Květinové studio' }, place: 'Jihočeský kraj',
     year: 2025, use: 'business', type: 'P', L: 6, W: 3, count: 1, days: 1, cover: cover(3), photos: extra(1, 4, 5), demo: false,
     lead: { cs: 'Květinové studio v kontejneru Premium: prodejna, která přijede hotová.' },
