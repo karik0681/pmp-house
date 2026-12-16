@@ -80,9 +80,10 @@ const ICONS: Record<string, string> = {
           <h3>{{ t('navContact') }}</h3>
           <p class="ft-phone"><a [href]="'tel:+' + s.whatsapp">{{ s.phone }}</a></p>
           <p><a [href]="'mailto:' + s.mail">{{ s.mail }}</a></p>
+          <p>Slovensko: <a [href]="'tel:' + s.phoneSk.replace(/\\s/g, '')">{{ s.phoneSk }}</a></p>
           <ul class="ft-ofc">
             @for (o of s.offices; track o.id) {
-              <li>@if (city(o.id); as c) {<a [routerLink]="['/obytne-kontejnery', c.slug]"><b>{{ o.city }}</b></a>} @else {<b>{{ o.city }}</b>}@if (o.street) {<br>{{ o.street }}, {{ o.postal }} {{ o.locality }}}</li>
+              <li>@if (city(o.id); as c) {<a [routerLink]="['/obytne-kontejnery', c.slug]"><b>{{ o.city }}</b></a>} @else {<b>{{ o.city }}</b>}@if (o.street) {<br>{{ o.street }}, {{ o.postal }} {{ o.locality }}}<br><a [href]="'tel:' + o.phone.replace(/\\s/g, '')">{{ o.phone }}</a></li>
             }
           </ul>
           <p class="mute">{{ hours() }}<br>{{ t('conSub') }}</p>
@@ -98,9 +99,9 @@ const ICONS: Record<string, string> = {
       <div class="ft-bar"><div class="wrap">
         <span>© {{ year }} {{ s.company }} · IČO {{ s.ico }} · DIČ {{ s.dic }}</span>
         <span class="ft-legal">
+          <a routerLink="/obchodni-podminky">Obchodní podmínky</a>
           <a routerLink="/ochrana-udaju">{{ t('ftPrivacy') }}</a>
           @if (tr.enabled) { <button type="button" class="ft-cc" (click)="tr.bannerOpen.set(true)">{{ t('ccSet') }}</button> }
-          <a routerLink="/admin">{{ t('ftStaff') }}</a>
           <a href="#top" (click)="up($event)">{{ t('ftUp') }} ↑</a>
         </span>
       </div></div>

@@ -3,6 +3,7 @@ import { Component, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../core/i18n.service';
 import { SETTINGS } from '../core/settings';
+import { OpenNowService } from '../core/open-now.service';
 import { ConfiguratorService } from '../configurator/configurator.service';
 import { LeadsService } from '../leads/leads.service';
 
@@ -23,7 +24,8 @@ interface Msg { role: 'user' | 'assistant'; content: string }
       </button>
     } @else {
       <section class="chat" role="dialog" [attr.aria-label]="t('chat_title')">
-        <header><div><b>{{ t('chat_title') }}</b><span>{{ t('chat_sub') }}</span></div>
+        <header><div><b>{{ t('chat_title') }}</b><span>{{ t('chat_sub') }}</span>
+          @if (now.state(); as st) { <span class="opn" [class.is-open]="st.open"><i aria-hidden="true"></i>{{ st.label }}<small>{{ st.note }}</small></span> }</div>
           <button type="button" [attr.aria-label]="t('chat_close')" (click)="open.set(false)">×</button></header>
         <div class="chat-log" #log aria-live="polite">
           <p class="chat-m is-a">{{ t('chat_hello') }}</p>
@@ -57,6 +59,7 @@ interface Msg { role: 'user' | 'assistant'; content: string }
     }`,
 })
 export class ChatWidgetComponent {
+  readonly now = inject(OpenNowService);
   private i18n = inject(I18nService);
   private leads = inject(LeadsService);
   private tr = inject(TrackingService);

@@ -36,7 +36,7 @@ export interface Model {
 const make = (c: Cfg, edit: (c: Cfg) => void) => { edit(c); repair(c); return c; };
 
 /** The best sellers. Names and one-liners live in i18n under md_<id>_n and md_<id>_t. Prices excl. VAT; null = on request. */
-export const MODELS: Model[] = [
+const LIST: Model[] = [
   {
     id: 'y6fr', use: ['office', 'garden'], glass: true, slug: 'ekonom-y300-6m', dim: '6 × 3 m', len: 6, wid: 3, area: '18 m²', price: 130000, photos: ['r', '1', '2', '3', '4', '5'],
     facade: 'Dřevodekor, antracitový rám', layout: 'Dvoukřídlé prosklené dveře',
@@ -80,5 +80,8 @@ export const MODELS: Model[] = [
     cfg: () => make(fresh('K', 6, 2.4), c => { c.wc = 2; c.shower = 2; }),
   },
 ];
+
+/** Shown from the smallest to the largest (floor area), as the sales team asked. */
+export const MODELS: Model[] = [...LIST].sort((a, b) => a.len * a.wid - b.len * b.wid);
 
 export const modelBySlug = (slug: string | null) => MODELS.find(m => m.slug === slug) ?? null;

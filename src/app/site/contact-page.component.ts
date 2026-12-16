@@ -27,6 +27,7 @@ import { OfficesComponent } from './offices.component';
           <h2>{{ t('ctWrite') }}</h2>
           <p class="ct-big"><a [href]="'tel:+' + s.whatsapp">{{ s.phone }}</a></p>
           <p><a [href]="'mailto:' + s.mail">{{ s.mail }}</a></p>
+          <p>Pro klienty ze Slovenska: <a [href]="'tel:' + s.phoneSk.replace(/\\s/g, '')">{{ s.phoneSk }}</a></p>
           <p><a class="btn btn-wa" [href]="'https://wa.me/' + s.whatsapp" target="_blank" rel="noopener">WhatsApp</a></p>
           <dl class="ct-co">
             <div><dt>{{ t('ctCo') }}</dt><dd>{{ s.company }}</dd></div>

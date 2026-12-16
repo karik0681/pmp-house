@@ -90,7 +90,7 @@ export class CompareComponent {
   t = (k: string) => this.i18n.t(k);
   money = money;
   readonly all = MODELS;
-  private readonly ids = signal(['y6fr', 'k6b', 'san']);
+  private readonly ids = signal(['k6b', 'san', 'y6fr']);
   readonly cols = computed(() => this.ids().map(id => MODELS.find(m => m.id === id)!));
   pick(i: number, id: string) { this.ids.update(a => a.map((x, j) => (j === i ? id : x))); }
 

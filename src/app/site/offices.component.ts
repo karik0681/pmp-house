@@ -53,13 +53,13 @@ type Office = (typeof SETTINGS.offices)[number];
                 <p class="ofc-a mute">{{ t('ofByPhone') }}</p>
               }
               <p class="ofc-h">{{ o.hours || hours() }}</p>
-              <p class="ofc-t"><a [href]="'tel:' + o.phone.replace(/\s/g, '')">{{ o.phone }}</a>@if (o.phone2) { · <a [href]="'tel:' + o.phone2.replace(/\s/g, '')">{{ o.phone2 }}</a> }</p>
+              <p class="ofc-t"><a [href]="'tel:' + o.phone.replace(/\\s/g, '')">{{ o.phone }}</a></p>
               <div class="ofc-b">
                 @if (o.street) {
                   <a class="btn btn-g" [href]="o.google || gmaps(o)" target="_blank" rel="noopener">{{ t('ofNav') }}</a>
                   <a class="btn btn-o" [href]="mapy(o)" target="_blank" rel="noopener">Mapy.cz</a>
                 } @else {
-                  <a class="btn btn-g" [href]="'tel:' + o.phone.replace(/\s/g, '')">{{ t('ofCall') }}</a>
+                  <a class="btn btn-g" [href]="'tel:' + o.phone.replace(/\\s/g, '')">{{ t('ofCall') }}</a>
                 }
               </div>
               @if (city(o.id); as c) { <p class="ofc-l"><a [routerLink]="['/obytne-kontejnery', c.slug]">Obytné kontejnery {{ c.name }} →</a></p> }

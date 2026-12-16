@@ -801,3 +801,17 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 .mm-sub{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding:2px 0 8px 16px}
 .mm-sub a{padding:8px 0;font-size:17px;text-decoration:none;color:var(--ink-2,inherit);opacity:.85}
 .mmenu>a:has(+.mm-sub){border-bottom:0}
+.legal .toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 24px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;font-size:15px}
+.legal .toc a{text-decoration:none}.legal .toc a:hover{text-decoration:underline}
+.legal h2[id]{scroll-margin-top:96px}
+/* live "Otevřeno / Zavřeno" sign */
+.opn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:30px;font-size:13px;font-weight:600;white-space:nowrap;background:#fdecec;color:#b42318}
+.opn i{width:8px;height:8px;border-radius:50%;background:#d92d20;flex:none}
+.opn small{font-size:12px;font-weight:500;opacity:.75}
+.opn.is-open{background:#e7f6ec;color:#11703a}.opn.is-open i{background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:opn-pulse 2s ease-out infinite}
+@keyframes opn-pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}100%{box-shadow:0 0 0 7px rgba(22,163,74,0)}}
+@media(prefers-reduced-motion:reduce){.opn.is-open i{animation:none}}
+.chat header .opn{margin-top:6px;display:inline-flex}
+@media(max-width:1380px){.top-end .opn small{display:none}}
+@media(max-width:700px){.top-end .opn{display:none}}
+.chat header span.opn{color:#b42318}.chat header span.opn.is-open{color:#11703a}

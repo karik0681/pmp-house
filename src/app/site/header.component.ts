@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { I18nService } from '../core/i18n.service';
+import { OpenNowService } from '../core/open-now.service';
 import { SETTINGS } from '../core/settings';
 import { NavService } from './nav.service';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -32,6 +33,11 @@ interface Item { label: string; id?: string; route?: string; hot?: boolean; sub?
         }
       </nav>
       <div class="top-end">
+        @if (now.state(); as st) {
+          <span class="opn" [class.is-open]="st.open" [title]="s.open.text">
+            <i aria-hidden="true"></i>{{ st.label }}<small>{{ st.note }}</small>
+          </span>
+        }
         <a class="tel" [href]="'tel:+' + s.whatsapp">{{ s.phone }}</a>
         <button type="button" class="burger" [attr.aria-expanded]="nav.menuOpen()" aria-controls="mmenu"
                 [attr.aria-label]="t('menu')" (click)="nav.menuOpen.set(!nav.menuOpen())">
@@ -63,6 +69,7 @@ interface Item { label: string; id?: string; route?: string; hot?: boolean; sub?
     }`,
 })
 export class HeaderComponent {
+  readonly now = inject(OpenNowService);
   readonly i18n = inject(I18nService);
   readonly nav = inject(NavService);
   readonly s = SETTINGS;

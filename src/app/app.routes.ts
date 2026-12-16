@@ -10,6 +10,7 @@ import { CapsulesPageComponent } from './site/capsules-page.component';
 import { CityPageComponent } from './site/city-page.component';
 import { ContactPageComponent } from './site/contact-page.component';
 import { PrivacyComponent } from './site/privacy.component';
+import { TermsComponent } from './site/terms.component';
 import { LoginComponent } from './admin/login.component';
 import { SetupComponent } from './admin/setup.component';
 import { AdminComponent } from './admin/admin.component';
@@ -35,6 +36,7 @@ export const routes: Routes = [
       /* one landing page per branch city */
       { path: 'obytne-kontejnery/:city', component: CityPageComponent },
       { path: 'ochrana-udaju', component: PrivacyComponent },
+      { path: 'obchodni-podminky', component: TermsComponent },
     ],
   },
   { path: '**', redirectTo: '' },
