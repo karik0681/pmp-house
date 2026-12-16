@@ -31,7 +31,7 @@ export const SETTINGS = {
   /** the same hours for the live "Otevřeno / Zavřeno" sign (days 1 = Monday … 7 = Sunday, Czech time, public holidays closed) */
   open: { days: [1, 2, 3, 4, 5], from: '8:00', to: '16:00', text: 'Po–Pá 8:00–16:00' },
   /** Profile links. An empty link shows a grey icon so the place is visible in the demo. */
-  social: { facebook: '', instagram: '', tiktok: '', youtube: '' } as Record<string, string>,
+  social: { facebook: 'https://www.facebook.com/pmphouse1', instagram: 'https://www.instagram.com/pmphouse/', tiktok: '', youtube: '' } as Record<string, string>,
   /** Access key from web3forms.com, tied to the e-mail that should receive enquiries.
    *  Empty: the enquiry is not e-mailed (in demo mode it is only stored in the demo CRM). */
   formKey: '',

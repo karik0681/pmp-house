@@ -115,7 +115,7 @@ export class FooterComponent {
   readonly tr = inject(TrackingService);
   readonly logo = inject(DomSanitizer).bypassSecurityTrustHtml(LOGO_WHITE);
   readonly icons = ICONS;
-  readonly socials = ['facebook', 'instagram', 'tiktok', 'youtube'];
+  readonly socials = ['facebook', 'instagram', 'tiktok', 'youtube'].filter(k => SETTINGS.social[k]);
   readonly year = new Date().getFullYear();
   readonly models: { type: Kind; L: number; W: number; size: string }[] = [
     { type: 'Y', L: 6, W: 3, size: '3 × 6 m' }, { type: 'K', L: 6, W: 3, size: '3 × 6 m' }, { type: 'P', L: 6, W: 3, size: '3 × 6 m' },
