@@ -28,16 +28,16 @@ import { REFERENCES } from './refs.data';
               <p class="sub">{{ r.lead[lang()] }}</p>
               @if (r.demo) { <p class="demo-note">{{ t('refDemo') }}</p> }
             </div>
-            <dl class="facts">
+            <dl class="facts rd-facts">
               <div><dt>{{ t('refModel') }}</dt><dd>{{ t(r.type) }}</dd></div>
             </dl>
           </div>
         </div></header>
 
         <section class="wrap pg-body">
-          <div class="mosaic">
+          <div class="mosaic" [class.m4]="photos().length > 4" [style.--rows]="photos().length > 4 ? 2 : photos().length - 1">
             @for (ph of photos(); track ph.thumb; let i = $index) {
-              <button type="button" class="ph wm" [class.big]="i === 0" [attr.aria-label]="t('openPhoto') + ' ' + (i + 1)" (click)="box.open(i)">
+              <button type="button" class="ph wm" [class.big]="i === 0" [class.extra]="i > 4" [attr.data-more]="i === 4 && photos().length > 5 ? '+' + (photos().length - 5) : null" [attr.aria-label]="t('openPhoto') + ' ' + (i + 1)" (click)="box.open(i)">
                 <img [src]="i === 0 ? ph.full : ph.thumb" [alt]="(r.title[lang()]) + ' – ' + t('photo') + ' ' + (i + 1)" loading="lazy" referrerpolicy="no-referrer" (error)="$any($event.target).hidden = true">
               </button>
             }

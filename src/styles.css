@@ -221,8 +221,12 @@ app-price-list,app-assistant-demo{flex:1;min-width:0}
 .demo-note{display:inline-block;margin-top:16px!important;background:#fff3cd;border:1px solid #e3c96f;color:#5c4600;font-size:14px;padding:6px 12px;border-radius:6px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
 .facts div{background:#fff;padding:12px 16px}.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:600}
-.mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;height:clamp(320px,44vw,600px)}
-.mosaic .ph{aspect-ratio:auto;width:100%;height:100%;border:0;padding:0;border-radius:8px;cursor:zoom-in}.mosaic .big{grid-row:1/4}
+.mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(var(--rows,3),minmax(0,1fr));gap:8px;height:clamp(320px,44vw,600px)}
+.mosaic.m4{grid-template-columns:2fr 1fr 1fr}.mosaic.m4 .big{grid-row:1/3}
+.mosaic .extra{display:none}
+.mosaic .ph[data-more]::after{content:attr(data-more);position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,40,30,.55);color:#fff;font:600 26px var(--disp);z-index:2}
+.rd-facts{grid-template-columns:1fr;justify-self:end;min-width:220px}
+.mosaic .ph{aspect-ratio:auto;width:100%;height:100%;border:0;padding:0;border-radius:8px;cursor:zoom-in}.mosaic .big{grid-row:1/-1}
 .mosaic .ph:hover img{transform:scale(1.03)}
 .story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:clamp(40px,5vw,72px) 0}
 .story section{border-top:3px solid var(--g);padding-top:16px}
@@ -234,7 +238,8 @@ app-price-list,app-assistant-demo{flex:1;min-width:0}
 .more-h{font:700 clamp(28px,3vw,40px)/1.1 var(--disp);font-stretch:100%;margin-top:clamp(48px,6vw,80px)!important}
 @media(max-width:860px){.rd-head,.story{grid-template-columns:minmax(0,1fr)}
   .mosaic{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;height:auto}
-  .mosaic .big{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}.mosaic .ph:not(.big){aspect-ratio:1}}
+  .mosaic .big{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}.mosaic .ph:not(.big){aspect-ratio:1}
+  .mosaic .extra{display:block}.mosaic .ph[data-more]::after{content:none}.rd-facts{justify-self:start}}
 
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(32px,5vw,64px)}
 .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(24px,5vw,64px);align-items:center}
