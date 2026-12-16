@@ -44,6 +44,12 @@ interface Person { email: string; name: string; role: 'owner' | 'staff'; active:
         </div>
       }
       @if (error()) { <p class="note warn" role="alert">{{ t(error()) }}</p> }
+
+      <div class="st-backup">
+        <h3>{{ t('st_backupH') }}</h3>
+        <p class="note">{{ t('st_backupSub') }}</p>
+        <a class="btn btn-g" href="/api/backup" download>{{ t('st_backupBtn') }}</a>
+      </div>
     </section>`,
 })
 export class StaffComponent {

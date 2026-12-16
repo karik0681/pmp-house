@@ -4,6 +4,7 @@ import { PRICES, SIZES } from '../src/app/configurator/data';
 import { cleanup, crm, CrmEnv } from './crm';
 import { SETTINGS } from '../src/app/core/settings';
 import { chatId, cleanupChats, record } from './chats';
+import { backupRoute, weeklyBackup } from './backup';
 import { isPhoto, photo, PhotoEnv } from './photo';
 import { isReview, review } from './review';
 
@@ -195,14 +196,17 @@ export default {
     if (request.method === 'GET' && isReview(pathname)) return review(pathname);
     if (request.method === 'GET' && isPhoto(pathname)) return photo(request, env, wait);
     const ip = request.headers.get('cf-connecting-ip') || '?';
+    const backup = await backupRoute(request, env as any, pathname);
+    if (backup) return backup;
     const answer = await crm(request, env, pathname, wait, () => tooMany(ip));
     if (answer) return answer;
     if (pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
     return env.ASSETS.fetch(request);
   },
-  /** once a day: removes old enquiries without a sale (crm.ts, cleanup) */
+  /** once a day: removes old enquiries without a sale (crm.ts, cleanup); on Mondays also e-mails the backup (backup.ts) */
   async scheduled(_event: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
     ctx.waitUntil(cleanup(env));
     ctx.waitUntil(cleanupChats(env));
+    ctx.waitUntil(weeklyBackup(env as any));
   },
 };

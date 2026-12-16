@@ -489,6 +489,7 @@ app-chat-widget[hidden]{display:none!important}
 .st-add h3{grid-column:1/-1;margin:0}
 .st-issued{margin-top:16px;padding:12px 14px;border:2px solid var(--g);border-radius:10px;background:#fff;max-width:760px}
 .st-issued p{margin:4px 0}.st-issued code{font-size:16px;background:var(--mint);padding:2px 6px;border-radius:4px}
+.st-backup{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);max-width:760px}
 @media (max-width:700px){.st-add{grid-template-columns:1fr}.st-table th:nth-child(2),.st-table td:nth-child(2){display:none}}
 
 /* best-selling models with real photos */
