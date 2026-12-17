@@ -29,9 +29,9 @@ const ICONS: Record<string, string> = {
       <section class="kp-hero">
         <div class="kp-hero-t">
           <p class="crumbs"><a routerLink="/">Domů</a> <span aria-hidden="true">/</span> Mobilní domky Venus a Jupiter</p>
-          <p class="kp-badge"><i></i>{{ left() }} skladem · k vidění v Praze</p>
+          <p class="kp-badge"><i></i>Skladem · k vidění v Praze</p>
           <h1>Bydlení, které vypadá jako <span class="kp-grad">z budoucnosti</span></h1>
-          <p class="kp-lead">Mobilní domky Venus a Jupiter: panoramatická okna 270°, terasa, chytrá domácnost. Prodáváme poslední dva kusy.</p>
+          <p class="kp-lead">Mobilní domky Venus a Jupiter: panoramatická okna 270°, terasa, chytrá domácnost.</p>
           <ul class="kp-chips"><li>Okna 270°</li><li>28 a 38 m²</li><li>Prohlídka v Praze</li></ul>
           <div class="cta">
             <a class="btn kp-btn" href="#domky" (click)="go('domky', $event)">Vybrat domek <span aria-hidden="true">→</span></a>
@@ -48,7 +48,7 @@ const ICONS: Record<string, string> = {
       </section>
 
       <section class="kp-sec" id="domky"><div class="wrap">
-        <h2 class="rv">Dva modely. Dva poslední kusy.</h2>
+        <h2 class="rv">Dva modely. Dvě velikosti.</h2>
         <div class="kp-duo">
           @for (c of capsules; track c.id) {
             <article class="kp-card rv" [class.is-sold]="c.status === 'sold'">
@@ -204,7 +204,7 @@ export class CapsulesPageComponent {
 
   constructor() {
     inject(SeoService).page('Mobilní domky Venus a Jupiter',
-      'Poslední dva kusy mobilních domků Venus (28 m²) a Jupiter (38 m²): okna 270°, terasa, chytrá domácnost. K vidění v Praze.',
+      'Mobilní domky Venus (28 m²) a Jupiter (38 m²): okna 270°, terasa, chytrá domácnost. K vidění v Praze.',
       { path: '/mobilni-domky', noindex: !CAPSULES_LIVE });
     /* photos and blocks slide in as they scroll into view; without a browser (prebuilt page) everything stays visible */
     afterNextRender(() => {
@@ -216,10 +216,6 @@ export class CapsulesPageComponent {
       const auto = setInterval(() => { if (!this.box()) this.shown.update(s => Object.fromEntries(CAPSULES.map(c => [c.id, (s[c.id] + 1) % c.photos.length]))); }, 5000);
       this.destroy.onDestroy(() => { io.disconnect(); clearInterval(auto); });
     });
-  }
-  left() {
-    const n = CAPSULES.filter(c => c.status === 'available').length;
-    return n === 1 ? 'Poslední kus' : `${n} poslední kusy`;
   }
   statusText(c: Capsule) { return { available: 'Skladem 1 ks', reserved: 'Rezervováno', sold: 'Prodáno' }[c.status]; }
   icon(k: string): SafeHtml { return this.svg.bypassSecurityTrustHtml(`<svg viewBox="0 0 24 24">${ICONS[k] ?? ''}</svg>`); }
