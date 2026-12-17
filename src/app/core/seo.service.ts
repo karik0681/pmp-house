@@ -49,6 +49,10 @@ export class SeoService {
       image: SETTINGS.siteUrl + '/og-v2.jpg',
       telephone: SETTINGS.phone.replace(/\s/g, ''),
       email: SETTINGS.mail,
+      contactPoint: [
+        { '@type': 'ContactPoint', telephone: SETTINGS.phone.replace(/\s/g, ''), contactType: 'customer service', areaServed: 'CZ', availableLanguage: ['cs'] },
+        { '@type': 'ContactPoint', telephone: SETTINGS.phoneSk.replace(/\s/g, ''), contactType: 'customer service', areaServed: 'SK', availableLanguage: ['cs', 'sk'] },
+      ],
       taxID: SETTINGS.ico,
       vatID: SETTINGS.dic,
       address: { '@type': 'PostalAddress', ...SETTINGS.postal, addressCountry: 'CZ' },

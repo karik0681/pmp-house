@@ -20,7 +20,7 @@ type Office = (typeof SETTINGS.offices)[number];
       </div>
       <div class="ofc-grid">
         <figure class="ofc-map">
-          <svg [attr.viewBox]="'-20 -150 ' + (cz.w + 40) + ' ' + (cz.h + 180)" role="img" [attr.aria-label]="t('ofMapAlt')">
+          <svg [attr.viewBox]="'-20 -150 ' + (cz.w + 40) + ' ' + (cz.h + 260)" role="img" [attr.aria-label]="t('ofMapAlt')">
             <path class="land" [attr.d]="cz.path" />
             @for (o of offices; track o.id) {
               <g class="pin" [class.is-main]="o.main" [class.is-on]="active() === o.id" tabindex="0" role="button"
@@ -36,10 +36,18 @@ type Office = (typeof SETTINGS.offices)[number];
                 </text>
               </g>
             }
+            <a class="pin-sk" [attr.href]="'tel:' + s.phoneSk.replace(whiteSpace, '')" [attr.aria-label]="t('ofSk') + ' ' + s.phoneSk">
+              <circle cx="985" cy="520" r="36" />
+              <rect class="ph" x="971" y="498" width="28" height="44" rx="6" />
+              <path class="ph" d="M980 534h10" />
+              <text x="1010" y="598" text-anchor="end"><tspan class="city">{{ t('ofSk') }}</tspan><tspan class="kind" x="1010" dy="34">{{ s.phoneSk }}</tspan></text>
+            </a>
           </svg>
           <figcaption class="ofc-leg">
-            <svg viewBox="-32 -86 64 92" aria-hidden="true"><path class="drop" d="M0 0C-7-16-30-30-30-52a30 30 0 1 1 60 0C30-30 7-16 0 0Z" /><path class="house" d="M-13-50 0-63 13-50M-9-53v15h18v-15" /></svg>
-            {{ t('ofLegend') }}
+            <p><svg viewBox="-32 -86 64 92" aria-hidden="true"><path class="drop" d="M0 0C-7-16-30-30-30-52a30 30 0 1 1 60 0C30-30 7-16 0 0Z" /><path class="house" d="M-13-50 0-63 13-50M-9-53v15h18v-15" /></svg>
+            {{ t('ofLegend') }}</p>
+            <p><svg class="leg-sk" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" /><rect x="10" y="7" width="12" height="18" rx="3" /></svg>
+            {{ t('ofLegendSk') }}</p>
           </figcaption>
         </figure>
         <ul class="ofc-list">
@@ -71,6 +79,13 @@ type Office = (typeof SETTINGS.offices)[number];
               }
             </li>
           }
+          <li class="ofc-c ofc-sk">
+            <p class="ofc-k">{{ t('ofSkK') }}</p>
+            <h3>{{ t('ofSk') }}</h3>
+            <p class="ofc-a mute">{{ t('ofSkNote') }}</p>
+            <p class="ofc-t"><a [href]="'tel:' + s.phoneSk.replace(whiteSpace, '')">{{ s.phoneSk }}</a></p>
+            <div class="ofc-b"><a class="btn btn-g" [href]="'tel:' + s.phoneSk.replace(whiteSpace, '')">{{ t('ofCallSk') }}</a></div>
+          </li>
         </ul>
       </div>
     </div></section>`,
@@ -81,6 +96,7 @@ export class OfficesComponent {
   private i18n = inject(I18nService);
   readonly s = SETTINGS;
   readonly cz = CZ;
+  readonly whiteSpace = /\s/g;
   readonly city = cityOfOffice;
   readonly offices = SETTINGS.offices;
   readonly active = signal(SETTINGS.offices.find(o => o.main)?.id ?? '');

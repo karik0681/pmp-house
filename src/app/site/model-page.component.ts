@@ -95,6 +95,7 @@ import { NavService } from './nav.service';
             <h2>Poptejte {{ name(m) }}</h2>
             <p class="sub">Napište nám a pošleme cenovou nabídku včetně dopravy na vaše místo.</p>
             <p class="md-tel"><a [href]="'tel:+' + s.whatsapp">{{ s.phone }}</a></p>
+            <p class="md-sk">{{ t('skCall') }} <a [href]="'tel:' + s.phoneSk.replace(whiteSpace, '')">{{ s.phoneSk }}</a></p>
             <p><a class="btn btn-wa" [href]="'https://wa.me/' + s.whatsapp + '?text=' + waText(m)" target="_blank" rel="noopener">WhatsApp</a></p>
           </div>
           @if (sent()) {
@@ -149,6 +150,7 @@ export class ModelPageComponent {
   private router = inject(Router);
   readonly nav = inject(NavService);
   readonly s = SETTINGS;
+  readonly whiteSpace = /\s/g;
   readonly money = money;
 
   private slug = toSignal(inject(ActivatedRoute).paramMap.pipe(map(p => p.get('slug'))), { initialValue: inject(ActivatedRoute).snapshot.paramMap.get('slug') });

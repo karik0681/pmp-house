@@ -522,7 +522,10 @@ app-chat-widget[hidden]{display:none!important}
 .ofc-map text{paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}
 .ofc-map .city{font:700 36px var(--disp);fill:var(--g)}
 .ofc-map .kind{font:600 25px var(--body);fill:var(--mute)}
-.ofc-leg{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.ofc-leg{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}.ofc-leg p{display:flex;align-items:center;gap:10px;margin:0}
+.ofc-map .pin-sk{cursor:pointer;outline:none}.ofc-map .pin-sk circle{fill:#534ab7;stroke:#fff;stroke-width:4}.ofc-map .pin-sk .ph{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round}.ofc-map .pin-sk .city{fill:#534ab7}.ofc-map .pin-sk:hover circle,.ofc-map .pin-sk:focus-visible circle{fill:#3c3489}
+.ofc-leg .leg-sk{flex:0 0 22px;width:22px;height:22px}.ofc-leg .leg-sk circle{fill:#534ab7}.ofc-leg .leg-sk rect{fill:none;stroke:#fff;stroke-width:2.4}
+.ofc-sk{border-left-color:#534ab7}.md-sk{margin:0 0 12px;font-size:15px;color:var(--mute)}.md-sk a{color:var(--g);font-weight:600}
 .ofc-leg svg{flex:0 0 22px;width:22px;height:32px}.ofc-leg .drop{fill:var(--g);stroke:none}
 .ofc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ofc-c{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:3px;padding:14px 16px;transition:border-color .2s}
