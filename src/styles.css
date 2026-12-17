@@ -819,5 +819,6 @@ h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8v
 @media(prefers-reduced-motion:reduce){.opn.is-open i{animation:none}}
 .chat header .opn{margin-top:6px;display:inline-flex}
 @media(max-width:1380px){.top-end .opn small{display:none}}
-@media(max-width:700px){.top-end .opn{display:none}}
+@media(max-width:700px){.top-end .opn{padding:4px 9px;font-size:12px;gap:5px}.top-end{gap:8px}}
+@media(max-width:340px){.top-end .opn{font-size:0;padding:6px;gap:0}.top-end .opn i{width:9px;height:9px}}
 .chat header span.opn{color:#b42318}.chat header span.opn.is-open{color:#11703a}
