@@ -26,8 +26,6 @@ interface ControlDockProps {
   onToggleDoor: () => void;
   interiorLight: boolean;
   onToggleInteriorLight: () => void;
-  jointExplode: number;
-  onChangeJointExplode: (value: number) => void;
   showJointLabels: boolean;
   onToggleJointLabels: () => void;
   cutawayPosition: number;
@@ -57,8 +55,6 @@ export function ControlDock({
   onToggleDoor,
   interiorLight,
   onToggleInteriorLight,
-  jointExplode,
-  onChangeJointExplode,
   showJointLabels,
   onToggleJointLabels,
   cutawayPosition,
@@ -100,31 +96,14 @@ export function ControlDock({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#17392c]/10 px-3.5 py-2 max-sm:hidden">
             <div className="hidden min-w-0 sm:block">
               <div className="text-xs font-semibold text-[#17392c] leading-tight">
-                Spodní rohový spoj · Dle fotky (náčrt)
+                Spodní roh rámu
               </div>
               <div className="text-[11px] text-[#4c6257] leading-tight truncate">
-                Pohled zespodu na výřez 45° a styk profilů; rozměry spojovacího materiálu bez specifikace
+                Pohled zespodu: šroubovaný spoj sloupku, nosníků a podlahy
               </div>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              <label className="flex items-center gap-2 text-xs text-[#2c4a3e] whitespace-nowrap">
-                <span>Rozložení</span>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={1}
-                  value={Math.round(jointExplode * 100)}
-                  onChange={(e) => onChangeJointExplode(Number(e.target.value) / 100)}
-                  className="architectural-slider w-24 sm:w-28"
-                  aria-label="Rozložení dílů rohového spoje"
-                />
-                <span className="w-8 text-right font-mono text-[11px] tabular-nums text-[#17392c]">
-                  {Math.round(jointExplode * 100)}%
-                </span>
-              </label>
-
               <button
                 type="button"
                 onClick={onToggleJointLabels}

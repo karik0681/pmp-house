@@ -31,7 +31,6 @@ interface ContainerViewportProps {
   showDimensions: boolean;
   doorOpen: boolean;
   interiorLight: boolean;
-  jointExplode: number;
   showJointLabels: boolean;
   cutawayPosition: number;
   roofMm: number;
@@ -70,7 +69,6 @@ export function ContainerViewport({
   showDimensions,
   doorOpen,
   interiorLight,
-  jointExplode,
   showJointLabels,
   cutawayPosition,
   roofMm,
@@ -89,7 +87,6 @@ export function ContainerViewport({
     showDimensions,
     doorOpen,
     interiorLight,
-    jointExplode,
     showJointLabels,
     cutawayPosition,
     roofMm,
@@ -104,7 +101,6 @@ export function ContainerViewport({
     showDimensions,
     doorOpen,
     interiorLight,
-    jointExplode,
     showJointLabels,
     cutawayPosition,
     roofMm,
@@ -169,7 +165,7 @@ export function ContainerViewport({
     const scene = new THREE.Scene();
     const bgHex = 0xbec5cc;
     scene.background = new THREE.Color(bgHex);
-    scene.fog = new THREE.Fog(bgHex, 20, 60);
+    scene.fog = new THREE.Fog(bgHex, 26, 70);
 
     // Studio environment reflections: RoomEnvironment + soft bright sky cards so windows reflect naturally!
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -223,7 +219,7 @@ export function ContainerViewport({
     controls.zoomSpeed = 0.92;
     controls.panSpeed = 0.72;
     controls.minDistance = 0.52;
-    controls.maxDistance = 21;
+    controls.maxDistance = 30;
     controls.minPolarAngle = 0.08;
     controls.maxPolarAngle = Math.PI / 2 - 0.025;
     controls.touches = {
@@ -285,6 +281,16 @@ export function ContainerViewport({
     const materials = createContainerMaterials(textures, isSoftwareGl);
     materials.setClipPlane(cutPlane);
     materials.setInteriorLight(propsRef.current.interiorLight);
+
+    new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}logo-sign.png`, (tex) => {
+      if (disposed) return tex.dispose();
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      materials.signLogo.map = tex;
+      materials.signLogo.opacity = 1;
+      materials.signLogo.needsUpdate = true;
+      requestRender();
+    });
 
     const containerModel = buildModularContainer(materials, isSoftwareGl);
     containerModel.electrical.setClipPlane(cutPlane);
@@ -348,7 +354,6 @@ export function ContainerViewport({
     let transitionActive = false;
     let doorAngle = propsRef.current.doorOpen ? -1.24 : 0;
     let jointModeMix = propsRef.current.activeView === 'joint' ? 1 : 0;
-    let jointExplodeCurrent = propsRef.current.jointExplode;
     const minCutX = -CONTAINER_DIMENSIONS.length / 2 + 0.35;
     const maxCutX = CONTAINER_DIMENSIONS.length / 2 - 0.35;
     const cutPosToX = (pos: number) =>
@@ -361,31 +366,71 @@ export function ContainerViewport({
     let disposed = false;
     let lastProjectionKey = '';
 
-    const setCameraGoal = (view: ViewPresetId) => {
+    // Smallest distance at which the whole container (and its dimension labels) stays inside the free area
+    const fitCam = new THREE.PerspectiveCamera(camera.fov, 1, 0.08, 200);
+    const fitFactor = (view: ViewPresetId, vw: number, vh: number, compact: boolean): number => {
+      const hl = CONTAINER_DIMENSIONS.length / 2;
+      const hw = CONTAINER_DIMENSIONS.width / 2;
+      const top = CONTAINER_DIMENSIONS.blockHeight + CONTAINER_DIMENSIONS.height + 0.1;
+      const right = view === 'cutaway' ? cutPosToX(propsRef.current.cutawayPosition) : hl;
+      const points: Array<{ p: THREE.Vector3; mx: number; my: number }> = [];
+      for (const x of [-hl, right]) for (const y of [0, top]) for (const z of [-hw, hw]) {
+        points.push({ p: new THREE.Vector3(x, y, z), mx: 10, my: 4 });
+      }
+      if (view !== 'cutaway' && propsRef.current.showDimensions) {
+        for (const [id, a] of Object.entries(containerModel.dimensionAnchors)) {
+          const p = a.getWorldPosition(new THREE.Vector3());
+          if (id === 'width') p.x = Math.abs(p.x) * (_goalPos.x < -0.5 ? -1 : 1);
+          points.push({ p, mx: compact ? 16 : 42, my: 14 });
+        }
+      }
+      const padTop = 44;
+      const padBottom = compact ? 12 : 150;
+      fitCam.aspect = vw / vh;
+      fitCam.updateProjectionMatrix();
+      const dir = _goalPos.clone().sub(_goalTarget);
+      const v = new THREE.Vector3();
+      for (let f = compact ? 0.6 : 1; f < 3.2; f += 0.03) {
+        fitCam.position.copy(_goalTarget).addScaledVector(dir, f);
+        fitCam.lookAt(_goalTarget);
+        fitCam.updateMatrixWorld();
+        const ok = points.every(({ p, mx, my }) => {
+          v.copy(p).project(fitCam);
+          const x = (v.x * 0.5 + 0.5) * vw;
+          const y = (-v.y * 0.5 + 0.5) * vh;
+          return v.z < 1 && x >= mx && x <= vw - mx && y >= padTop + my && y <= vh - padBottom - my;
+        });
+        if (ok) return f;
+      }
+      return 1.5;
+    };
+
+    let goalView: ViewPresetId = propsRef.current.activeView;
+    let userMoved = false;
+    const setCameraGoal = (view: ViewPresetId, instant = false) => {
+      goalView = view;
+      userMoved = false;
       const preset = VIEW_PRESETS[view];
       const vw = container.clientWidth || width;
       const vh = container.clientHeight || height;
-      const factor =
-        view === 'joint'
-          ? vw / vh < 0.8
-            ? 1.24
-            : 1.0
-          : vw / vh < 0.8
-          ? 1.48
-          : vw / vh < 1.1
-          ? 1.16
-          : 1.0;
-
+      const compact = vw < 640;
       _goalTarget.set(preset.target[0], preset.target[1], preset.target[2]);
-      const dx = preset.position[0] - preset.target[0];
-      const dy = preset.position[1] - preset.target[1];
-      const dz = preset.position[2] - preset.target[2];
-      _goalPos.set(
-        preset.target[0] + dx * factor,
-        preset.target[1] + dy * (factor > 1.2 && view !== 'joint' ? 1.12 : 1.0),
-        preset.target[2] + dz * factor
-      );
-      transitionActive = true;
+      _goalPos.set(preset.position[0], preset.position[1], preset.position[2]);
+      if (compact && view === 'cutaway') {
+        // centre the visible half of the container
+        const shift = -1.35 - _goalTarget.x;
+        _goalTarget.x += shift;
+        _goalPos.x += shift;
+      }
+      const f = view === 'joint' ? (compact ? 1.12 : 1) : fitFactor(view, vw, vh, compact);
+      _goalPos.sub(_goalTarget).multiplyScalar(f).add(_goalTarget);
+      if (instant) {
+        camera.position.copy(_goalPos);
+        controls.target.copy(_goalTarget);
+        transitionActive = false;
+      } else {
+        transitionActive = true;
+      }
       requestRender();
     };
 
@@ -521,7 +566,7 @@ export function ContainerViewport({
           text: 'Detail spoje',
           x: hs.x,
           y: hs.y,
-          visible: hs.visible && hs.x > 60 && hs.x < vw - 60 && hs.y > 60 && hs.y < vh - 90,
+          visible: hs.visible && (camera.position.z > CONTAINER_DIMENSIONS.width / 2 || camera.position.x > CONTAINER_DIMENSIONS.length / 2) && hs.x > 60 && hs.x < vw - 60 && hs.y > 60 && hs.y < vh - 90,
         };
       }
 
@@ -637,7 +682,7 @@ export function ContainerViewport({
           containerModel.doorPivot.rotation.y = doorAngle;
         }
 
-        // Smooth schematic joint mode reveal & explode separation
+        // Smooth schematic joint mode reveal
         const targetModeMix = propsRef.current.activeView === 'joint' ? 1 : 0;
         if (Math.abs(jointModeMix - targetModeMix) > 0.005) {
           jointModeMix = THREE.MathUtils.damp(jointModeMix, targetModeMix, 6.5, delta);
@@ -646,21 +691,7 @@ export function ContainerViewport({
           jointModeMix = targetModeMix;
         }
 
-        const targetExplode =
-          propsRef.current.activeView === 'joint' ? propsRef.current.jointExplode : 0;
-        if (Math.abs(jointExplodeCurrent - targetExplode) > 0.004) {
-          jointExplodeCurrent = THREE.MathUtils.damp(
-            jointExplodeCurrent,
-            targetExplode,
-            7.5,
-            delta
-          );
-          needsMoreFrames = true;
-        } else {
-          jointExplodeCurrent = targetExplode;
-        }
-
-        containerModel.joint.setState(jointModeMix, jointExplodeCurrent);
+        containerModel.joint.setState(jointModeMix);
         // Strictly solid continuous walls on main views; cutaway corner joint ONLY in joint mode;
         // architectural cross-section ("Разрез") clipping plane ONLY in cutaway mode
         const inJointMode = propsRef.current.activeView === 'joint';
@@ -704,6 +735,7 @@ export function ContainerViewport({
         containerModel.blocksGroup.visible = !inJointMode;
 
         controls.update();
+        containerModel.setWidthSide(camera.position.x < -0.5 ? -1 : 1);
         renderer.render(scene, camera);
         emitProjections();
 
@@ -721,6 +753,7 @@ export function ContainerViewport({
     // Cancel camera preset transitions on manual drag/zoom so controls never fight the user
     const onControlStart = () => {
       transitionActive = false;
+      userMoved = true;
       propsRef.current.onUserInteract?.();
     };
     const onControlChange = () => {
@@ -760,6 +793,7 @@ export function ContainerViewport({
       camera.aspect = vw / vh;
       camera.updateProjectionMatrix();
       renderer.setSize(vw, vh);
+      if (!userMoved) setCameraGoal(goalView);
       requestRender();
     });
     resizeObserver.observe(container);
@@ -788,7 +822,7 @@ export function ContainerViewport({
     };
 
     // Initial render
-    requestRender();
+    setCameraGoal(propsRef.current.activeView, true);
 
     return () => {
       disposed = true;
@@ -837,7 +871,7 @@ export function ContainerViewport({
 
   useEffect(() => {
     sceneApiRef.current?.wake();
-  }, [doorOpen, jointExplode, showJointLabels, cutawayPosition, roofMm, showCutawayLabels]);
+  }, [doorOpen, showJointLabels, cutawayPosition, roofMm, showCutawayLabels]);
 
   if (contextLost) {
     return (

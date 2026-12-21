@@ -14,9 +14,8 @@ export default function App() {
   const [showDimensions, setShowDimensions] = useState(true);
   const [doorOpen, setDoorOpen] = useState(false);
   const [interiorLight, setInteriorLight] = useState(true);
-  const [jointExplode, setJointExplode] = useState(0);
   const [showJointLabels, setShowJointLabels] = useState(true);
-  const [cutawayPosition, setCutawayPosition] = useState(0.56); // ~3 920 mm podél délky 7 000 mm
+  const [cutawayPosition, setCutawayPosition] = useState(0.59); // těsně za dveřmi, ~4 130 mm podél délky 7 000 mm
   const [showCutawayLabels, setShowCutawayLabels] = useState(() => window.innerWidth >= 700);
   const [roofMm, setRoofMm] = useState(50);
   const [dockCollapsed, setDockCollapsed] = useState(false);
@@ -86,6 +85,23 @@ export default function App() {
   const num = (text: string) => Number(text.split('.')[0]);
   const legend = compact ? [...activeCallouts].sort((a, b) => num(a.text) - num(b.text)).map((c) => c.text) : [];
 
+  // Číslice na telefonu se navzájem odsunou, když jsou příliš blízko
+  const badges = compact
+    ? activeCallouts.filter((c) => c.visible).map((c) => ({ id: c.id, n: num(c.text), x: c.anchorX ?? c.x, y: c.anchorY ?? c.y }))
+    : [];
+  for (let pass = 0; pass < 6; pass++) {
+    badges.forEach((a, i) =>
+      badges.slice(i + 1).forEach((b) => {
+        const d = Math.hypot(b.x - a.x, b.y - a.y);
+        if (d >= 24) return;
+        const ux = d ? (b.x - a.x) / d : 1;
+        const uy = d ? (b.y - a.y) / d : 0;
+        const push = (24 - d) / 2;
+        a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push;
+      })
+    );
+  }
+
   // Na telefonu končí 3D scéna přesně nad ovládací lištou, ať je lišta jakkoli vysoká
   const [dockHeight, setDockHeight] = useState(180);
   useEffect(() => {
@@ -107,7 +123,6 @@ export default function App() {
           showDimensions={showDimensions}
           doorOpen={doorOpen}
           interiorLight={interiorLight}
-          jointExplode={jointExplode}
           showJointLabels={showJointLabels}
           cutawayPosition={cutawayPosition}
           roofMm={roofMm}
@@ -161,7 +176,7 @@ export default function App() {
               <div
                 key={d.id}
                 className="absolute -translate-x-1/2 -translate-y-1/2 font-mono text-[11px] font-medium tabular-nums tracking-tight text-[#17392c] bg-[#F4F6F8]/90 px-1.5 py-0.5 border border-[#17392c]/16 shadow-xs whitespace-nowrap"
-                style={{ left: `${d.x}px`, top: `${d.y}px` }}
+                style={{ left: `${Math.max(40, Math.min(projections.viewportWidth - 40, d.x))}px`, top: `${d.y}px` }}
               >
                 {d.text}
               </div>
@@ -187,18 +202,15 @@ export default function App() {
       )}
 
       {/* Popisky vrstev a detailu spoje (nepřekrývající se levý a pravý sloupec) */}
-      {compact &&
-        activeCallouts.map((c) =>
-          c.visible ? (
-            <span
-              key={c.id}
-              className="pointer-events-none absolute z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#c8742a] text-[11px] font-bold text-white shadow"
-              style={{ left: `${c.anchorX}px`, top: `${c.anchorY}px` }}
-            >
-              {num(c.text)}
-            </span>
-          ) : null
-        )}
+      {badges.map((b) => (
+        <span
+          key={b.id}
+          className="pointer-events-none absolute z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#c8742a] text-[11px] font-bold text-white shadow"
+          style={{ left: `${b.x}px`, top: `${b.y}px` }}
+        >
+          {b.n}
+        </span>
+      ))}
 
       {!compact && activeCallouts.length > 0 && (
         <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
@@ -230,10 +242,10 @@ export default function App() {
       {/* Minimální záhlaví vlevo nahoře */}
       <header className="pointer-events-none fixed left-4 top-4 z-20 max-w-[calc(100vw-32px)] sm:left-6 sm:top-5">
         <div className="pointer-events-auto inline-block">
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#4c6257]">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-md bg-white/80 px-2 py-1 text-xs text-[#4c6257]">
             <span>
               {isJoint
-                ? 'Schematický detail rohového spoje'
+                ? 'Detail spodního rohu'
                 : isCutaway
                 ? 'Řez kontejnerem a skladba vrstev'
                 : '3D náhled exteriéru'}
@@ -279,7 +291,7 @@ export default function App() {
       </header>
 
       {/* Jemná nápověda ovládání, která zmizí po první interakci */}
-      {!hasInteracted && !dockCollapsed && (
+      {isCutaway && !hasInteracted && !dockCollapsed && (
         <div className="pointer-events-none fixed right-4 top-5 z-10 hidden lg:block text-[11px] text-[#4c6257] whitespace-nowrap">
           Otáčení — tažením myší · Přiblížení — Ctrl + kolečko nebo gesto · Klikněte na bílý vypínač uvnitř pro zapnutí světla
         </div>
@@ -297,8 +309,6 @@ export default function App() {
         onToggleDoor={() => setDoorOpen((v) => !v)}
         interiorLight={interiorLight}
         onToggleInteriorLight={handleToggleInteriorLight}
-        jointExplode={jointExplode}
-        onChangeJointExplode={setJointExplode}
         showJointLabels={showJointLabels}
         onToggleJointLabels={() => setShowJointLabels((v) => !v)}
         roofMm={roofMm}

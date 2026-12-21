@@ -409,7 +409,7 @@ export function buildCutawayAssembly(mats: ContainerMaterialLibrary): CutawayAss
 
   // Front wall (+Z) projects toward screen LEFT; rear wall (-Z) projects toward screen RIGHT
   const anchors: Record<string, THREE.Object3D> = {
-    wallPanel: makeAnchor(xFace, wallCenterY + 0.18, wallOuterZ - outerSkinT - coreT * 0.5),
+    wallPanel: makeAnchor(xFace, 1.0, wallOuterZ - outerSkinT - coreT * 0.5),
     floorSub: makeAnchor(xFace, 0.132, 0.72),
     floorFrame: makeAnchor(xFace, 0.058, 0.52),
     roofPanel: makeAnchor(xFace, 2.525, -0.02),

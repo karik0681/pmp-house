@@ -37,21 +37,21 @@ export const JOINT_CALLOUTS: JointCalloutDef[] = [
     id: 'bottomBeam',
     index: '1',
     title: 'Podélný spodní nosník',
-    note: 'Dle fotky, profil schematicky',
+    note: 'Pozinkovaný ocelový profil',
     side: 'left',
   },
   {
     id: 'diagonalBrace',
     index: '5',
     title: 'Diagonální výztuha',
-    note: 'Uvnitř rámu (náčrt)',
+    note: 'Zpevňuje roh rámu',
     side: 'left',
   },
   {
     id: 'bottomSheet',
     index: '6',
     title: 'Spodní pozinkovaný plech',
-    note: 'Výřez 45° jako na fotce',
+    note: 'Kryje podlahu zespodu',
     side: 'left',
   },
   {
@@ -65,14 +65,14 @@ export const JOINT_CALLOUTS: JointCalloutDef[] = [
     id: 'hexBolts',
     index: '3',
     title: 'Šrouby rohového sloupku',
-    note: 'Třída a rozměr bez specifikace',
+    note: 'Rám je šroubovaný, bez svarů',
     side: 'right',
   },
   {
     id: 'screws',
     index: '4',
     title: 'Samořezné šrouby podlahy',
-    note: 'Upevnění plechu (náčrt)',
+    note: 'Drží spodní plech',
     side: 'right',
   },
 ];
@@ -151,8 +151,8 @@ export const VIEW_PRESETS: Record<ViewPresetId, ViewPresetCamera> = {
   },
   // Detail spodního rohového spoje (dle fotky 4)
   joint: {
-    position: [4.26, 0.06, 2.48],
-    target: [3.22, 0.27, 1.24],
+    position: [4.12, -0.78, 2.36],
+    target: [3.22, 0.27, 1.2],
   },
   // Výchozí půl-řez kontejnerem („bochník chleba“) s pohledem do interiéru a na všechny vrstvy
   cutaway: {

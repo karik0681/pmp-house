@@ -4,6 +4,7 @@ import type { ProceduralTextureSet } from './textures';
 export interface ContainerMaterialLibrary {
   frameSteel: THREE.MeshStandardMaterial;
   frameDarkTrim: THREE.MeshStandardMaterial;
+  signLogo: THREE.MeshBasicMaterial;
   wallPanel: THREE.MeshStandardMaterial;
   intermediatePost: THREE.MeshStandardMaterial;
   roofDeck: THREE.MeshStandardMaterial;
@@ -51,11 +52,12 @@ export function createContainerMaterials(
 ): ContainerMaterialLibrary {
   const frameSteel = new THREE.MeshStandardMaterial({
     color: new THREE.Color('#262E36'),
-    metalness: 0.44,
-    roughness: 0.56,
+    metalness: 0.2,
+    roughness: 0.78,
     roughnessMap: textures.steelRoughness,
     normalMap: textures.steelNormal,
-    normalScale: new THREE.Vector2(0.24, 0.24),
+    normalScale: new THREE.Vector2(0.07, 0.07),
+    envMapIntensity: 0.8,
   });
 
   const frameDarkTrim = new THREE.MeshStandardMaterial({
@@ -63,6 +65,8 @@ export function createContainerMaterials(
     metalness: 0.48,
     roughness: 0.50,
   });
+
+  const signLogo = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, toneMapped: false });
 
   const wallPanel = new THREE.MeshStandardMaterial({
     color: new THREE.Color('#D4D8D2'),
@@ -122,8 +126,8 @@ export function createContainerMaterials(
     color: new THREE.Color('#CFD5D7'),
     map: textures.galvAlbedo,
     roughnessMap: textures.galvRoughness,
-    metalness: 0.68,
-    roughness: 0.64,
+    metalness: 0.38,
+    roughness: 0.6,
     side: THREE.DoubleSide,
   });
 
@@ -319,6 +323,7 @@ export function createContainerMaterials(
 
   // Materials attached to the main container body shell (clipped strictly in "Разрез" mode)
   const clippableMaterials: THREE.Material[] = [
+    signLogo,
     frameSteel,
     frameDarkTrim,
     wallPanel,
@@ -381,6 +386,7 @@ export function createContainerMaterials(
   };
 
   return {
+    signLogo,
     frameSteel,
     frameDarkTrim,
     wallPanel,

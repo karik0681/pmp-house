@@ -4,7 +4,7 @@ import type { ContainerMaterialLibrary } from './materials';
 export interface JointAssemblyHandles {
   group: THREE.Group;
   anchors: Record<string, THREE.Object3D>;
-  setState: (modeMix: number, explodeMix: number) => void;
+  setState: (modeMix: number) => void;
   dispose: () => void;
 }
 
@@ -52,7 +52,7 @@ export function buildBottomCornerJoint(
   const segLen = 0.78;
   const colW = 0.138;
   const colH = 0.44;
-  const chamfer = 0.36; // 45° diagonal cut on continuous galvanized underside sheet (exact Photo 4!)
+  const chamfer = 0.50; // 45° diagonal cut on continuous galvanized underside sheet (exact Photo 4!)
   const outerOffset = 0.003; // aligns flush with upper corner column (colW + 0.006 centered at -colW/2)
 
   // ===========================================================================
@@ -173,6 +173,7 @@ export function buildBottomCornerJoint(
   // 4. OUTER VERTICAL HEX BOLTS (ONLY ON CORNER POST +Z FACE) + 2 DARK TORX BOLTS
   // ===========================================================================
   const hexBoltsGroup = new THREE.Group();
+  const screwsGroup = new THREE.Group();
   const hexHeadGeo = track(new THREE.CylinderGeometry(0.012, 0.012, 0.010, 6));
   const washerGeo = track(new THREE.CylinderGeometry(0.017, 0.017, 0.0035, 16));
   const darkBoltGeo = track(new THREE.CylinderGeometry(0.0075, 0.0075, 0.005, 12));
@@ -197,7 +198,7 @@ export function buildBottomCornerJoint(
     const db = new THREE.Mesh(darkBoltGeo, mats.darkBolt);
     db.rotation.x = Math.PI / 2;
     db.position.set(-colW - 0.042, by, outerOffset + 0.002);
-    hexBoltsGroup.add(db);
+    screwsGroup.add(db);
   });
   group.add(hexBoltsGroup);
 
@@ -222,6 +223,7 @@ export function buildBottomCornerJoint(
     mats.galvanized
   );
   innerFlange.position.set(-0.175, 0.076, -segLen / 2 - 0.08);
+  innerFlange.visible = false;
   braceGroup.add(innerFlange);
   group.add(braceGroup);
 
@@ -257,23 +259,28 @@ export function buildBottomCornerJoint(
   );
   const diagEdgeLine = new THREE.Line(diagEdgeGeo, mats.jointAccentLine);
   sheetGroup.add(diagEdgeLine);
+  // Dark interior of the open corner pocket
+  const pocketTop = new THREE.Mesh(track(new THREE.BoxGeometry(0.68, 0.006, 0.68)), mats.pocketShadow);
+  pocketTop.position.set(-0.36, 0.138, -0.36);
+  sheetGroup.add(pocketTop);
   group.add(sheetGroup);
 
   // ===========================================================================
   // 7. SMALL LOW-PROFILE FLUSH SELF-TAPPING SCREWS ON UNDERSIDE (EXACT PHOTO 4!)
   //    3–4 tiny screws along the 45° diagonal edge + 1 tiny screw near the corner flange
   // ===========================================================================
-  const screwsGroup = new THREE.Group();
   const screwHeadGeo = track(new THREE.CylinderGeometry(0.0068, 0.0052, 0.0024, 12));
   const screwSlotGeo = track(new THREE.BoxGeometry(0.007, 0.0008, 0.0014));
   const screwPositions: Array<[number, number, number]> = [
     // 4 small low-profile screws evenly spaced strictly inside the 45° cut edge (x + z = -0.556)
-    [-0.134, 0.001, -0.422],
-    [-0.231, 0.001, -0.325],
-    [-0.325, 0.001, -0.231],
-    [-0.422, 0.001, -0.134],
-    // 1 small screw on the galvanized corner return flange (exact Photo 4 right corner!)
-    [-0.036, -0.003, -0.056],
+    [-0.180, 0.001, -0.520],
+    [-0.293, 0.001, -0.407],
+    [-0.407, 0.001, -0.293],
+    [-0.520, 0.001, -0.180],
+    // corner flange and beam flanges
+    [-0.055, -0.0042, -0.055],
+    [-0.62, -0.0042, -0.068],
+    [-0.068, -0.0042, -0.62],
   ];
 
   screwPositions.forEach(([sx, sy, sz]) => {
@@ -302,35 +309,25 @@ export function buildBottomCornerJoint(
     bottomBeam: makeAnchor(frontBeamGroup, -0.44, 0.085, 0.012),
     cornerPost: makeAnchor(columnGroup, -0.018, 0.34, 0.016),
     hexBolts: makeAnchor(hexBoltsGroup, -colW * 0.48 + 0.018, 0.096, 0.020),
-    screws: makeAnchor(screwsGroup, -0.134, 0.001, -0.422),
+    screws: makeAnchor(screwsGroup, -0.180, 0.001, -0.520),
     diagonalBrace: makeAnchor(braceGroup, -flangeW - chamfer * 0.48, 0.056, -flangeW - chamfer * 0.48),
-    bottomSheet: makeAnchor(sheetGroup, -0.54, 0.002, -0.34),
+    bottomSheet: makeAnchor(sheetGroup, -0.66, 0.002, -0.42),
   };
 
   // Frame, post and bolts are the container's own one-piece parts: no duplicated segments here.
   frontBeamGroup.visible = endBeamGroup.visible = hexBoltsGroup.visible = false;
   postFront.visible = postSide.visible = cavityCore.visible = false;
-  holeBacking.position.z = -0.005;
+  holeBacking.visible = false;
 
-  const setState = (modeMix: number, explodeMix: number) => {
+  const setState = (modeMix: number) => {
     const m = THREE.MathUtils.clamp(modeMix, 0, 1);
-    const e = THREE.MathUtils.clamp(explodeMix, 0, 1);
 
     // Subtle schematic CAD outlines appear softly in joint inspection mode
     mats.jointSketchLine.opacity = m * 0.42;
     mats.jointAccentLine.opacity = m * 0.82;
-
-    // At 0% explode everything sits 100% flush and assembled as in IMG_3390!
-    // Dragging the slider > 0% smoothly separates layers along mechanical assembly axes.
-    frontBeamGroup.position.set(-e * 0.08, 0, e * 0.08);
-    endBeamGroup.position.set(e * 0.08, 0, -e * 0.08);
-    hexBoltsGroup.position.set(e * 0.09, e * 0.05, e * 0.13);
-    braceGroup.position.set(-e * 0.04, -e * 0.05, -e * 0.04);
-    sheetGroup.position.set(-e * 0.06, -e * 0.11, -e * 0.06);
-    screwsGroup.position.set(-e * 0.06, -e * 0.15, -e * 0.06);
   };
 
-  setState(0, 0);
+  setState(0);
 
   return {
     group,

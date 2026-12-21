@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { CONTAINER_DIMENSIONS } from '../types/container';
 import { buildCutawayAssembly, type CutawayAssemblyHandles } from './cutawayAssembly';
 import { buildElectricalAssembly, type ElectricalAssemblyHandles } from './electricalAssembly';
@@ -18,6 +19,7 @@ export interface BuiltContainer {
   interiorPointLight: THREE.PointLight;
   interiorPointLightRear: THREE.PointLight;
   setCutawayVisible: (visible: boolean) => void;
+  setWidthSide: (sign: 1 | -1) => void;
   dispose: () => void;
 }
 
@@ -277,6 +279,7 @@ export function buildModularContainer(
 
   // Helper: bright silver hex bolt
   const hexBoltGeo = track(new THREE.CylinderGeometry(0.0115, 0.0115, 0.012, 6));
+  const washerGeo = track(new THREE.CylinderGeometry(0.0175, 0.0185, 0.003, 32));
   const smallScrewGeo = track(new THREE.CylinderGeometry(0.0055, 0.0055, 0.006, 8));
   const placeBolt = (
     parent: THREE.Object3D,
@@ -291,6 +294,12 @@ export function buildModularContainer(
     b.position.set(x, y, z);
     b.rotation.set(rotX, 0, rotZ);
     parent.add(b);
+    if (!dark) {
+      b.castShadow = true;
+      const washer = new THREE.Mesh(washerGeo, mats.brushedChrome);
+      washer.position.y = Math.sign(rotX ? z : -x) * -0.0015;
+      b.add(washer);
+    }
   };
 
   // Helper: horizontal beam with pressed stiffening groove
@@ -305,8 +314,8 @@ export function buildModularContainer(
     alongX: boolean
   ) => {
     const geo = alongX
-      ? track(new THREE.BoxGeometry(len, h, depth))
-      : track(new THREE.BoxGeometry(depth, h, len));
+      ? track(new RoundedBoxGeometry(len, h, depth, 3, 0.007))
+      : track(new RoundedBoxGeometry(depth, h, len, 3, 0.007));
     const beam = new THREE.Mesh(geo, mats.frameSteel);
     beam.position.set(x, y, z);
     beam.castShadow = true;
@@ -378,7 +387,7 @@ export function buildModularContainer(
   const addCornerColumn = (cx: number, cz: number, yStart: number, yEnd: number) => {
     const ch = yEnd - yStart;
     const col = new THREE.Mesh(
-      track(new THREE.BoxGeometry(colW + 0.006, ch, colW + 0.006)),
+      track(new RoundedBoxGeometry(colW + 0.006, ch, colW + 0.006, 3, 0.007)),
       mats.frameSteel
     );
     col.position.set(cx, yStart + ch / 2, cz);
@@ -403,10 +412,41 @@ export function buildModularContainer(
     }
   };
 
+  // Round access hole above the bottom bolts on both outer faces of the corner posts (not on the middle posts)
+  const holeGeo = track(new THREE.CircleGeometry(0.021, 48));
+  const holeRimGeo = track(new THREE.TorusGeometry(0.0212, 0.0011, 10, 48));
+  const addAccessHole = (x: number, z: number, rotY: number) => {
+    const hole = new THREE.Mesh(holeGeo, mats.rubberGasket);
+    const rim = new THREE.Mesh(holeRimGeo, mats.frameSteel);
+    [hole, rim].forEach((m) => {
+      m.position.set(x, 0.215, z);
+      m.rotation.y = rotY;
+      frameGroup.add(m);
+    });
+  };
+  [1, -1].forEach((sx) =>
+    [1, -1].forEach((sz) => {
+      addAccessHole(sx * (hL - 0.052), sz * (hW + 0.0036), sz > 0 ? 0 : Math.PI);
+      addAccessHole(sx * (hL + 0.0036), sz * (hW - 0.052), (sx * Math.PI) / 2);
+    })
+  );
+
+  // Galvanised underside of the perimeter beams
+  const flangeShape = new THREE.Shape();
+  flangeShape.moveTo(-hL, -hW).lineTo(hL, -hW).lineTo(hL, hW).lineTo(-hL, hW).closePath();
+  const flangeHole = new THREE.Path();
+  const fi = beamD + 0.001;
+  flangeHole.moveTo(-hL + fi, -hW + fi).lineTo(-hL + fi, hW - fi).lineTo(hL - fi, hW - fi).lineTo(hL - fi, -hW + fi).closePath();
+  flangeShape.holes.push(flangeHole);
+  const flangeGeo = track(new THREE.ExtrudeGeometry(flangeShape, { depth: 0.003, bevelEnabled: false }));
+  flangeGeo.rotateX(Math.PI / 2);
+  const flange = new THREE.Mesh(flangeGeo, mats.undersideGalv);
+  flange.receiveShadow = true;
+  frameGroup.add(flange);
+
   addCornerColumn(-hL + colW / 2, -hW + colW / 2, 0, H);
   addCornerColumn(hL - colW / 2, -hW + colW / 2, 0, H);
   addCornerColumn(-hL + colW / 2, hW - colW / 2, 0, H);
-  // Front-right corner column stops at y = jCutY on main frame; solid/cutaway groups own 0..jCutY
   addCornerColumn(hL - colW / 2, hW - colW / 2, 0, H);
 
   // Bottom-right corner bright hex bolts in solid overview mode (exact match to Photos 1–3!)
@@ -722,6 +762,18 @@ export function buildModularContainer(
   // ===========================================================================
   // 5. FLUSH SOLID LIGHT-GREY ENTRANCE DOOR (EXACT PHOTO 1 & 2 MATCH!)
   // ===========================================================================
+  // Company sign above the door: anthracite plate in the frame colour with the white logo
+  const signW = 0.8;
+  const signH = 0.178;
+  const signY = wallBottom + doorH + (wallTop - wallBottom - doorH) / 2;
+  const signZ = hW + 0.004;
+  const signPlate = new THREE.Mesh(track(new RoundedBoxGeometry(signW, signH, 0.05, 3, 0.006)), mats.frameSteel);
+  signPlate.position.set(doorCenterX, signY, signZ - 0.018);
+  signPlate.castShadow = true;
+  const signLogo = new THREE.Mesh(track(new THREE.PlaneGeometry(0.64, 0.64 * (96 / 424))), mats.signLogo);
+  signLogo.position.set(doorCenterX, signY, signZ + 0.0085);
+  body.add(signPlate, signLogo);
+
   const doorFrameGroup = new THREE.Group();
   doorFrameGroup.position.set(doorCenterX, wallBottom, frontWallZ + 0.01);
   body.add(doorFrameGroup);
@@ -928,7 +980,9 @@ export function buildModularContainer(
 
   // Width: 3000 mm along right floor
   const wx = hL + 0.56;
-  dimensionsGroup.add(
+  const widthGroup = new THREE.Group(); // mirrored to the end wall that faces the camera
+  dimensionsGroup.add(widthGroup);
+  widthGroup.add(
     makeLine([new THREE.Vector3(wx, 0.015, -hW), new THREE.Vector3(wx, 0.015, hW)]),
     makeLine([new THREE.Vector3(hL + 0.14, 0.015, -hW), new THREE.Vector3(wx + 0.14, 0.015, -hW)]),
     makeLine([new THREE.Vector3(hL + 0.14, 0.015, hW), new THREE.Vector3(wx + 0.14, 0.015, hW)])
@@ -953,6 +1007,8 @@ export function buildModularContainer(
     width: makeAnchor(wx, 0.08, 0),
     height: makeAnchor(hx - 0.04, blockH + H / 2, hW),
   };
+  widthGroup.add(dimensionAnchors.width);
+  const setWidthSide = (sign: 1 | -1) => widthGroup.scale.setX(sign);
   root.add(dimensionsGroup);
 
   const setCutawayVisible = (visible: boolean) => {
@@ -974,6 +1030,7 @@ export function buildModularContainer(
     interiorPointLight,
     interiorPointLightRear,
     setCutawayVisible,
+    setWidthSide,
     dispose: () => {
       disposableGeoms.forEach((g) => g.dispose());
       blockShadowMat.dispose();
