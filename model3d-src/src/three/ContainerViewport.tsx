@@ -368,6 +368,7 @@ export function ContainerViewport({
 
     // Smallest distance at which the whole container (and its dimension labels) stays inside the free area
     const fitCam = new THREE.PerspectiveCamera(camera.fov, 1, 0.08, 200);
+    const fitShift = new THREE.Vector3();
     const fitFactor = (view: ViewPresetId, vw: number, vh: number, compact: boolean): number => {
       const hl = CONTAINER_DIMENSIONS.length / 2;
       const hw = CONTAINER_DIMENSIONS.width / 2;
@@ -385,22 +386,35 @@ export function ContainerViewport({
         }
       }
       const padTop = 44;
-      const padBottom = compact ? 12 : 150;
+      const padBottom = compact ? 12 : 128;
       fitCam.aspect = vw / vh;
       fitCam.updateProjectionMatrix();
       const dir = _goalPos.clone().sub(_goalTarget);
       const v = new THREE.Vector3();
-      for (let f = compact ? 0.6 : 1; f < 3.2; f += 0.03) {
+      let minX = 0, maxX = 0, minY = 0, maxY = 0;
+      for (let f = compact || view === 'cutaway' ? 0.5 : 1; f < 3.2; f += 0.02) {
         fitCam.position.copy(_goalTarget).addScaledVector(dir, f);
         fitCam.lookAt(_goalTarget);
         fitCam.updateMatrixWorld();
-        const ok = points.every(({ p, mx, my }) => {
+        minX = minY = Infinity;
+        maxX = maxY = -Infinity;
+        const ok = points.map(({ p, mx, my }) => {
           v.copy(p).project(fitCam);
           const x = (v.x * 0.5 + 0.5) * vw;
           const y = (-v.y * 0.5 + 0.5) * vh;
+          minX = Math.min(minX, x);
+          maxX = Math.max(maxX, x);
+          minY = Math.min(minY, y);
+          maxY = Math.max(maxY, y);
           return v.z < 1 && x >= mx && x <= vw - mx && y >= padTop + my && y <= vh - padBottom - my;
-        });
-        if (ok) return f;
+        }).every(Boolean);
+        if (ok) {
+          // how far the picture is from the middle of the free area, in world units of the camera plane
+          const unit = (2 * dir.length() * f * Math.tan(THREE.MathUtils.degToRad(fitCam.fov / 2))) / vh;
+          fitShift.set(((minX + maxX) / 2 - vw / 2) * unit, (vh - padBottom + padTop - minY - maxY) * 0.5 * unit, 0);
+          fitShift.applyQuaternion(fitCam.quaternion);
+          return f;
+        }
       }
       return 1.5;
     };
@@ -416,13 +430,15 @@ export function ContainerViewport({
       const compact = vw < 640;
       _goalTarget.set(preset.target[0], preset.target[1], preset.target[2]);
       _goalPos.set(preset.position[0], preset.position[1], preset.position[2]);
-      if (compact && view === 'cutaway') {
-        // centre the visible half of the container
-        const shift = -1.35 - _goalTarget.x;
-        _goalTarget.x += shift;
-        _goalPos.x += shift;
+      let f = view === 'joint' ? (compact ? 1.12 : 1) : fitFactor(view, vw, vh, compact);
+      if (view === 'cutaway') {
+        // the cut is the main picture: centre it and let it fill the free area
+        for (let i = 0; i < 6; i++) {
+          _goalTarget.add(fitShift);
+          _goalPos.add(fitShift);
+          f = fitFactor(view, vw, vh, compact);
+        }
       }
-      const f = view === 'joint' ? (compact ? 1.12 : 1) : fitFactor(view, vw, vh, compact);
       _goalPos.sub(_goalTarget).multiplyScalar(f).add(_goalTarget);
       if (instant) {
         camera.position.copy(_goalPos);
@@ -500,8 +516,9 @@ export function ContainerViewport({
         const minAx = Math.min(...items.map((i) => i.ax));
         const maxAx = Math.max(...items.map((i) => i.ax));
         const margin = compact ? 12 : 24;
-        const colX =
-          side === 'left'
+        const colX = !compact && propsRef.current.activeView === 'cutaway'
+          ? side === 'left' ? cardW + margin : vw - cardW - margin
+          : side === 'left'
             ? Math.max(cardW + margin, Math.min(vw * 0.34, minAx - (compact ? 24 : 52)))
             : Math.min(vw - cardW - margin, Math.max(vw * 0.66, maxAx + (compact ? 24 : 52)));
 
