@@ -10,10 +10,7 @@ import {
   ScanSearch,
   Tag,
 } from 'lucide-react';
-import {
-  CONTAINER_DIMENSIONS,
-  type ViewPresetId,
-} from '../types/container';
+import type { ViewPresetId } from '../types/container';
 
 interface ControlDockProps {
   legend: string[];
@@ -28,10 +25,8 @@ interface ControlDockProps {
   onToggleInteriorLight: () => void;
   showJointLabels: boolean;
   onToggleJointLabels: () => void;
-  cutawayPosition: number;
   roofMm: number;
   onChangeRoofMm: (mm: number) => void;
-  onChangeCutawayPosition: (value: number) => void;
   showCutawayLabels: boolean;
   onToggleCutawayLabels: () => void;
   collapsed: boolean;
@@ -57,10 +52,8 @@ export function ControlDock({
   onToggleInteriorLight,
   showJointLabels,
   onToggleJointLabels,
-  cutawayPosition,
   roofMm,
   onChangeRoofMm,
-  onChangeCutawayPosition,
   showCutawayLabels,
   onToggleCutawayLabels,
   collapsed,
@@ -69,7 +62,6 @@ export function ControlDock({
   const isJoint = activeView === 'joint';
   const isCutaway = activeView === 'cutaway';
   const isExterior = !isJoint && !isCutaway;
-  const cutawayMm = Math.round(cutawayPosition * CONTAINER_DIMENSIONS.lengthMm);
   const labelsOn = isJoint ? showJointLabels : showCutawayLabels;
 
   return (
@@ -150,22 +142,6 @@ export function ControlDock({
                   </button>
                 ))}
               </div>
-              <label className="flex items-center gap-2 text-xs text-[#2c4a3e] whitespace-nowrap">
-                <span>Poloha řezu</span>
-                <input
-                  type="range"
-                  min={15}
-                  max={85}
-                  step={1}
-                  value={Math.round(cutawayPosition * 100)}
-                  onChange={(e) => onChangeCutawayPosition(Number(e.target.value) / 100)}
-                  className="architectural-slider w-24 sm:w-32"
-                  aria-label="Poloha řezu po délce kontejneru 7000 milimetrů"
-                />
-                <span className="w-[60px] text-right font-mono text-[11px] tabular-nums text-[#17392c]">
-                  {cutawayMm.toLocaleString('cs-CZ')} mm
-                </span>
-              </label>
             </div>
           </div>
         )}
@@ -261,7 +237,8 @@ export function ControlDock({
           <div className="hidden h-5 w-px bg-[#17392c]/12 shrink-0 lg:block" aria-hidden="true" />
 
           {/* Přepínače funkcí */}
-          <div className={`${isJoint ? 'hidden' : 'flex'} items-center justify-center gap-1 max-sm:[&>button]:px-2 max-sm:[&>button>svg]:hidden`} role="group" aria-label="Funkce modelu">
+          <div className={`flex items-center justify-center gap-1 max-sm:[&>button]:px-2 max-sm:[&>button>svg]:hidden`} role="group" aria-label="Funkce modelu">
+            {!isJoint && (<>
             <button
               type="button"
               onClick={onToggleInteriorLight}
@@ -334,16 +311,12 @@ export function ControlDock({
               <DoorOpen className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Dveře</span>
             </button>
+            </>)}
 
             <button
               type="button"
               onClick={onResetView}
-              disabled={isJoint}
-              className={`flex h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                isJoint
-                  ? 'bg-[#17392c]/5 text-[#9AA3AE] opacity-55 pointer-events-none'
-                  : 'text-[#4c6257] hover:bg-[#17392c]/8 hover:text-[#17392c] cursor-pointer'
-              }`}
+              className="flex h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 text-[#4c6257] hover:bg-[#17392c]/8 hover:text-[#17392c] cursor-pointer"
               title="Obnovit výchozí úhel kamery"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />

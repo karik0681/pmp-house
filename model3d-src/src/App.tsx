@@ -15,7 +15,7 @@ export default function App() {
   const [doorOpen, setDoorOpen] = useState(false);
   const [interiorLight, setInteriorLight] = useState(true);
   const [showJointLabels, setShowJointLabels] = useState(true);
-  const [cutawayPosition, setCutawayPosition] = useState(0.59); // těsně za dveřmi, ~4 130 mm podél délky 7 000 mm
+  const cutawayPosition = 0.59; // těsně za dveřmi, ~4 130 mm podél délky 7 000 mm
   const [showCutawayLabels, setShowCutawayLabels] = useState(() => window.innerWidth >= 700);
   const [roofMm, setRoofMm] = useState(50);
   const [dockCollapsed, setDockCollapsed] = useState(false);
@@ -41,7 +41,14 @@ export default function App() {
     }
   }, []);
 
+  // Reset vrátí celý model do výchozího stavu, nejen kameru
   const handleResetView = useCallback(() => {
+    setDoorOpen(false);
+    setInteriorLight(true);
+    setRoofMm(50);
+    setShowDimensions(true);
+    setShowJointLabels(true);
+    setShowCutawayLabels(window.innerWidth >= 700);
     setViewRequestNonce((n) => n + 1);
   }, []);
 
@@ -313,8 +320,6 @@ export default function App() {
         onToggleJointLabels={() => setShowJointLabels((v) => !v)}
         roofMm={roofMm}
         onChangeRoofMm={setRoofMm}
-        cutawayPosition={cutawayPosition}
-        onChangeCutawayPosition={setCutawayPosition}
         showCutawayLabels={showCutawayLabels}
         onToggleCutawayLabels={() => setShowCutawayLabels((v) => !v)}
         collapsed={dockCollapsed}
