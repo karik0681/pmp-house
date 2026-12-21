@@ -288,41 +288,11 @@ app-price-list,app-assistant-demo{flex:1;min-width:0}
 
 /* ---------- exploded container ---------- */
 .xpl{background:var(--mint);padding:clamp(48px,6vw,84px) 0}
-.xpl-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:center}
-.xpl-text h2{font:700 clamp(30px,3.6vw,50px)/1.05 var(--disp);font-stretch:100%;letter-spacing:-.01em}
-.xpl-list{list-style:none;margin:18px 0 0;padding:0}
-.xpl-list button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;align-items:flex-start}
-.xpl-list button:hover{background:rgba(255,255,255,.55)}
-.xpl-list li.on button{background:#fff;box-shadow:0 4px 14px rgba(23,57,44,.08)}
-.xn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font:700 14px/28px var(--disp);text-align:center}
-.xpl-list li.on .xn{background:var(--post)}
-.xpl-list b{display:block;font-size:17px;line-height:1.25}
-.xpl-list small{display:none;font-size:15px;line-height:1.4;color:var(--mute);margin-top:3px}
-.xpl-list li.on small{display:block}
+.xpl h2{font:600 clamp(26px,2.8vw,38px)/1.1 var(--disp);letter-spacing:-.01em}
+.xpl-model{display:block;width:100%;height:clamp(540px,82vh,820px);border:0;border-radius:12px;margin-top:22px;background:#bec5cc}
+.xpl-comp{margin-top:14px;max-width:75ch}
 .xpl-note{font-size:14px;color:var(--mute);margin-top:12px!important}
-.xpl-start{display:none}
-.xpl-view{position:relative;height:clamp(380px,62vh,640px);touch-action:pan-y}
-.xpl-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.xtag{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font:700 14px/28px var(--disp);text-align:center;box-shadow:0 0 0 3px rgba(255,255,255,.85);pointer-events:none;transition:background .2s}
-.xtag.on{background:var(--post);box-shadow:0 0 0 4px #fff,0 0 0 9px rgba(200,116,42,.25)}
-.xpl-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
-.xarrow{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:26px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-.xarrow:hover{background:#0f2a20}.xarrow:disabled{opacity:.3;cursor:not-allowed}
-.xdots{display:flex;gap:6px}
-.xdots button{width:36px;height:36px;border-radius:50%;border:2px solid var(--g);background:#fff;color:var(--g);font:700 14px var(--disp)}
-.xdots button[aria-pressed=true]{background:var(--post);border-color:var(--post);color:#fff}
-.xcount{display:none;min-width:150px;text-align:center;font-weight:700}
-@media(max-width:860px){
-  .xpl-grid{grid-template-columns:minmax(0,1fr);gap:0}
-  .xpl-text{display:contents}
-  .xpl-text h2{order:1}.xpl-text .sub{order:2;margin-top:8px}
-  .xpl-3d{order:3}
-  .xpl-list{order:4;margin-top:14px}.xpl-list li:not(.on){display:none}.xpl-list li.on button{padding:12px 14px}
-  .xpl-start{order:4;display:block;margin-top:14px!important;background:#fff;border-radius:8px;padding:12px 14px}
-  .xpl-note{order:5}
-  .xpl-view{height:min(58svh,400px)}
-  .xdots{display:none}.xcount{display:block}
-}
+@media(max-width:860px){.xpl-model{height:76svh}}
 .brand{display:flex;align-items:center}.brand svg{display:block;height:34px;width:auto}
 .ft-logo{display:inline-block}.ft-logo svg{display:block;width:min(300px,100%);height:auto}
 @media(max-width:520px){.brand svg{height:28px}}
@@ -565,19 +535,10 @@ app-chat-widget[hidden]{display:none!important}
 /* lighter headings */
 h1,h2,.brand,.tc h3,.pane h2,.typepick button,.tab b,.pz strong,blockquote,.big{font-stretch:100%}
 h1{font-weight:600;letter-spacing:-.015em;line-height:1.05}
-h2,.chk h2,.sec-head h2,.legal h2,.xpl-text h2,.duo h2{font-weight:600;letter-spacing:-.01em}
+h2,.chk h2,.sec-head h2,.legal h2,.duo h2{font-weight:600;letter-spacing:-.01em}
 .pg h1{font-size:clamp(32px,4vw,52px);max-width:22ch}
 .chk h2,.sec-head h2,.legal h2,.duo h2{font-size:clamp(28px,3.2vw,42px)}
 /* cut-away markers */
-.xmk{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;margin:-13px 0 0 -13px;transition:opacity .2s}
-.xmk.hid{opacity:0;pointer-events:none}
-.xmk-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font:600 13px/26px var(--disp);text-align:center;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
-.xmk.on .xmk-n{background:var(--post);box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(200,116,42,.25)}
-.xmk-t{background:#fff;border-radius:5px;padding:3px 8px;font:500 12px/1.3 var(--body);color:var(--g);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.xpl-ctl{justify-content:space-between;flex-wrap:wrap;gap:8px 14px}
-.xpl-hint{font-size:13px;color:var(--mute)}
-@media(max-width:860px){.xpl-list li:not(.on){display:block}.xpl-list button{padding:6px 8px}.xpl-list b{font-size:15px}.xpl-ctl{justify-content:center}.xpl-hint{text-align:center}}
-.xmk.left{flex-direction:row-reverse}
 /* best sellers: gallery tiles + bottom sheet on phones */
 .std-c{position:relative}
 .std-open{display:block;position:absolute;inset:0;z-index:1;border-radius:inherit}.std-sheet{display:none}
@@ -606,13 +567,10 @@ h2,.chk h2,.sec-head h2,.legal h2,.xpl-text h2,.duo h2{font-weight:600;letter-sp
 @keyframes stdUp{from{transform:translateY(40px);opacity:.4}}
 @media(prefers-reduced-motion:reduce){.std-box{animation:none}}
 /* slightly smaller headings */
-h2,.chk h2,.sec-head h2,.legal h2,.duo h2,.xpl-text h2{font-size:clamp(26px,2.8vw,38px)}
+h2,.chk h2,.sec-head h2,.legal h2,.duo h2{font-size:clamp(26px,2.8vw,38px)}
 .pg h1{font-size:clamp(30px,3.4vw,46px)}
 .hero-h1{font-size:clamp(32px,3.1vw,46px)}
-.xpl-text h2{font-size:clamp(26px,2.6vw,36px)}
 .ft-cta h2{font-size:clamp(24px,2.6vw,34px)}.step h2{font-size:clamp(24px,2.4vw,32px)}.rd-cta h2{font-size:clamp(24px,2.4vw,32px)}
-.xpl-view{overflow:hidden}
-.xpl-ctl{justify-content:flex-end}@media(max-width:860px){.xpl-ctl{justify-content:center}}
 
 /* hero: a real photo from a site, darkened so the text reads */
 .hero{background:#10231b}

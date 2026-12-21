@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@font-face{font-family:"Archivo";font-weight:100 900;font-display:swap;src:url("/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212,U+00D7}
+@font-face{font-family:"Archivo";font-weight:100 900;font-display:swap;src:url("/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+
+@theme {
+  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #cddbd3;
+    color: #17392c;
+    touch-action: manipulation;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #c8742a;
+    outline-offset: 2px;
+  }
+}
+
+.dock-scroll {
+  scrollbar-width: none;
+}
+.dock-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="range"].architectural-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(20, 25, 31, 0.22);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="range"].architectural-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #c8742a;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 25, 31, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].architectural-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].architectural-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #c8742a;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 25, 31, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-motion {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -90,7 +90,7 @@ export const PAGES: Record<Lang, Record<string, string>> = {
 
 
     /* exploded container */
-    xpH: 'Z čeho se skládá kontejner', xpSub: 'Otočte si model a vyberte vrstvu. Číslo se rozsvítí přímo na kontejneru.', xpStart: 'Teď vidíte celý kontejner. Stiskněte šipku a rozložíme ho na vrstvy.', xpPrev: 'Předchozí vrstva', xpNext: 'Další vrstva', xpReset: 'Složit zpět', xpLayer: 'Vrstva', xpWhole: 'Celý kontejner', xpSubStill: 'Sedm vrstev, ze kterých se kontejner skládá.',
+    xpH: 'Z čeho se skládá kontejner', xpSub: 'Prozkoumejte řez kontejnerem, detaily spojů, elektroinstalaci i složení jednotlivých vrstev.', xpStart: 'Teď vidíte celý kontejner. Stiskněte šipku a rozložíme ho na vrstvy.', xpPrev: 'Předchozí vrstva', xpNext: 'Další vrstva', xpReset: 'Složit zpět', xpLayer: 'Vrstva', xpWhole: 'Celý kontejner', xpSubStill: 'Sedm vrstev, ze kterých se kontejner skládá.',
     xp1: 'Ocelový rám', xp1D: 'Svařený rám z ocelových profilů nese celou stavbu. Za jeho rohy kontejner zvedá jeřáb.',
     xp2: 'Zateplená podlaha', xp2D: 'Izolace mezi profily, nad ní cementotřísková deska a PVC krytina. U typu Ekonom minerální vata 50 mm.',
     xp3: 'Sloupy', xp3D: 'Čtyři rohové sloupy spojují spodní a horní rám. Ekonom a Standard mají navíc dva sloupy v každé delší stěně.',
@@ -98,6 +98,7 @@ export const PAGES: Record<Lang, Record<string, string>> = {
     xp5: 'Okna a dveře', xp5D: 'Plastová okna s izolačním dvojsklem a ocelové vstupní dveře se zámkem. Počet a místo vyberete v konfigurátoru.',
     xp6: 'Horní rám a strop', xp6D: 'Horní rám uzavírá konstrukci a nese střechu. Pod ním je zateplený stropní panel.',
     xp7: 'Střecha', xp7D: 'Profilovaný plech odvádí vodu a chrání strop před deštěm a sněhem.',
+    xpComp: 'Šroubovaný pozinkovaný rám, sendvičové stěny PUR 50 mm, podlaha z cementotřískové desky 14 mm s PVC 2 mm a třížebrová střecha 50 nebo 120 mm.',
     xpNote: 'Skladba se liší podle typu. Přesné materiály a tloušťky uvedeme v nabídce.',
     mdPrev: 'Předchozí', mdNext: 'Další',
     xc1: 'Pozinkovaný ocelový rám', xc1D: 'Rám z ohýbaných pozinkovaných profilů. Díly se šroubují, nic se nesvařuje.',
