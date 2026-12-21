@@ -167,8 +167,6 @@ export function buildBottomCornerJoint(
   holeBacking.position.set(-colW * 0.48, 0.255, outerOffset - wallT - 0.008);
 
   columnGroup.add(postFront, postSide, cavityCore, holeBacking);
-  // Subtle vertical seam line only in schematic sketch mode
-  addSketchEdges(postFront, columnGroup, mats.jointSketchLine);
   group.add(columnGroup);
 
   // ===========================================================================
@@ -207,7 +205,7 @@ export function buildBottomCornerJoint(
   // 5. INTERNAL DIAGONAL GALVANIZED BRACE / REINFORCING CHANNEL (PHOTO 4 SIGNATURE!)
   // ===========================================================================
   const braceGroup = new THREE.Group();
-  const braceLen = Math.hypot(chamfer + 0.10, chamfer + 0.10);
+  const braceLen = Math.hypot(chamfer + 0.04, chamfer + 0.04);
   const braceMesh = new THREE.Mesh(
     track(new THREE.BoxGeometry(braceLen, 0.072, 0.052)),
     mats.undersideGalv
@@ -275,7 +273,7 @@ export function buildBottomCornerJoint(
     [-0.325, 0.001, -0.231],
     [-0.422, 0.001, -0.134],
     // 1 small screw on the galvanized corner return flange (exact Photo 4 right corner!)
-    [-0.036, 0.001, -0.056],
+    [-0.036, -0.003, -0.056],
   ];
 
   screwPositions.forEach(([sx, sy, sz]) => {
@@ -309,6 +307,11 @@ export function buildBottomCornerJoint(
     bottomSheet: makeAnchor(sheetGroup, -0.54, 0.002, -0.34),
   };
 
+  // Frame, post and bolts are the container's own one-piece parts: no duplicated segments here.
+  frontBeamGroup.visible = endBeamGroup.visible = hexBoltsGroup.visible = false;
+  postFront.visible = postSide.visible = cavityCore.visible = false;
+  holeBacking.position.z = -0.005;
+
   const setState = (modeMix: number, explodeMix: number) => {
     const m = THREE.MathUtils.clamp(modeMix, 0, 1);
     const e = THREE.MathUtils.clamp(explodeMix, 0, 1);
@@ -321,7 +324,6 @@ export function buildBottomCornerJoint(
     // Dragging the slider > 0% smoothly separates layers along mechanical assembly axes.
     frontBeamGroup.position.set(-e * 0.08, 0, e * 0.08);
     endBeamGroup.position.set(e * 0.08, 0, -e * 0.08);
-    columnGroup.position.set(e * 0.05, e * 0.08, e * 0.05);
     hexBoltsGroup.position.set(e * 0.09, e * 0.05, e * 0.13);
     braceGroup.position.set(-e * 0.04, -e * 0.05, -e * 0.04);
     sheetGroup.position.set(-e * 0.06, -e * 0.11, -e * 0.06);

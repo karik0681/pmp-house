@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { Info, X } from 'lucide-react';
 import { ControlDock } from './components/ControlDock';
 import {
@@ -72,6 +72,7 @@ export default function App() {
 
   const isJoint = activeView === 'joint';
   const isCutaway = activeView === 'cutaway';
+  const compact = projections.viewportWidth < 640;
   const activeCallouts =
     isJoint && showJointLabels
       ? projections.jointCallouts
@@ -82,10 +83,22 @@ export default function App() {
             : c
         )
       : [];
+  const num = (text: string) => Number(text.split('.')[0]);
+  const legend = compact ? [...activeCallouts].sort((a, b) => num(a.text) - num(b.text)).map((c) => c.text) : [];
+
+  // Na telefonu končí 3D scéna přesně nad ovládací lištou, ať je lišta jakkoli vysoká
+  const [dockHeight, setDockHeight] = useState(180);
+  useEffect(() => {
+    const dock = document.querySelector<HTMLElement>('[data-dock]');
+    if (!dock) return;
+    const ro = new ResizeObserver(() => setDockHeight(dock.offsetHeight));
+    ro.observe(dock);
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-[#cddbd3] select-none">
-      <div className="absolute inset-x-0 top-0 bottom-[180px] sm:bottom-0">
+      <div className="absolute inset-x-0 top-0 bottom-[var(--dock)] sm:bottom-0" style={{ '--dock': `${dockHeight}px` } as CSSProperties}>
       {/* 3D WebGL scéna přes celou obrazovku */}
       <div className="absolute inset-0">
         <ContainerViewport
@@ -106,7 +119,7 @@ export default function App() {
       </div>
 
       {/* SVG odkazové čáry pro popisky v režimech Řez a Detail spoje */}
-      {activeCallouts.length > 0 && (
+      {!compact && activeCallouts.length > 0 && (
         <svg
           className="pointer-events-none absolute inset-0 z-10 h-full w-full"
           viewBox={`0 0 ${projections.viewportWidth} ${projections.viewportHeight}`}
@@ -174,7 +187,20 @@ export default function App() {
       )}
 
       {/* Popisky vrstev a detailu spoje (nepřekrývající se levý a pravý sloupec) */}
-      {activeCallouts.length > 0 && (
+      {compact &&
+        activeCallouts.map((c) =>
+          c.visible ? (
+            <span
+              key={c.id}
+              className="pointer-events-none absolute z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#c8742a] text-[11px] font-bold text-white shadow"
+              style={{ left: `${c.anchorX}px`, top: `${c.anchorY}px` }}
+            >
+              {num(c.text)}
+            </span>
+          ) : null
+        )}
+
+      {!compact && activeCallouts.length > 0 && (
         <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
           {activeCallouts.map((c) => {
             if (!c.visible) return null;
@@ -261,6 +287,7 @@ export default function App() {
 
       {/* Sjednocená spodní ovládací lišta */}
       <ControlDock
+        legend={legend}
         activeView={activeView}
         onSelectView={handleSelectView}
         onResetView={handleResetView}

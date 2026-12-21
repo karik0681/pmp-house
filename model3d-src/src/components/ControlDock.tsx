@@ -16,6 +16,7 @@ import {
 } from '../types/container';
 
 interface ControlDockProps {
+  legend: string[];
   activeView: ViewPresetId;
   onSelectView: (view: ViewPresetId) => void;
   onResetView: () => void;
@@ -46,6 +47,7 @@ const EXTERIOR_VIEWS: Array<{ id: ViewPresetId; label: string }> = [
 ];
 
 export function ControlDock({
+  legend,
   activeView,
   onSelectView,
   onResetView,
@@ -76,6 +78,7 @@ export function ControlDock({
 
   return (
     <div
+      data-dock
       className={`pointer-events-none fixed inset-x-0 bottom-0 z-20 flex flex-col items-center px-3 pb-[max(12px,env(safe-area-inset-bottom))] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transition-motion ${
         collapsed ? 'translate-y-[calc(100%-36px)]' : 'translate-y-0'
       }`}
@@ -83,9 +86,18 @@ export function ControlDock({
 
       {/* Hlavní spodní ovládací lišta (bez backdrop-filter nad WebGL) */}
       <div className="pointer-events-auto w-full max-w-[1040px] rounded-lg border border-[#17392c]/12 bg-[#ffffff]/95 shadow-[0_8px_30px_rgba(20,25,31,0.12)]">
+        {/* Telefon: očíslovaný seznam místo plovoucích popisků */}
+        {legend.length > 0 && (
+          <ol className={`grid gap-x-3 gap-y-0.5 border-b border-[#17392c]/10 px-3 py-2 text-[11px] leading-snug text-[#17392c] sm:hidden ${isJoint ? 'grid-cols-2' : 'grid-cols-1'}`}>
+            {legend.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ol>
+        )}
+
         {/* Kontextová lišta pro režim Detail spoje */}
         {isJoint && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#17392c]/10 px-3.5 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#17392c]/10 px-3.5 py-2 max-sm:hidden">
             <div className="hidden min-w-0 sm:block">
               <div className="text-xs font-semibold text-[#17392c] leading-tight">
                 Spodní rohový spoj · Dle fotky (náčrt)
@@ -270,7 +282,7 @@ export function ControlDock({
           <div className="hidden h-5 w-px bg-[#17392c]/12 shrink-0 lg:block" aria-hidden="true" />
 
           {/* Přepínače funkcí */}
-          <div className="flex items-center justify-center gap-1 max-sm:[&>button]:px-2 max-sm:[&>button>svg]:hidden" role="group" aria-label="Funkce modelu">
+          <div className={`${isJoint ? 'hidden' : 'flex'} items-center justify-center gap-1 max-sm:[&>button]:px-2 max-sm:[&>button>svg]:hidden`} role="group" aria-label="Funkce modelu">
             <button
               type="button"
               onClick={onToggleInteriorLight}

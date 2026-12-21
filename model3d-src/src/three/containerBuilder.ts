@@ -316,8 +316,8 @@ export function buildModularContainer(
     // Subtle pressed horizontal stiffening groove line on exterior face (Photos 2–4)
     const gOut = alongX ? Math.sign(z) * (depth / 2 + 0.001) : Math.sign(x) * (depth / 2 + 0.001);
     const gGeo = alongX
-      ? track(new THREE.BoxGeometry(len - 0.08, 0.018, 0.004))
-      : track(new THREE.BoxGeometry(0.004, 0.018, len - 0.08));
+      ? track(new THREE.BoxGeometry(len - (y < 1 ? 0.3 : 0.08), 0.018, 0.004))
+      : track(new THREE.BoxGeometry(0.004, 0.018, len - (y < 1 ? 0.3 : 0.08)));
     const groove = new THREE.Mesh(gGeo, mats.frameDarkTrim);
     groove.position.set(
       alongX ? x : x + gOut,
@@ -342,22 +342,20 @@ export function buildModularContainer(
   const cutawayCornerGroup = new THREE.Group();
   cutawayCornerGroup.name = 'CutawayCornerMode';
   cutawayCornerGroup.visible = false;
-  body.add(solidCornerGroup, cutawayCornerGroup);
+  body.add(solidCornerGroup);
 
   const beamD = 0.135;
   const botY = bottomBeamH / 2;
   const topY = H - topBeamH / 2;
 
   // Bottom longitudinal beams (front beam shortened at +X corner for BottomCornerJoint!)
-  const frontBotLen = L - jCutX;
-  addGroovedBeam(frameGroup, frontBotLen, bottomBeamH, beamD, -hL + frontBotLen / 2, botY, hW - beamD / 2, true);
+  addGroovedBeam(frameGroup, L, bottomBeamH, beamD, 0, botY, hW - beamD / 2, true);
   // Rear full bottom beam
   addGroovedBeam(frameGroup, L, bottomBeamH, beamD, 0, botY, -hW + beamD / 2, true);
   // Left full bottom end beam
   addGroovedBeam(frameGroup, W, bottomBeamH, beamD, -hL + beamD / 2, botY, 0, false);
   // Right bottom end beam (shortened at +Z corner for BottomCornerJoint!)
-  const rightBotLen = W - jCutZ;
-  addGroovedBeam(frameGroup, rightBotLen, bottomBeamH, beamD, hL - beamD / 2, botY, -hW + rightBotLen / 2, false);
+  addGroovedBeam(frameGroup, W, bottomBeamH, beamD, hL - beamD / 2, botY, 0, false);
 
   // Top full perimeter beams
   addGroovedBeam(frameGroup, L, topBeamH, beamD, 0, topY, hW - beamD / 2, true);
@@ -409,19 +407,8 @@ export function buildModularContainer(
   addCornerColumn(hL - colW / 2, -hW + colW / 2, 0, H);
   addCornerColumn(-hL + colW / 2, hW - colW / 2, 0, H);
   // Front-right corner column stops at y = jCutY on main frame; solid/cutaway groups own 0..jCutY
-  addCornerColumn(hL - colW / 2, hW - colW / 2, jCutY, H);
+  addCornerColumn(hL - colW / 2, hW - colW / 2, 0, H);
 
-  // Solid seamless continuation for main views (hero, front, side, roof)
-  addGroovedBeam(solidCornerGroup, jCutX + 0.02, bottomBeamH, beamD, hL - jCutX / 2 - 0.01, botY, hW - beamD / 2, true);
-  addGroovedBeam(solidCornerGroup, jCutZ + 0.02, bottomBeamH, beamD, hL - beamD / 2, botY, hW - jCutZ / 2 - 0.01, false);
-  const solidCornerCol = new THREE.Mesh(
-    track(new THREE.BoxGeometry(colW + 0.006, jCutY + 0.006, colW + 0.006)),
-    mats.frameSteel
-  );
-  solidCornerCol.position.set(hL - colW / 2, jCutY / 2, hW - colW / 2);
-  solidCornerCol.castShadow = true;
-  solidCornerCol.receiveShadow = true;
-  solidCornerGroup.add(solidCornerCol);
   // Bottom-right corner bright hex bolts in solid overview mode (exact match to Photos 1–3!)
   placeBolt(solidCornerGroup, hL - colW / 2 - 0.015, 0.048, hW + 0.006, Math.PI / 2, 0);
   placeBolt(solidCornerGroup, hL - colW / 2 - 0.015, 0.115, hW + 0.006, Math.PI / 2, 0);
@@ -909,7 +896,8 @@ export function buildModularContainer(
   // 8. BOTTOM-FRONT-RIGHT CORNER JOINT (ONLY SHOWN IN Detail spoje MODE!)
   // ===========================================================================
   const joint = buildBottomCornerJoint(mats, new THREE.Vector3(hL, 0, hW));
-  cutawayCornerGroup.add(joint.group);
+  body.add(joint.group);
+  joint.group.visible = false;
 
   // Architectural cross-section cap (ONLY SHOWN IN Řez MODE!)
   const cutaway = buildCutawayAssembly(mats);
@@ -968,8 +956,9 @@ export function buildModularContainer(
   root.add(dimensionsGroup);
 
   const setCutawayVisible = (visible: boolean) => {
-    solidCornerGroup.visible = !visible;
-    cutawayCornerGroup.visible = visible;
+    // walls and frame stay one piece; the joint view only opens the underside corner
+    underPatch.visible = !visible;
+    joint.group.visible = visible;
   };
 
   return {
