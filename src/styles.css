@@ -410,9 +410,12 @@ app-chat-widget[hidden]{display:none!important}
  .mini-steps::before{left:0;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px dashed var(--post)}
  .mini-steps li{padding:0 0 18px 26px}.mini-steps li::before{left:-7px}
 }
-/* contact buttons: WhatsApp stays the main one, the assistant is a round button above it */
-.chat-open{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}
-.chat-open span{display:none}
+/* contact buttons: bright, with a white ring, so they stand out on the green site and on photos.
+   On phones both are round icons; on wider screens the assistant also shows a short label. */
+.waf,.chat-open{border:3px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.waf{background:#25d366;color:#06281a}.waf:hover{background:#1ebe59}
+.chat-open{background:#ffc233;color:#1b2b22}.chat-open:hover{background:#f0b01c}
+@media(max-width:520px){.chat-open{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}}
 
 /* floor plan (půdorys): the company logo as a watermark, so screenshots of the plan carry the brand.
    A large faint one in the middle and a clearer small one in the corner; clicks pass through. */
