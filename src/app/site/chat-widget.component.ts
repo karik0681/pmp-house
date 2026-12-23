@@ -21,11 +21,13 @@ interface Msg { role: 'user' | 'assistant'; content: string }
       <button type="button" class="chat-open" (click)="show()" [attr.aria-label]="t('chat_open')" [title]="t('chat_open')">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg>
         <span>{{ t('chat_fab') }}</span>
+        <em class="chat-247" aria-hidden="true">24/7</em>
       </button>
     } @else {
       <section class="chat" role="dialog" [attr.aria-label]="t('chat_title')">
         <header><div><b>{{ t('chat_title') }}</b><span>{{ t('chat_sub') }}</span>
-          @if (now.state(); as st) { <span class="opn" [class.is-open]="st.open"><i aria-hidden="true"></i>{{ st.label }}<small>{{ st.note }}</small></span> }</div>
+          <span class="opn is-open"><i aria-hidden="true"></i>Online 24/7</span>
+          @if (now.state(); as st) { @if (!st.open) { <span class="chat-off">{{ t('chat_off') }}</span> } }</div>
           <button type="button" [attr.aria-label]="t('chat_close')" (click)="open.set(false)">×</button></header>
         <div class="chat-log" #log aria-live="polite">
           <p class="chat-m is-a">{{ t('chat_hello') }}</p>
