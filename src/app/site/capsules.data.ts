@@ -62,6 +62,6 @@ export const FAQ: { q: string; a: string }[] = [
   { q: 'Kde si domky můžu prohlédnout?', a: 'Oba domky stojí v Praze. Prohlídku si prosím domluvte předem telefonem nebo přes formulář níže.' },
   { q: 'Kolik kusů je k dispozici?', a: 'Skladem je jedna Venus a jeden Jupiter. Prohlédnout si je můžete v Praze po předchozí domluvě.' },
   { q: 'Co je potřeba pro připojení?', a: 'Rovný a únosný podklad, přípojka elektřiny, vody a odpadu. Potřebný příkon je 7,8 kW (Venus) nebo 11 kW (Jupiter).' },
-  { q: 'Dovezete domek na místo?', a: 'Ano, po celé České republice. Cenu dopravy a jeřábu spočítáme podle místa, kam domek chcete postavit.' },
+  { q: 'Dovezete domek na místo?', a: 'Ano, po celé České republice i po celém Slovensku. Cenu dopravy a jeřábu spočítáme podle místa, kam domek chcete postavit.' },
   { q: 'Potřebuji stavební povolení?', a: 'Záleží na místě a na tom, jak domek budete používat. Před koupí vám poradíme, co si ověřit na stavebním úřadě.' },
 ];

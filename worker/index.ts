@@ -41,7 +41,7 @@ Pro ostatní rozměry a pro výbavu zveřejněná cena není: cenu připraví ko
 VÝBAVA NA PŘÁNÍ: dveře, okna, francouzské dveře, panoramatické okno, kuchyňka, WC s umyvadlem, sprcha.
 ZATEPLENÍ: stěny standardně 50 mm, na přání 100 mm. Podlaha standardně, na přání navíc 50, 80 nebo 100 mm. Nezateplená verze neexistuje.
 BARVY FASÁDY: bílá, dřevo, antracit.
-DODÁNÍ: do 30 dnů. Doprava po celé České republice. Na poptávku odpovídá kolega do 1 pracovního dne.
+DODÁNÍ: do 30 dnů. Doprava po celé České republice i po celém Slovensku. Na poptávku odpovídá kolega do 1 pracovního dne.
 V konfigurátoru si zákazník kontejner sestaví ve 3D a pošle poptávku.`;
 }
 

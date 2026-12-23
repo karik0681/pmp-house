@@ -163,12 +163,12 @@ export class ModelPageComponent {
 
   readonly common = [
     { h: 'Hotový a vybavený', p: 'Elektroinstalace s rozvaděčem, osvětlení, podlaha a izolované stěny jsou součástí modulu.' },
-    { h: 'Doprava a usazení', p: 'Dovezeme po celé České republice. Cenu dopravy a jeřábu spočítáme podle vašeho místa.' },
+    { h: 'Doprava a usazení', p: 'Dovezeme po celé České republice i po celém Slovensku. Cenu dopravy a jeřábu spočítáme podle vašeho místa.' },
     { h: 'Rychlé dodání', p: 'Standardní rozměry držíme v nabídce, proto dodací lhůta bývá kratší než u zakázkové výroby.' },
   ];
   readonly faq = [
     { q: 'Je cena včetně DPH?', a: 'Uvedené ceny jsou bez DPH. Přesnou cenu s dopravou uvedeme v nabídce.' },
-    { q: 'Dovezete kontejner na místo?', a: 'Ano, po celé České republice. Cenu dopravy a jeřábu spočítáme podle místa, kam kontejner postavit.' },
+    { q: 'Dovezete kontejner na místo?', a: 'Ano, po celé České republice i po celém Slovensku. Cenu dopravy a jeřábu spočítáme podle místa, kam kontejner postavit.' },
     { q: 'Co je potřeba pro připojení?', a: 'Rovný a únosný podklad a přípojka elektřiny. U sanitárního kontejneru také voda a odpad.' },
     { q: 'Potřebuji stavební povolení?', a: 'Záleží na místě a způsobu využití. Před objednávkou vám poradíme, co ověřit na stavebním úřadě.' },
     { q: 'Mohu změnit rozměr nebo okna?', a: 'Tento model je standardní, proto má pevné rozměry. Vlastní řešení navrhnete v 3D konfigurátoru.' },
@@ -186,7 +186,7 @@ export class ModelPageComponent {
       untracked(() => {
         this.box.set(null); this.sent.set(false);
         this.seo.page(`${this.name(m)}, ${m.dim}`,
-          `${this.name(m)}: kontejner ${m.dim} (${m.area}), ${m.layout.toLowerCase()}. ${m.price ? 'Cena od ' + money(m.price) + ' bez DPH.' : 'Cena na dotaz.'} Doprava po celé ČR.`,
+          `${this.name(m)}: kontejner ${m.dim} (${m.area}), ${m.layout.toLowerCase()}. ${m.price ? 'Cena od ' + money(m.price) + ' bez DPH.' : 'Cena na dotaz.'} Doprava po celé ČR a SR.`,
           { path: '/modely/' + m.slug });
       });
     });

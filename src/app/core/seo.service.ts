@@ -56,7 +56,7 @@ export class SeoService {
       taxID: SETTINGS.ico,
       vatID: SETTINGS.dic,
       address: { '@type': 'PostalAddress', ...SETTINGS.postal, addressCountry: 'CZ' },
-      areaServed: { '@type': 'Country', name: 'Česká republika' },
+      areaServed: [{ '@type': 'Country', name: 'Česká republika' }, { '@type': 'Country', name: 'Slovensko' }],
       openingHoursSpecification: [{
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

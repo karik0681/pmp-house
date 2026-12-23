@@ -17,7 +17,7 @@ export const PAGES: Record<Lang, Record<string, string>> = {
     ftAbout: 'Obytné kontejnery a mobilní domy na klíč: od výběru přes dopravu až po usazení na vašem pozemku.',
     ftSocial: 'Sociální sítě', ftSocialTodo: 'Odkaz doplníme',
     ftModels: 'Kontejnery', ftInfo: 'Informace', ftMap: 'Navigovat',
-    ftArea: 'Dovezeme a usadíme po celé České republice.',
+    ftArea: 'Dovezeme a usadíme po celé České republice i po celém Slovensku.',
     ftPrivacy: 'Ochrana osobních údajů', ftStaff: 'Kabinet pro zaměstnance', ftUp: 'Nahoru',
 
     /* references */

@@ -159,12 +159,12 @@ export class CityPageComponent {
 
   readonly why = [
     { h: 'Hotové modely s cenou', p: 'Šest ověřených modelů od 80 000 Kč bez DPH. Jiný rozměr nebo dispozici navrhnete ve 3D konfigurátoru.' },
-    { h: 'Doprava a usazení', p: 'Dopravu a usazení jeřábem zajistíme po celé České republice. Předem prověříme příjezd a pozemek.' },
+    { h: 'Doprava a usazení', p: 'Dopravu a usazení jeřábem zajistíme po celé České republice i po celém Slovensku. Předem prověříme příjezd a pozemek.' },
     { h: 'Nabídka do 1 pracovního dne', p: 'Na poptávku odpovídáme do 1 pracovního dne. Cenu dopravy spočítáme podle vašeho místa.' },
   ];
   readonly faq = [
     { q: 'Mohu se na kontejnery přijet podívat?', a: 'Ano. Návštěvu pobočky si prosím domluvte předem telefonem nebo přes WhatsApp, ať vás má kdo provést.' },
-    { q: 'Dovezete kontejner i mimo tento region?', a: 'Ano, dovážíme po celé České republice. Cenu dopravy a jeřábu spočítáme podle místa, kam kontejner postavit.' },
+    { q: 'Dovezete kontejner i mimo tento region?', a: 'Ano, dovážíme po celé České republice i po celém Slovensku. Cenu dopravy a jeřábu spočítáme podle místa, kam kontejner postavit.' },
     { q: 'Jsou ceny včetně DPH?', a: 'Uvedené ceny jsou bez DPH. Přesnou cenu s dopravou uvedeme v nabídce.' },
     { q: 'Potřebuji stavební povolení?', a: 'Záleží na místě a způsobu využití. Někdy stačí ohlášení, jindy je potřeba povolení. Ověřte to na stavebním úřadě, rádi poradíme, na co se zeptat.' },
   ];
@@ -198,7 +198,7 @@ export class CityPageComponent {
       address: { '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.locality, postalCode: o.postal, addressCountry: 'CZ' },
       parentOrganization: { '@type': 'Organization', name: SETTINGS.company, url: SETTINGS.siteUrl + '/' },
       sameAs: [o.google, o.firmy].filter(Boolean),
-      areaServed: { '@type': 'Country', name: 'Česká republika' },
+      areaServed: [{ '@type': 'Country', name: 'Česká republika' }, { '@type': 'Country', name: 'Slovensko' }],
     }, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
